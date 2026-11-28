@@ -20,7 +20,7 @@ All the hotkeys I selected for these commands begin with cmd-shift.
 | Maximize             | cmd-shift-m          |
 | Move to Next Display | cmd-shift-n          |
 
-## Rex Panes
+## Rex Tabs and Panes
 
 Rex refers to its hotkeys as shortcuts.
 
