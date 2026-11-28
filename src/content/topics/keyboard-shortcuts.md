@@ -1,0 +1,41 @@
+---
+navigation:
+  key: Keyboard Shortcuts
+layout: topic-layout.njk
+---
+
+This is summary of the keyboard shortcuts I use most often.
+
+## Raycast Window Management
+
+All the hotkeys I selected for these commands begin with cmd-shift.
+
+| Command              | Hotkey               |
+|----------------------|----------------------|
+| First Half           | cmd-shift-l          |
+| Last Half            | cmd-shift-r          |
+| First Fourth         | cmd-shift-leftArrow  |
+| Center Fourth        | cmd-shift-c          |
+| Last Fourth          | cmd-shift-rightArrow |
+| Maximize             | cmd-shift-m          |
+| Move to Next Display | cmd-shift-n          |
+
+## Rex Panes
+
+Rex refers to its hotkeys as shortcuts.
+
+| Command           | Shortcut       |
+|-------------------|----------------|
+| Command Palette   | cmd-shift-p    |
+| New Tab           | cmd-t          |
+| Show Next Tab     | cmd-shift-]    |
+| Close Tab         | cmd-w          |
+| Show Previous Tab | cmd-shift-[    |
+| Split Pane Left   | option-shift-← |
+| Split Pane Right  | option-shift-→ |
+| Split Pane Up     | option-shift-↑ |
+| Split Pane Down   | option-shift-↓ |
+| Focus Pane Left   | ctrl-shift-←   |
+| Focus Pane Right  | ctrl-shift-→   |
+| Focus Pane Up     | ctrl-shift-↑   |
+| Focus Pane Down   | ctrl-shift-↓   |
