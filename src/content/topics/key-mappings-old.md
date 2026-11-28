@@ -1,6 +1,6 @@
 ---
 navigation:
-  key: Key Mappings
+  key: Key Mappings (old)
 layout: topic-layout.njk
 ---
 
@@ -12,7 +12,7 @@ I print this and display it next to my computer.
 ## Warp
 
 | Key                | Action                    |
-| ------------------ | ------------------------- |
+|--------------------|---------------------------|
 | `cmd-t`            | create new tab            |
 | none; right-click  | delete tab                |
 | `cmd-shift-{`      | switch to tab on left     |
@@ -39,7 +39,7 @@ Splits can be resized by dragging.
 ## AstroNvim
 
 | Key                        | Action                        |
-| -------------------------- | ----------------------------- |
+|----------------------------|-------------------------------|
 | `<leader>n`                | create new tab (empty buffer) |
 | `<leader>c` or `:clo`      | delete tab                    |
 | `[b`                       | switch to tab on left         |

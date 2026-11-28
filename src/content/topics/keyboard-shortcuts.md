@@ -29,8 +29,9 @@ Rex refers to its hotkeys as shortcuts.
 | Command Palette   | cmd-shift-p    |
 | New Tab           | cmd-t          |
 | Show Next Tab     | cmd-shift-]    |
-| Close Tab         | cmd-w          |
 | Show Previous Tab | cmd-shift-[    |
+| Jump to Tab       | cmd-{number}   |
+| Close Tab         | cmd-w          |
 | Split Pane Left   | option-shift-← |
 | Split Pane Right  | option-shift-→ |
 | Split Pane Up     | option-shift-↑ |
