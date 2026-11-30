@@ -14,6 +14,42 @@ It runs in the Mac menu bar and
 displays a floating Quick Access Overlay whenever you capture something,
 making it easy to copy, save, drag-and-drop, or edit captures immediately.
 
+## Screen Capture
+
+CleanShot X provides four options for capturing the screen as a PNG image.
+
+1. Capture Area
+
+   With this option, you specify what to capture
+   by dragging out a rectangular area of the screen.
+
+1. Capture Window
+
+   With this option, the cursor turns to a camera
+   and you click the window to capture.
+
+1. Capture Fullscreen
+
+   With this option, the entire screen containing the mouse pointer is captured
+   without any addition action on your part.
+   When this option is selected from the menu bar,
+   it always captures the screen containing the menu bar.
+   To capture another screen, move the mouse pointer to it
+   and press the shortcut for this option, which is cmd-shift-3.
+
+1. Scroll Capture
+
+   This option captures a scrollable area that can be larger than its window.
+   There are four steps:
+
+   1. Drag to specify the area to be captured, making sure to include
+      the bottom where more content will scroll into view.
+   1. Click the "Start Capture" button.
+   1. Scroll downward through the content.
+   1. Click the "Done" button.
+
+TODO: Display the popup that appears after a capture, and the buttons on it.
+
 ## Screen Recording
 
 To begin a screen recording, click the "CleanShot X" logo in the menu bar
