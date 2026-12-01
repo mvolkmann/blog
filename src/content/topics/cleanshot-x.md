@@ -16,7 +16,7 @@ making it easy to copy, save, drag-and-drop, or edit captures immediately.
 
 ## Screen Capture
 
-CleanShot X provides four options for capturing the screen as a PNG image.
+CleanShot X provides five options for capturing the screen as a PNG image.
 
 1. Capture Area
 
@@ -48,27 +48,95 @@ CleanShot X provides four options for capturing the screen as a PNG image.
    1. Scroll downward through the content.
    1. Click the "Done" button.
 
-TODO: Display the popup that appears after a capture, and the buttons on it.
+1. Capture Text (OCR)
+
+   With this option, you drag out a rectangle around the text to be captured
+   and the text is copied to the clipboard,
+   ready to paste anywhere that accepts text.
+
+After each capture, a "Quick Access Overlay" appears
+in the lower-right corner of the screen containing
+Copy, Save, Close, Open Annotate Tool (edit), Pin, and Upload buttons.
+
+TODO: Add an image showing a Quick Access Overlay.
+TODO: Describe each of the buttons inside it.
 
 ## Screen Recording
 
-To begin a screen recording, click the "CleanShot X" logo in the menu bar
+To create a screen recording, click the "CleanShot X" logo in the menu bar
 and select "Record Screen".
 Drag out a rectangle to define the part of the screen to record, or
 press the space bar and click any window to record only that window.
 
-The control panel below will appear.
+The control panel shown below will appear.
 
-<img alt="Record Screen controls" style="width: 35%"
+<img alt="CleanShot X Record Screen controls" style="width: 35%"
   src="/blog/assets/cleanshot-record-screen-controls.png">
 
 Many settings can be changed by clicking the settings icon
 (looks like three vertical sliders) in the upper-left.
 This opens the settings dialog below.
 
-<img alt="Record Screen controls" style="width: 60%"
+<img alt="CleanShot X Record Screen settings" style="width: 60%"
   src="/blog/assets/cleanshot-record-screen-settings.png">
 
 By default, the "Show Keystrokes" feature is set to "Show only command keys".
 To avoid showing keystrokes, turn the "Show keystrokes" toggle off.
 To show all keystrokes, change the "Show keystrokes" option to "Show all keys".
+
+To begin recording, click the "Record Screen" or "Record in Studio Mode".
+The difference between these is what happens you stop the recording
+and what editing options are available.
+
+When recording is stopped in "Record Screen", an audio dialog appears.
+This allows you to preview the video,
+including audio from the microphone and the system.
+There are sliders that adjust the volume of each.
+Click the "Don't Merge" button to
+keep those audio tracks separate with their own volumes, or
+click the "Merge Audio" button to merge them into a single audio track.
+Next, a Quick Access Overlay appears in the lower-right corner of the screen.
+Click the "Open Video Editor" button (scissors icon)
+to edit the video in limited ways.
+
+When recording is stopped in "Record in Studio Mode",
+the Video Editor is opened.
+This supports more editing options than in "Record Screen",
+including changing the cursor size, smoothing cursor movement,
+editing keystroke overlays, and modifying the webcam placement.
+
+<img alt="CleanShot X Video Editor" style="width: 100%"
+  src="/blog/assets/cleanshot-record-in-studio-mode.png">
+
+Editing options include:
+
+- hide/show cursor
+- change cursor size, style, and motion (Natural or Smooth)
+- hide/show keystrokes
+- change keystroke display size size, style, and position
+- show only command keys or all keys
+- exclude/include microphone audio
+- change microphone volume
+- exclude/include system audio
+- change system audio volume
+- hide/show camera
+- change camera size, shape (Circle, Square, Rectangle, or Vertical),
+  and position
+- change the background (including gradient colors)
+- add wallpaper
+- change the aspect ratio, padding, shadow, and corner radii
+- select amount of motion blur
+- select zoom animations (Smooth or Dynamic)
+
+To add zoom segments to the video, 
+click an empty spot just above the video track where the zoom should begin
+and drag to where it should end.
+This is best done in a section of the video where the screen is not scrolling.
+Each zoom segment is represented by a rounded rectangle
+that can be dragged left and right.
+The rectangle is blue when selected and gray when not selected.
+Either end of a zoom rectangle can be dragged to change its start and end.
+To configure a particular zoom, select it and then modify its
+zoom level, mode (Follow Cursor or Manual), and animation settings.
+Manual zooms can be dragged to a specific area of the video
+whose size is determined by the zoom level.

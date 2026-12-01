@@ -24,19 +24,20 @@ All the hotkeys I selected for these commands begin with cmd-shift.
 
 Rex refers to its hotkeys as shortcuts.
 
-| Command           | Shortcut       |
-|-------------------|----------------|
-| Command Palette   | cmd-shift-p    |
-| New Tab           | cmd-t          |
-| Show Next Tab     | cmd-shift-]    |
-| Show Previous Tab | cmd-shift-[    |
-| Jump to Tab       | cmd-{number}   |
-| Close Tab         | cmd-w          |
-| Split Pane Left   | option-shift-← |
-| Split Pane Right  | option-shift-→ |
-| Split Pane Up     | option-shift-↑ |
-| Split Pane Down   | option-shift-↓ |
-| Focus Pane Left   | ctrl-shift-←   |
-| Focus Pane Right  | ctrl-shift-→   |
-| Focus Pane Up     | ctrl-shift-↑   |
-| Focus Pane Down   | ctrl-shift-↓   |
+| Command           | Shortcut          |
+|-------------------|-------------------|
+| Command Palette   | cmd-shift-p       |
+| New Tab           | cmd-t             |
+| Show Next Tab     | cmd-shift-]       |
+| Show Previous Tab | cmd-shift-[       |
+| show pane numbers | hold down cmd     |
+| Jump to Tab       | cmd-{pane-number} |
+| Close Tab         | cmd-w             |
+| Split Pane Left   | option-shift-←    |
+| Split Pane Right  | option-shift-→    |
+| Split Pane Up     | option-shift-↑    |
+| Split Pane Down   | option-shift-↓    |
+| Focus Pane Left   | ctrl-shift-←      |
+| Focus Pane Right  | ctrl-shift-→      |
+| Focus Pane Up     | ctrl-shift-↑      |
+| Focus Pane Down   | ctrl-shift-↓      |
