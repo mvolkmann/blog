@@ -330,6 +330,13 @@ Examples include:
 - December 25 + 50 - displays the date 50 days after December 25
 - now + 2:15 - displays the time 2 hours and 15 minutes from now
 
+### Desktop
+
+The command "Show Desktop" toggles between
+hiding every window so the entire desktop is visible,
+and showing every window again.
+I mapped the hotkey rightCmd-d to this.
+
 ### Dictation (requires Pro)
 
 If dictation isn't already enabled,
