@@ -140,3 +140,5 @@ To configure a particular zoom, select it and then modify its
 zoom level, mode (Follow Cursor or Manual), and animation settings.
 Manual zooms can be dragged to a specific area of the video
 whose size is determined by the zoom level.
+
+To delete a zoom segment, select it and press the delete key.
