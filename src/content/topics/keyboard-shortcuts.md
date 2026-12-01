@@ -6,6 +6,18 @@ layout: topic-layout.njk
 
 This is summary of the keyboard shortcuts I use most often.
 
+## macOS Window Management
+
+These commands resize and position the topmost two windows
+on the current screen.
+
+| Command                  | Hotkey                                      |
+|--------------------------|---------------------------------------------|
+| fn-ctrl-space-leftArrow  | top window on left and next window on right |
+| fn-ctrl-space-rightArrow | top window on right and next window on left |
+| fn-ctrl-space-upArrow    | top window on top and next window on bottom |
+| fn-ctrl-space-downArrow  | top window on bottom and next window on top |
+
 ## Raycast Window Management
 
 All the hotkeys I selected for these commands begin with cmd-shift.
