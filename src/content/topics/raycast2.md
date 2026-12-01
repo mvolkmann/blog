@@ -1162,8 +1162,7 @@ Popular extensions include:
   - Search Apple Music
 
     This finds an album or track, but doesn't automatically play it.
-    It is likely the most used command in the Music extension,
-    so I assigned the hotkey rightCmd-m to it.
+    It is likely the most used command in the Music extension.
 
     To see the tracks on an album, select it
     and press cmd-shift-a for "View Track List".
@@ -1221,6 +1220,9 @@ Popular extensions include:
 - System Monitor: displays information related to
   CPU usage, memory usage, power usage, network usage, and temperature;
   see the "System Monitor" command
+- Toggle Menu Bar: toggles the visibility of the menu bar
+  which is useful during screen recordings and demos;
+  I assigned the hotkey rightCmd-m to this
 
 More extensions to consider:
 
