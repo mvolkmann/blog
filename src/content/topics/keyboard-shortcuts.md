@@ -6,17 +6,26 @@ layout: topic-layout.njk
 
 This is summary of the keyboard shortcuts I use most often.
 
-## macOS Window Management
+## macOS
+
+| Action               | Shortcut |
+|----------------------|----------|
+| Show Control Center  | fn-c     |
+| Show Notifications   | fn-n     |
+| Show Notifications   | fn-n     |
+| Pick Emoji or Symbol | fn       |
+
+The fn key is also referred to as the globe key.
 
 These commands resize and position the topmost two windows
 on the current screen.
 
-| Command                  | Hotkey                                      |
-|--------------------------|---------------------------------------------|
-| fn-ctrl-space-leftArrow  | top window on left and next window on right |
-| fn-ctrl-space-rightArrow | top window on right and next window on left |
-| fn-ctrl-space-upArrow    | top window on top and next window on bottom |
-| fn-ctrl-space-downArrow  | top window on bottom and next window on top |
+| Window Changes                              | Shortcut                 |
+|---------------------------------------------|--------------------------|
+| top window on left and next window on right | fn-ctrl-space-leftArrow  |
+| top window on right and next window on left | fn-ctrl-space-rightArrow |
+| top window on top and next window on bottom | fn-ctrl-space-upArrow    |
+| top window on bottom and next window on top | fn-ctrl-space-downArrow  |
 
 ## Raycast Window Management
 
