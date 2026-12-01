@@ -508,6 +508,9 @@ To perform a unit conversion, enter an expression like
 "26.2 miles in kilometers" which evaluates to "42.1648128 km"
 or "1 gal in liters" which evaluates to "3.785411784 L".
 
+To perform conversions between Celsius and Fahrenheit,
+enter a number followed by F or C.
+
 See the "Calculator History" command.
 
 ### MDN Documentation
