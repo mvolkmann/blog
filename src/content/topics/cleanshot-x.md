@@ -58,8 +58,53 @@ After each capture, a "Quick Access Overlay" appears
 in the lower-right corner of the screen containing
 Copy, Save, Close, Open Annotate Tool (edit), Pin, and Upload buttons.
 
+By default, the capture isn't saved until the Save button is pressed.
+It saves the file in the Desktop directory with the name
+`CleanShot {year}-{month}-{day} at {hour}.{minute}.{second} {AM|PM}.png`.
+
+To configure CleanShot X to automatically save captures:
+
+1. Click the CleanShot X icon in the macOS menu bar.
+1. Select Settings.
+1. Select General.
+1. Locate the "After Capture" settings.
+1. Enable "Save" for screenshots and/or screen recordings.
+1. Optionally enable "Copy file to clipboard" for screenshots.
+1. Leave "Show Quick Access Overlay" enabled if you still want
+   convenient access to editing, copying, and sharing.
+
+To configure where the file is saved:
+
+1. Click the CleanShot X icon in the macOS menu bar.
+1. Select Settings.
+1. Select General.
+1. Locate the "Export location", click the "Choose..." button.
+1. Select a target directory.
+
+To configure the file name used for captures:
+
+1. Click the CleanShot X icon in the macOS menu bar.
+1. Select Settings.
+1. Select Advanced.
+1. Adjust the options under "File Name".
+
+If you dismiss the overlay and automatic saving is disabled,
+you may still be able to recover captures
+using Capture History in the CleanShot X menu bar menu.
+However, this is temporary storage and
+should not be relied upon for permanent retention.
+
 TODO: Add an image showing a Quick Access Overlay.
 TODO: Describe each of the buttons inside it.
+
+## Annotating Existing Files
+
+CleanShot X can annotate any image file
+regardless of whether it created the file.
+To do so, click the CleanShot X menu bar icon, select "Open...",
+select the file to annotate, and click the Open button.
+Alternatively, right-click an image file in the Finder,
+hover over "Open With...", and select "CleanShot X".
 
 ## Screen Recording
 
