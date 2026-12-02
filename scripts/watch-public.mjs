@@ -1,53 +1,56 @@
-import {readdirSync, statSync} from 'node:fs';
+import {cpSync, mkdirSync, rmSync} from 'node:fs';
 import path from 'node:path';
-import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {
+  preparePublic,
+  publicMappings,
+  includePublicFile
+} from './prepare-public.mjs';
 
-const rootDir = process.cwd();
-const watchRoots = ['src/assets', 'src/js'].map(relativePath =>
-  path.join(rootDir, relativePath)
-);
-const pollIntervalMs = 1000;
+export default function watchPublic() {
+  let rootDir;
 
-function getLatestMtimeMs(dirPath) {
-  let latest = 0;
-  const entries = readdirSync(dirPath, {withFileTypes: true});
+  return {
+    name: 'watch-public',
+    hooks: {
+      'astro:config:setup': ({command, config}) => {
+        if (command !== 'dev') return;
+        rootDir = fileURLToPath(config.root);
+        preparePublic(rootDir, {clean: false});
+      },
+      'astro:server:setup': ({server, logger}) => {
+        server.watcher.on('all', (event, filename) => {
+          if (event !== 'add' && event !== 'change' && event !== 'unlink')
+            return;
+          if (!includePublicFile(filename)) return;
 
-  for (const entry of entries) {
-    if (entry.name.startsWith('.')) continue;
+          const source = path.resolve(rootDir, filename);
+          for (const [sourceDir, targetDir] of publicMappings) {
+            const relative = path.relative(
+              path.join(rootDir, sourceDir),
+              source
+            );
+            if (
+              !relative ||
+              relative === '..' ||
+              relative.startsWith('..' + path.sep)
+            )
+              continue;
 
-    const entryPath = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      latest = Math.max(latest, getLatestMtimeMs(entryPath));
-      continue;
+            const target = path.join(rootDir, targetDir, relative);
+            try {
+              if (event === 'unlink') {
+                rmSync(target, {force: true});
+              } else {
+                mkdirSync(path.dirname(target), {recursive: true});
+                cpSync(source, target);
+              }
+            } catch (error) {
+              logger.error(`Could not sync ${filename}: ${error.message}`);
+            }
+          }
+        });
+      }
     }
-
-    latest = Math.max(latest, statSync(entryPath).mtimeMs);
-  }
-
-  return latest;
+  };
 }
-
-function getCurrentStamp() {
-  return Math.max(...watchRoots.map(getLatestMtimeMs));
-}
-
-function runPreparePublic() {
-  const child = spawn(process.execPath, ['scripts/prepare-public.mjs'], {
-    cwd: rootDir,
-    stdio: 'inherit'
-  });
-
-  child.on('exit', code => {
-    if (code !== 0) process.exit(code ?? 1);
-  });
-}
-
-let lastStamp = getCurrentStamp();
-runPreparePublic();
-
-setInterval(() => {
-  const currentStamp = getCurrentStamp();
-  if (currentStamp === lastStamp) return;
-  lastStamp = currentStamp;
-  runPreparePublic();
-}, pollIntervalMs);

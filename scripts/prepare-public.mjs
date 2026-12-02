@@ -1,27 +1,36 @@
 import {cpSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 
-const rootDir = process.cwd();
-const publicDir = path.join(rootDir, 'public');
-const mappings = [
+export const publicMappings = [
   ['src/assets', 'public/assets'],
   ['src/js', 'public/js']
 ];
 
-mkdirSync(publicDir, {recursive: true});
-
-for (const [, target] of mappings) {
-  rmSync(path.join(rootDir, target), {force: true, recursive: true});
+export function includePublicFile(filename) {
+  return !filename.endsWith('.DS_Store');
 }
 
-for (const [source, target] of mappings) {
-  const sourcePath = path.join(rootDir, source);
-  const targetPath = path.join(rootDir, target);
+export function preparePublic(rootDir, {clean = true} = {}) {
+  mkdirSync(path.join(rootDir, 'public'), {recursive: true});
 
-  if (!existsSync(sourcePath)) continue;
+  for (const [source, target] of publicMappings) {
+    const sourcePath = path.join(rootDir, source);
+    const targetPath = path.join(rootDir, target);
 
-  cpSync(sourcePath, targetPath, {
-    recursive: true,
-    filter: sourceEntry => !sourceEntry.endsWith('.DS_Store')
-  });
+    if (clean) rmSync(targetPath, {force: true, recursive: true});
+    if (!existsSync(sourcePath)) continue;
+
+    cpSync(sourcePath, targetPath, {
+      recursive: true,
+      filter: includePublicFile
+    });
+  }
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  preparePublic(process.cwd());
 }

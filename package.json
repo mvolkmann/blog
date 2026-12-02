@@ -23,7 +23,7 @@
     "clean": "rm -rf _site public/assets public/js",
     "commit": "git commit -av",
     "deploy": "gh-pages -d _site",
-    "dev": "npm run prepare:public && npm-run-all --parallel watch:public watch:astro",
+    "dev": "astro dev",
     "format": "prettier --write 'src/**/*.{astro,css,html,js,ts}' 'scripts/**/*.mjs' '.github/workflows/*.yml'",
     "format:check": "prettier --check 'src/**/*.{astro,css,html,js,ts}' 'scripts/**/*.mjs' '.github/workflows/*.yml'",
     "lint": "oxlint",
@@ -31,9 +31,7 @@
     "preview": "astro preview",
     "push": "git push origin master",
     "reinstall": "rm -rf node_modules package-lock.json && npm install",
-    "serve": "npm run dev",
-    "watch:astro": "astro dev",
-    "watch:public": "node scripts/watch-public.mjs"
+    "serve": "npm run dev"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.5",

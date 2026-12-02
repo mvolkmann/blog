@@ -55,8 +55,20 @@ CleanShot X provides five options for capturing the screen as a PNG image.
    ready to paste anywhere that accepts text.
 
 After each capture, a "Quick Access Overlay" appears
-in the lower-right corner of the screen containing
-Copy, Save, Close, Open Annotate Tool (edit), Pin, and Upload buttons.
+in the lower-right corner of the screen.
+Initially this just displays a scaled-down version of the captured image.
+
+<img title="CleanShot Quick Access Overlay"
+  alt="CleanShot Quick Access Overlay" style="width: 25%"
+  src="/blog/assets/cleanshot-quick-access-overlay.png">
+
+Hovering over it reveals the following buttons:
+Save (or Copy), Move to Trash (trashcan), Close
+"Open Annotate tool", "Pin to the screen", and "Upload to CleanShot Cloud".
+
+<img title="CleanShot Quick Access Overlay with hover"
+  alt="CleanShot Quick Access Overlay" style="width: 50%"
+  src="/blog/assets/cleanshot-quick-access-overlay-hover.png">
 
 By default, the capture isn't saved until the Save button is pressed.
 It saves the file in the Desktop directory with the name
@@ -94,7 +106,14 @@ using Capture History in the CleanShot X menu bar menu.
 However, this is temporary storage and
 should not be relied upon for permanent retention.
 
-TODO: Add an image showing a Quick Access Overlay.
+If you click the edit button (scissors icon) in the Quick Access Overlay,
+an Annotate tool window is opened which allows the image
+to be annotated and modified in various ways.
+
+<img title="CleanShot Annotate tool"
+  alt="CleanShot Annotate tool" style="width: 70%"
+  src="/blog/assets/cleanshot-annotate-tool.png">
+
 TODO: Describe each of the buttons inside it.
 
 ## Annotating Existing Files
