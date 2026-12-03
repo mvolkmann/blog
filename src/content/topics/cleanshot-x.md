@@ -73,13 +73,19 @@ After each capture, a scaled-down, Quick Access Overlay image appears.
 By default, it will be in the lower-right corner of the screen,
 but the position can be configured.
 
+When a new capture is started, all Quick Access Overlays
+disappear until the new capture completes.
+
+On a computer with multiple monitors, all Quick Access Overlays
+automatically move to the monitor containing the cursor.
+
 <img title="CleanShot Quick Access Overlay"
   alt="CleanShot Quick Access Overlay" style="width: 25%"
   src="/blog/assets/cleanshot-quick-access-overlay.png">
 
 Hovering over it reveals the following buttons:
-Save (or Copy), Move to Trash (trashcan), Close
-"Open Annotate tool", "Pin to the screen", and "Upload to CleanShot Cloud".
+Copy, Save, Close, "Open Annotate tool", "Pin to the screen",
+and "Upload to CleanShot Cloud".
 
 <img title="CleanShot Quick Access Overlay with hover"
   alt="CleanShot Quick Access Overlay with hover" style="width: 50%"
@@ -100,6 +106,9 @@ To configure CleanShot X to automatically save captures:
 1. Leave "Show Quick Access Overlay" enabled if you still want
    convenient access to editing, copying, and sharing.
 
+When "Save" is enabled, Quick Access Overlays contain a "Move to Trash" button,
+represented by a trashcan icon, instead of a Save button.
+
 To configure where the file is saved:
 
 1. Click the CleanShot X icon in the macOS menu bar.
@@ -116,8 +125,8 @@ To configure the file name used for captures:
 1. Adjust the options under "File Name".
 
 If you dismiss the overlay and automatic saving is disabled,
-you may still be able to recover captures
-using Capture History in the CleanShot X menu bar menu.
+you may still be able to recover past captures
+by selecting "Capture History" in the CleanShot X menu bar menu.
 However, this is temporary storage and
 should not be relied upon for permanent retention.
 
