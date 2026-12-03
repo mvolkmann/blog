@@ -218,6 +218,26 @@ To see the images that have been uploaded,
 visit your "CleanShot Cloud" website.
 See the "CleanShot Cloud" section below for more detail.
 
+## Capture History
+
+To see a list of past captures, click the CleanShot X menu item
+and select "Capture History...".
+The captures are ordered from most to least recent.
+
+To restore a past capture, hover over it and click its "Restore" button.
+
+Right-click a past capture for more options that include
+"Open Annotation Tool...", "Pin to the screen",
+"Quick Look", "Copy", "Restore", and "Delete".
+
+The number of days of captures that are stored
+is controlled by a setting.
+To view and adjust this, open the CleanShot X settings,
+select Advanced in the left nav, and
+look under "Capture History" for "Keep history".
+The options are "Disabled", "1 day", "3 days (default)",
+"1 week", and "1 month".
+
 ## Annotating Existing Files
 
 CleanShot X can annotate a range of supported image files
