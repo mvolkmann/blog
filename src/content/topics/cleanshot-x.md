@@ -114,7 +114,83 @@ to be annotated and modified in various ways.
   alt="CleanShot Annotate tool" style="width: 70%"
   src="/blog/assets/cleanshot-annotate-tool.png">
 
-TODO: Describe each of the buttons inside it.
+The Color and Thickness dropdowns pictured above
+change based on the selected tool.
+
+| Tool             | Controls                                      |
+|------------------|-----------------------------------------------|
+| Move             | none                                          |
+| Rectangle        | color and line thickness                      |
+| Filled Rectangle | color                                         |
+| Ellipse          | color and line thickness                      |
+| Line             | color and line thickness                      |
+| Arrow            | color, line thickness, and arrow style        |
+| Text             | color, font size, and font style              |
+| Redact           | redaction style and amount                    |
+| Spotlight        | shape and brightness outside it               |
+| Counter          | color, size, and numbering type               |
+| Draw             | color, line thickness, and lock/unlock canvas |
+| Highlighter      | color, thickness, and lock/unlock canvas      |
+
+With the Draw tool, when the canvas is locked,
+more drawing segments can be added.
+When it is unlocked, the drawn segments can be dragged to new locations.
+Regardless of the lock state, the color and line thickness
+of the drawn segments can be changed.
+
+With the Highlighter tool, when dragging over text,
+the highlight must be a horizontal line and
+its thickness matches the text regardless of the selected thickness.
+I don't understand the purpose of the the lock and unlock states
+when the Highlighter tool is selected.
+
+The "Add background button is a toggle.
+When selected, a left nav opens, as shown in the screenshot above.
+When deselected, the left nav disappears.
+Adding a background to the image adds padding around it.
+The background can be filled with selected gradient colors,
+a wallpaper, a blurred image, or a plain (solid) color.
+
+The Padding slider modifies the amount of padding.
+
+The Inset slider modifies the space inside the image.
+
+TODO: What does the "Auto-balance" checkbox control?
+
+The Shadow sliders controls the amount of shadow displays on the image edges,
+inside the padding.
+
+The Corners slider controls the corner radius applied to the image.
+
+The Alignment buttons control the placement of the image inside the padding.
+The default alignment of center is the most common choice.
+
+The Ratio dropdown controls the aspect ratio of the image.
+The default ratio of Auto keeps the ratio of the original image,
+with evenly applied padding, if any.
+
+The zoom dropdown at the bottom is useful for fine editing,
+but doesn't affect the saved image.
+
+The "Drag Me" button is used to drag the annotate image
+into another application that accepts dragged images, like Keynote.
+
+The Share button presents options for sharing the image in many ways
+with people and applications.
+
+The Pin button pins a Quick Action Overlay for the image to the screen
+so it always floats above other windows.
+It can serve as a reminder to finish working with the image later.
+Right-click inside it and select "Open Annotation Tool" to resume editing.
+
+The "Copy to clipboard" button does what its name implies.
+The image can then be pasted in another application.
+
+The "Upload to Cloud" button does what its name implies
+and closes the Annotate window.
+To see the images that have been uploaded,
+visit your "CleanShot Cloud" website.
+See the "CleanShot Cloud" section below for more detail.
 
 ## Annotating Existing Files
 
@@ -124,6 +200,36 @@ To do so, click the CleanShot X menu bar icon, select "Open...",
 select the file to annotate, and click the Open button.
 Alternatively, right-click an image file in the Finder,
 hover over "Open With...", and select "CleanShot X".
+
+## CleanShot Cloud
+
+CleanShot Cloud provides cloud storage for your assets,
+which can be images and screen recordings.
+It avoids consuming space for them on your computer
+and provides an easy way to share assets with others.
+1GB of space is provided for free and more can be purchased.
+
+To see your "CloudShot Cloud" page, browse https://cleanshot.com/cloud,
+click "Log in", and enter your credentials.
+
+Each asset appears in a rectangle containing its name,
+the date and time it was uploaded, and the buttons described below.
+
+To rename an item, hover over it and click its Rename button.
+Then type the new name and press return.
+
+To download an item, hover over it and click its Download button.
+It will be downloaded into the ~/Downloads folder.
+
+To share an item with others,
+click the "Copy link" button in its lower-right corner.
+This copies its URL to the clipboard.
+To share the URL, paste it into an email, text message,
+or other kind of communication with other users.
+
+To delete an item, hover over it and click its Delete button.
+A confirmation dialog will appear.
+Click the Delete button to confirm.
 
 ## Screen Recording
 
