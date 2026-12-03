@@ -10,13 +10,13 @@ layout: topic-layout.njk
 all-in-one screenshot and screen recording utility for macOS
 designed to replace the built-in Apple capture tools
 with a faster, more feature-rich workflow.
-It runs in the Mac menu bar and
-displays a floating Quick Access Overlay whenever you capture something,
-making it easy to copy, save, drag-and-drop, or edit captures immediately.
+All its features can be accessed from the Mac menu bar.
 
 ## Screen Capture
 
-CleanShot X provides five options for capturing the screen as a PNG image.
+CleanShot X provides many options for capturing part of the screen
+as an image or to the clipboard.
+The image format defaults to PNG, but can be configured.
 
 1. Capture Area
 
@@ -31,7 +31,7 @@ CleanShot X provides five options for capturing the screen as a PNG image.
 1. Capture Fullscreen
 
    With this option, the entire screen containing the mouse pointer is captured
-   without any addition action on your part.
+   without any additional action on your part.
    When this option is selected from the menu bar,
    it always captures the screen containing the menu bar.
    To capture another screen, move the mouse pointer to it
@@ -45,7 +45,7 @@ CleanShot X provides five options for capturing the screen as a PNG image.
    1. Drag to specify the area to be captured, making sure to include
       the bottom where more content will scroll into view.
    1. Click the "Start Capture" button.
-   1. Scroll downward through the content.
+   1. Scroll downward through the content or click the "Auto-Scroll" button.
    1. Click the "Done" button.
 
 1. Capture Text (OCR)
@@ -54,21 +54,37 @@ CleanShot X provides five options for capturing the screen as a PNG image.
    and the text is copied to the clipboard,
    ready to paste anywhere that accepts text.
 
-After each capture, a "Quick Access Overlay" appears
-in the lower-right corner of the screen.
-Initially this just displays a scaled-down version of the captured image.
+1. Capture Previous Area
 
-<img title="CleanShot Quick Access Overlay"
-  alt="CleanShot Quick Access Overlay" style="width: 25%"
-  src="/blog/assets/cleanshot-quick-access-overlay.png">
+   This option is similar to Capture Area,
+   but doesn't require dragging out the area to capture.
+   It instead uses the same rectangular region selected previously.
 
-Hovering over it reveals the following buttons:
+1. Self Timer
+
+   With this option, a selected screen area is captured
+   after a specified delay rather than immediately.
+   This is useful for capturing menus, tooltips, popovers,
+   and other temporary UI elements that
+   disappear when you initiate a normal screenshot.
+   The delay defaults to 5 seconds, but can be configured.
+
+After each capture, a scaled-down, floating screenshot image appears.
+By default, it will be in the lower-right corner of the screen,
+but the position can be configured.
+
+<img title="CleanShot floating screenshot"
+  alt="CleanShot floating screenshot" style="width: 25%"
+  src="/blog/assets/cleanshot-floating-screenshot.png">
+
+Hovering over it reveals a Quick Access Overlay
+containing the following buttons:
 Save (or Copy), Move to Trash (trashcan), Close
 "Open Annotate tool", "Pin to the screen", and "Upload to CleanShot Cloud".
 
-<img title="CleanShot Quick Access Overlay with hover"
+<img title="CleanShot Quick Access Overlay"
   alt="CleanShot Quick Access Overlay" style="width: 50%"
-  src="/blog/assets/cleanshot-quick-access-overlay-hover.png">
+  src="/blog/assets/cleanshot-quick-access-overlay.png">
 
 By default, the capture isn't saved until the Save button is pressed.
 It saves the file in the Desktop directory with the name
@@ -106,7 +122,7 @@ using Capture History in the CleanShot X menu bar menu.
 However, this is temporary storage and
 should not be relied upon for permanent retention.
 
-If you click the edit button (scissors icon) in the Quick Access Overlay,
+If you click the edit button (pencil icon) in the Quick Access Overlay,
 an Annotate tool window is opened which allows the image
 to be annotated and modified in various ways.
 
@@ -141,10 +157,10 @@ of the drawn segments can be changed.
 With the Highlighter tool, when dragging over text,
 the highlight must be a horizontal line and
 its thickness matches the text regardless of the selected thickness.
-I don't understand the purpose of the the lock and unlock states
+I don't understand the purpose of the lock and unlock states
 when the Highlighter tool is selected.
 
-The "Add background button is a toggle.
+The "Add background" button is a toggle.
 When selected, a left nav opens, as shown in the screenshot above.
 When deselected, the left nav disappears.
 Adding a background to the image adds padding around it.
@@ -155,9 +171,11 @@ The Padding slider modifies the amount of padding.
 
 The Inset slider modifies the space inside the image.
 
-TODO: What does the "Auto-balance" checkbox control?
+The "Auto-balance" checkbox causes the space around the screenshot content
+to be adjusted to align it visually.
+The change is so subtle that I can't detect a noticeable difference.
 
-The Shadow sliders controls the amount of shadow displays on the image edges,
+The Shadow slider controls the amount of shadow displayed on the image edges,
 inside the padding.
 
 The Corners slider controls the corner radius applied to the image.
@@ -172,14 +190,14 @@ with evenly applied padding, if any.
 The zoom dropdown at the bottom is useful for fine editing,
 but doesn't affect the saved image.
 
-The "Drag Me" button is used to drag the annotate image
+The "Drag Me" button is used to drag the annotated image
 into another application that accepts dragged images, like Keynote.
 
 The Share button presents options for sharing the image in many ways
 with people and applications.
 
-The Pin button pins a Quick Action Overlay for the image to the screen
-so it always floats above other windows.
+The Pin button pins a scaled down, floating screenshot for the image
+to the screen so it always appears above other windows.
 It can serve as a reminder to finish working with the image later.
 Right-click inside it and select "Open Annotation Tool" to resume editing.
 
@@ -205,9 +223,9 @@ hover over "Open With...", and select "CleanShot X".
 
 CleanShot Cloud provides cloud storage for your assets,
 which can be images and screen recordings.
-It avoids consuming space for them on your computer
-and provides an easy way to share assets with others.
-1GB of space is provided for free and more can be purchased.
+It provides an easy way to share assets with others.
+1GB of space is provided for free.
+A paid Pro plan includes unlimited storage.
 
 To see your "CloudShot Cloud" page, browse https://cleanshot.com/cloud,
 click "Log in", and enter your credentials.
@@ -238,7 +256,7 @@ and select "Record Screen".
 Drag out a rectangle to define the part of the screen to record, or
 press the space bar and click any window to record only that window.
 
-The control panel shown below will appear.
+The capture interface shown below will appear.
 
 <img alt="CleanShot X Record Screen controls" style="width: 35%"
   src="/blog/assets/cleanshot-record-screen-controls.png">
@@ -254,9 +272,10 @@ By default, the "Show Keystrokes" feature is set to "Show only command keys".
 To avoid showing keystrokes, turn the "Show keystrokes" toggle off.
 To show all keystrokes, change the "Show keystrokes" option to "Show all keys".
 
-To begin recording, click the "Record Screen" or "Record in Studio Mode".
-The difference between these is what happens you stop the recording
-and what editing options are available.
+To begin recording, click the "Record Video", "Record GIF",
+or "Record in Studio Mode".
+The difference between these is what happens when you stop the recording
+and which editing options are available.
 
 When recording is stopped in "Record Screen", an audio dialog appears.
 This allows you to preview the video,
@@ -265,7 +284,8 @@ There are sliders that adjust the volume of each.
 Click the "Don't Merge" button to
 keep those audio tracks separate with their own volumes, or
 click the "Merge Audio" button to merge them into a single audio track.
-Next, a Quick Access Overlay appears in the lower-right corner of the screen.
+Next, a floating screenshot appears in the lower-right corner of the screen.
+Hover over it to reveal a Quick Access Overlay.
 Click the "Open Video Editor" button (scissors icon)
 to edit the video in limited ways.
 
@@ -283,7 +303,7 @@ Editing options include:
 - hide/show cursor
 - change cursor size, style, and motion (Natural or Smooth)
 - hide/show keystrokes
-- change keystroke display size size, style, and position
+- change keystroke display size, style, and position
 - show only command keys or all keys
 - exclude/include microphone audio
 - change microphone volume
