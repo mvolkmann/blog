@@ -37,7 +37,7 @@ The image format defaults to PNG, but can be configured.
    To capture another screen, move the mouse pointer to it
    and press the shortcut for this option, which is cmd-shift-3.
 
-1. Scroll Capture
+1. Scrolling Capture
 
    This option captures a scrollable area that can be larger than its window.
    There are four steps:
@@ -69,22 +69,21 @@ The image format defaults to PNG, but can be configured.
    disappear when you initiate a normal screenshot.
    The delay defaults to 5 seconds, but can be configured.
 
-After each capture, a scaled-down, floating screenshot image appears.
+After each capture, a scaled-down, Quick Access Overlay image appears.
 By default, it will be in the lower-right corner of the screen,
 but the position can be configured.
 
-<img title="CleanShot floating screenshot"
-  alt="CleanShot floating screenshot" style="width: 25%"
-  src="/blog/assets/cleanshot-floating-screenshot.png">
+<img title="CleanShot Quick Access Overlay"
+  alt="CleanShot Quick Access Overlay" style="width: 25%"
+  src="/blog/assets/cleanshot-quick-access-overlay.png">
 
-Hovering over it reveals a Quick Access Overlay
-containing the following buttons:
+Hovering over it reveals the following buttons:
 Save (or Copy), Move to Trash (trashcan), Close
 "Open Annotate tool", "Pin to the screen", and "Upload to CleanShot Cloud".
 
-<img title="CleanShot Quick Access Overlay"
-  alt="CleanShot Quick Access Overlay" style="width: 50%"
-  src="/blog/assets/cleanshot-quick-access-overlay.png">
+<img title="CleanShot Quick Access Overlay with hover"
+  alt="CleanShot Quick Access Overlay with hover" style="width: 50%"
+  src="/blog/assets/cleanshot-quick-access-overlay-hover.png">
 
 By default, the capture isn't saved until the Save button is pressed.
 It saves the file in the Desktop directory with the name
@@ -212,10 +211,12 @@ See the "CleanShot Cloud" section below for more detail.
 
 ## Annotating Existing Files
 
-CleanShot X can annotate any image file
+CleanShot X can annotate a range of supported image files
 regardless of whether it created the file.
-To do so, click the CleanShot X menu bar icon, select "Open...",
-select the file to annotate, and click the Open button.
+The supported image formats include
+BMP, cleanshot, GIF, HEIC, JPEG, PNG, TIFF, and WebP.
+To annotate an image file, click the CleanShot X menu bar icon,
+select "Open...", select the file to annotate, and click the Open button.
 Alternatively, right-click an image file in the Finder,
 hover over "Open With...", and select "CleanShot X".
 
@@ -224,10 +225,10 @@ hover over "Open With...", and select "CleanShot X".
 CleanShot Cloud provides cloud storage for your assets,
 which can be images and screen recordings.
 It provides an easy way to share assets with others.
-1GB of space is provided for free.
+1 GB of space is provided with a paid Basic license.
 A paid Pro plan includes unlimited storage.
 
-To see your "CloudShot Cloud" page, browse https://cleanshot.com/cloud,
+To see your "CleanShot Cloud" page, browse https://cleanshot.com/cloud,
 click "Log in", and enter your credentials.
 
 Each asset appears in a rectangle containing its name,
@@ -237,7 +238,7 @@ To rename an item, hover over it and click its Rename button.
 Then type the new name and press return.
 
 To download an item, hover over it and click its Download button.
-It will be downloaded into the ~/Downloads folder.
+By default, it will be downloaded into the ~/Downloads folder.
 
 To share an item with others,
 click the "Copy link" button in its lower-right corner.
@@ -277,13 +278,16 @@ or "Record in Studio Mode".
 The difference between these is what happens when you stop the recording
 and which editing options are available.
 
-When recording is stopped in "Record Screen", an audio dialog appears.
+When recording is stopped in "Record Video", an audio dialog appears.
 This allows you to preview the video,
 including audio from the microphone and the system.
 There are sliders that adjust the volume of each.
-Click the "Don't Merge" button to
+
+When both microphone and system audio were recorded,
+click the "Don't Merge" button to
 keep those audio tracks separate with their own volumes, or
 click the "Merge Audio" button to merge them into a single audio track.
+
 Next, a floating screenshot appears in the lower-right corner of the screen.
 Hover over it to reveal a Quick Access Overlay.
 Click the "Open Video Editor" button (scissors icon)
