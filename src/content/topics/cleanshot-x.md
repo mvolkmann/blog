@@ -165,8 +165,9 @@ of the drawn segments can be changed.
 With the Highlighter tool, when dragging over text,
 the highlight must be a horizontal line and
 its thickness matches the text regardless of the selected thickness.
-I don't understand the purpose of the lock and unlock states
-when the Highlighter tool is selected.
+The lock button prevents the highlight you've drawn from being selected.
+This allows you to apply multiple highlights over the same area
+without accidentally selecting or moving the existing ones.
 
 The "Add background" button is a toggle.
 When selected, a left nav opens, as shown in the screenshot above.
