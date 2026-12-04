@@ -143,8 +143,9 @@ based on what has been typed so far.
 For example, typing "yt" will find the YouTube application
 because its name contains those letters in that order.
 
-There are many commonly used commands whose names begin with "Search".
-Type that to see them.
+There are many commonly used commands whose names
+begin with "Search" and "Toggle".
+Type either of those to see them.
 
 Item names appear on the left side and their type appears on the right side.
 The supported types include:
