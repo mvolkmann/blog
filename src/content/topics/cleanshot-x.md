@@ -86,6 +86,7 @@ automatically move to the monitor containing the cursor.
 Hovering over it reveals the following buttons:
 Copy, Save, Close, "Open Annotate tool", "Pin to the screen",
 and "Upload to CleanShot Cloud".
+See the "CleanShot Cloud" section below.
 
 <img title="CleanShot Quick Access Overlay with hover"
   alt="CleanShot Quick Access Overlay with hover" style="width: 50%"
@@ -258,8 +259,14 @@ It provides an easy way to share assets with others.
 1 GB of space is provided with a paid Basic license.
 A paid Pro plan includes unlimited storage.
 
-To see your "CleanShot Cloud" page, browse https://cleanshot.com/cloud,
+To see your "CleanShot Cloud" page, browse https://cleanshot.com,
 click "Log in", and enter your credentials.
+The screenshot below shows this page with two uploaded assets,
+a screen recording and a screen capture.
+
+<img title="CleanShot Cloud"
+  alt="CleanShot Cloud" style="width: 100%"
+  src="/blog/assets/cleanshot-cloud.png">
 
 Each asset appears in a rectangle containing its name,
 the date and time it was uploaded, and the buttons described below.
@@ -352,7 +359,9 @@ Editing options include:
 - select amount of motion blur
 - select zoom animations (Smooth or Dynamic)
 
-To add zoom segments to the video, 
+To rename a screen recording, click its title at the top and enter a new name.
+
+To add zoom segments to the video,
 click an empty spot just above the video track where the zoom should begin
 and drag to where it should end.
 This is best done in a section of the video where the screen is not scrolling.
@@ -365,4 +374,13 @@ zoom level, mode (Follow Cursor or Manual), and animation settings.
 Manual zooms can be dragged to a specific area of the video
 whose size is determined by the zoom level.
 
+To split a video clip into two, so one can be trimmed or deleted,
+move the scrubber to the timestamp where the split should occur
+and select Edit ... Split Clip at Playhead (or press cmd-b).
+To trim a clip, drag one of its ends.
+To delete a clip, select it and press the delete key.
+
 To delete a zoom segment, select it and press the delete key.
+
+To upload a screen recording to CleanShot Cloud,
+click the cloud button in the upper-right.
