@@ -6,28 +6,138 @@ layout: topic-layout.njk
 
 ## Overview
 
-TODO: Describe what oMLX is and what it's used for.
+[oMLX](https://omlx.ai/) is an open-source inference server that runs AI models
+locally on an Apple Silicon Mac using Apple's MLX framework. Use it to chat,
+summarize documents, analyze images with a vision model, or supply a local model
+to an editor or an application. A macOS menu bar app manages the server, and a
+browser dashboard handles model downloads, settings, chat, and benchmarks.
+Applications can connect through OpenAI-compatible and Anthropic-compatible
+HTTP endpoints. [Project documentation](https://github.com/jundot/omlx)
+
+oMLX can process multiple requests together through continuous batching. It also
+stores blocks of the model's key-value (KV) cache in memory and on SSD. When a
+later request starts with the same conversation or document text, the server can
+reuse matching blocks, even after a restart, to reduce the time before the first
+token. [Cache documentation](https://github.com/jundot/omlx#tiered-kv-cache-hot--cold)
 
 ## Installing
 
-TODO: Describe how to install oMLX.
+On Apple Silicon with macOS 15 or newer, download the `.dmg` from the
+[oMLX releases page](https://github.com/jundot/omlx/releases/latest). Open it,
+drag oMLX to Applications, and launch it. The welcome screen walks through
+choosing a model directory, starting the server, and downloading a first model.
+The app includes updates and precompiled Metal kernels.
+
+For a command-line installation, use the project's Homebrew tap.
+
+```sh
+brew tap jundot/omlx https://github.com/jundot/omlx
+brew install jundot/omlx/omlx
+```
+
+To build the native Metal kernels with Homebrew, add `--with-custom-kernel` to
+the install command. That build requires full Xcode with the Metal toolchain.
+The `.dmg` is the simplest way to get the kernels already built.
+[Installation documentation](https://github.com/jundot/omlx#install)
 
 ## Configuring
 
-TODO: Describe how to configure oMLX, including commonly modified options.
+Open the dashboard at `http://127.0.0.1:8000/admin`. Use its global settings for
+server options and the settings for an individual model to tune its behavior.
+The server persists global settings in `~/.omlx/settings.json`. Options passed to
+`omlx serve` take precedence. [CLI configuration](https://github.com/jundot/omlx#cli-configuration)
+
+| Setting | Starting point |
+| --- | --- |
+| Model directory | Use `~/.omlx/models` or point oMLX at an existing directory with one subdirectory per model. |
+| Host and port | Use `127.0.0.1:8000` for clients on the same Mac. Set a main API key before binding to a LAN address. Change the port if another service uses it. |
+| API key | Use the main oMLX key as the bearer token in API clients when authentication is enabled. |
+| Memory guard | Start with **Balanced**. Try **Safe** or a smaller model if Activity Monitor shows sustained memory pressure. |
+| SSD cache | Set a fixed cap, such as `20GB`, if you want a predictable disk budget. The `auto` limit can use about half of available space when the cache is empty. |
+| Concurrent requests | Leave the default for initial testing. Lower it if several requests at once put the Mac under memory pressure. |
+| Context and output limits | For one local user, start with an 8,192-token prompt limit and up to 2,048 generated tokens. Raise the prompt limit when you need to work with longer files or conversations. |
+| Sampling and model lifetime | Start with the model's defaults for temperature and `top_p`. Set an idle unload timeout to reclaim memory, or pin a model you want to keep loaded. |
+
+You can also assign a model alias for clients that need a stable name. Check
+`GET /v1/models` for the ID the server advertises.
+[Per-model settings](https://github.com/jundot/omlx#per-model-settings)
 
 ## Models
 
-TODO: Describe the best models to use with oMLX on my laptop which has an M5 Pro processor, 48 GB of memory, and a 2 TB SSD.
+For an M5 Pro laptop with 48 GB of unified memory and a 2 TB SSD, start with
+**Qwen3.6-35B-A3B in 4-bit** for coding and general chat. Keep **Gemma 4 12B**
+as a smaller option for everyday writing and image prompts, or try
+**gpt-oss-20b** for text-only reasoning. These are starting points for different
+workloads.
+
+| Model | Approximate download | When to use it |
+| --- | ---: | --- |
+| `mlx-community/Qwen3.6-35B-A3B-4bit` | 20.4 GB | Start here for code explanations, refactoring, and general chat. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main) |
+| `mlx-community/gemma-4-12B-it-4bit` | 6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main) |
+| `mlx-community/gpt-oss-20b-MXFP4-Q8` | 12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/) |
+
+The SSD can hold several downloads and the disk cache. The 48 GB of unified
+memory is shared by macOS, other apps, model weights, and inference buffers.
+Run one large model at a time and increase the context limit gradually while
+checking **Memory Pressure** in Activity Monitor. If you have headroom and want
+to compare quality, try a 6-bit Qwen build. One oMLX community run on a 48 GB
+M5 Pro reported 28.2 GB of peak MLX memory for that build at a 4,096-token
+context. [Benchmark and settings](https://omlx.ai/benchmarks/performance/t0s5qz7z)
 
 ## Running
 
-TODO: Describe how to start oMLX and enter prompts.
+1. Launch oMLX and start the server from its menu bar controls if it is stopped.
+2. In the dashboard at `http://127.0.0.1:8000/admin`, open the model downloader.
+   Search Hugging Face for one of the repository IDs above and download the MLX model.
+3. Open `http://127.0.0.1:8000/admin/chat`, select the model, and send a prompt
+   such as `Show a JavaScript example that groups an array of objects by a property.`
+   The first request can take longer while oMLX loads the model.
+
+With the Homebrew installation, use `omlx start` to run the server in the
+background and `omlx stop` to shut it down. To run it in the foreground and see
+the logs in your terminal, use the command below and press Ctrl+C to stop it.
+[Server quickstart](https://github.com/jundot/omlx#quickstart)
+
+```sh
+omlx serve --model-dir ~/.omlx/models
+```
+
+To check that an API client can reach the server, list its models with the
+following command. Set `OMLX_API_KEY` in your shell to the main key from your
+oMLX settings first. Omit the `-H` line if authentication is disabled.
+
+```sh
+curl -fsS \
+  -H "Authorization: Bearer $OMLX_API_KEY" \
+  http://127.0.0.1:8000/v1/models
+```
 
 ## VS Code
 
-TODO: Describe how to run oMLX from inside VS Code.
+Use VS Code's **Custom Endpoint** provider to send chat requests to the local
+oMLX server. You can start the Homebrew-managed server with `omlx start` from
+the integrated terminal. For the macOS app, use its menu bar controls or run
+`~/.omlx/bin/omlx start` in the integrated terminal. Use the model-list command
+above to copy a model ID. [oMLX command-line quickstart](https://github.com/jundot/omlx#cli)
+
+1. In the Command Palette, run **Chat: Manage Language Models**. Choose
+   **Add Models** → **Custom Endpoint**.
+2. Name the group `oMLX`, use your oMLX API key when prompted, and select
+   **Chat Completions** as the API type.
+3. In the generated `chatLanguageModels.json`, set the model `id` to the exact
+   ID from `/v1/models` and its `url` to
+   `http://127.0.0.1:8000/v1/chat/completions`. Set `maxInputTokens` and
+   `maxOutputTokens` to match the limits you chose in oMLX. For a model that
+   supports tool calling, set `toolCalling` to `true` so it can appear for agent use.
+4. Save the file, select the oMLX model in the Chat model picker, and send a test
+   prompt. If you use the Copilot harness and the model is missing, check the
+   `chat.agentHost.byokModels.enabled` setting.
+   [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 
 ## Alternatives
 
-TODO: Describe alternatives to oMLX, including their pros and cons when compared to oMLX.
+| Alternative | Advantages | Trade-offs compared with oMLX |
+| --- | --- | --- |
+| Ollama | A model catalog, a short `ollama run` workflow, and a local API. Available on macOS, Linux, and Windows. | Its library and model configuration follow Ollama's own conventions. oMLX offers a browser dashboard for inspecting model residency, running benchmarks, and tuning its two-tier cache. [Ollama documentation](https://docs.ollama.com/) |
+| LM Studio | A desktop interface for finding models and managing chats, support for MLX and GGUF on Apple Silicon, and a local OpenAI-compatible server. | LM Studio centers on its desktop chat workflow. oMLX centers on managing a model server from the menu bar, with a browser dashboard and controls for sharing cached prompt prefixes across requests. [LM Studio documentation](https://lmstudio.ai/docs/app/basics) |
+| MLX LM | Direct access to MLX text generation from Python or the shell, with tools for quantizing and fine-tuning models. | You manage the Python environment and server yourself. oMLX adds a model downloader, a dashboard, and automatic loading and eviction when serving several models. [MLX LM documentation](https://github.com/ml-explore/mlx-lm) |
