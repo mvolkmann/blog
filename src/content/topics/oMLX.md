@@ -102,6 +102,9 @@ Some details about these models are provided in the table below.
 I tried the model pjain001/Inkling-2-Mini-oQ8e⁠, which is an 8-bit model,
 but it was very slow on my computer
 compared to mlx-community/Inkling-2-Mini-oQ4e-mtp.
+Codex says "Inkling-2-Mini-oQ4e-mtp looks like the better fit
+for long chats on your laptop. Your oMLX logs show that
+Inkling-2-Mini-oQ8e also ran successfully, though with less memory headroom."
 
 The SSD can hold several downloads and the disk cache. The 48 GB of unified
 memory is shared by macOS, other apps, model weights, and inference buffers.
