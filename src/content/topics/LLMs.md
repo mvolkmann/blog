@@ -41,33 +41,33 @@ Before downloading one, verify that
 your inference engine supports the model architecture,
 the way it is packaged, and any quantization scheme it uses.
 
+Popular formats include:
+
 - **Safetensors (`.safetensors`)** stores arrays of model weights. Hugging Face
   Transformers models commonly include one or more weight files, a separate
   `config.json` that describes the architecture, and tokenizer files. When the
   weights are split into multiple files called shards, an index maps each
   weight tensor to its file. Keep these files together when downloading the
-  model. [Safetensors documentation](https://huggingface.co/docs/safetensors/index)
-  [Transformers model-loading documentation](https://huggingface.co/docs/transformers/en/models)
+  model.
+
 - **GGUF (`.gguf`)** packages model weights with metadata about the architecture
   and tokenizer, usually in one file. It is designed for local inference with
   engines such as `llama.cpp` and supports both floating-point weights and
   quantized variants such as `Q4_K_M`. Large releases can be split across files,
   and some multimodal models also need a separate vision projector file.
-  [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)
-  [llama.cpp documentation](https://github.com/ggml-org/llama.cpp)
+
 - **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
   They typically use `.safetensors` for weights and include a configuration and
   tokenizer files. The configuration describes how to load any MLX-quantized
   weights. For oMLX's native engine, look for a release built for MLX, such as
   one from `mlx-community`. The `.safetensors` extension alone tells you how
   the tensors are stored, so check the model card for runtime compatibility.
-  [MLX LM documentation](https://github.com/ml-explore/mlx-lm)
-  [oMLX model documentation](https://github.com/jundot/omlx#models)
+
 - **PyTorch checkpoints (`.bin`, `.pt`, or `.pth`)** typically contain a
   model's saved parameters. A training checkpoint can also include optimizer
   state so training can resume. Older Hugging Face repositories may use
   `pytorch_model.bin` for their weights.
-  [PyTorch checkpoint documentation](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
+
 - **ONNX (`.onnx`)** describes the model as a graph of operations for inference
   with engines such as ONNX Runtime. An export can include the weights in the
   graph file or store them in accompanying data files.
