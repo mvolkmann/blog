@@ -138,6 +138,18 @@ To submit prompts, browse `http://localhost:8000/admin`,
 click "Chat" at the top, and enter a prompt in the text input at the bottom.
 
 While you can enter prompts in the oMLX app, the web interface is better.
+The web interface can:
+
+- keep multiple conversations, search them, and pin them
+- start a temporary chat that isn't saved in the chat history
+- export and import a conversion as JSON
+- attach files in many formats including text, Markdown, PDF,
+  Word, and PowerPoint if document processing is enabled
+- upload audio and video files for transcription
+  if a compatible speech-to-text model is installed
+- use configured MCP tools in a conversation,
+  such as a filesystem tool
+- and more
 
 To see the results of past prompts, click on in the left nav.
 
