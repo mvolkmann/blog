@@ -42,7 +42,7 @@ The `.dmg` is the simplest way to get the kernels already built.
 
 ## Configuring
 
-Open the dashboard at `http://127.0.0.1:8000/admin`.
+Open the dashboard at `http://localhost:8000/admin`.
 Click "Settings" at the top, and then
 select Global Settings" for server options.
 
@@ -104,9 +104,9 @@ checking **Memory Pressure** in Activity Monitor.
 ## Running
 
 1. Launch oMLX and start the server from its menu bar controls if it is stopped.
-2. In the dashboard at `http://127.0.0.1:8000/admin`, open the model downloader.
+2. In the dashboard at `http://localhost:8000/admin`, open the model downloader.
    Search Hugging Face for one of the repository IDs above and download the MLX model.
-3. Open `http://127.0.0.1:8000/admin/chat`, select the model, and send a prompt
+3. Open `http://localhost:8000/admin/chat`, select the model, and send a prompt
    such as `Show a JavaScript example that groups an array of objects by a property.`
    The first request can take longer while oMLX loads the model.
 
@@ -126,8 +126,33 @@ oMLX settings first. Omit the `-H` line if authentication is disabled.
 ```sh
 curl -fsS \
   -H "Authorization: Bearer $OMLX_API_KEY" \
-  http://127.0.0.1:8000/v1/models
+  http://localhost:8000/v1/models
 ```
+
+## Web Search
+
+oMLX can search the web from the dashboard chat.
+Open `http://localhost:8000/admin/chat` and select a model that
+supports tool calling, such as `mlx-community/Inkling-2-Mini-oQ4e-mtp`.
+Click the "+" button at the bottom of the chat pane,
+and toggle on "Web search".
+Then enter a prompt.
+
+This uses search provider "DDGS Total" by default.
+This searches across multiple engines, including DuckDuckGo.
+It merges results, removes duplicate URLs,
+and ranks them before passing them to the model.
+
+To change the search provider, browse localhost:8000/admin,
+click "Settings" at the top and select "Integration Settings",
+scroll down to the "Web Search" section, and
+select another provider from the "Search provider" dropdown.
+For example, you can select "DuckDuckGo".
+Some search providers require an API key.
+Click the "Test search" button to test the provider
+before saving the settings changes.
+
+[oMLX web search settings](https://github.com/jundot/omlx/pull/2596)
 
 ## VS Code
 
@@ -143,7 +168,7 @@ above to copy a model ID. [oMLX command-line quickstart](https://github.com/jund
    **Chat Completions** as the API type.
 3. In the generated `chatLanguageModels.json`, set the model `id` to the exact
    ID from `/v1/models` and its `url` to
-   `http://127.0.0.1:8000/v1/chat/completions`. Set `maxInputTokens` and
+   `http://localhost:8000/v1/chat/completions`. Set `maxInputTokens` and
    `maxOutputTokens` to match the limits you chose in oMLX. For a model that
    supports tool calling, set `toolCalling` to `true` so it can appear for agent use.
 4. Save the file, select the oMLX model in the Chat model picker, and send a test
