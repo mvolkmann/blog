@@ -135,7 +135,7 @@ oMLX can search the web from the dashboard chat.
 Open `http://localhost:8000/admin/chat` and select a model that
 supports tool calling, such as `mlx-community/Inkling-2-Mini-oQ4e-mtp`.
 Click the "+" button at the bottom of the chat pane,
-and toggle on "Web search".
+and toggle on "Web search". This is not on by default.
 Then enter a prompt.
 
 This uses search provider "DDGS Total" by default.
