@@ -158,6 +158,36 @@ It will remain enabled until that button is clicked.
 
 [oMLX web search settings](https://github.com/jundot/omlx/pull/2596)
 
+## Writing Files
+
+To enable writing files, I created the file `$HOME/.omlx/mcp.json`
+containing the following:
+
+```json
+{
+  "servers": {
+    "filesystem": {
+      "transport": "stdio",
+      "command": "/usr/local/bin/npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/mark/Documents"
+      ],
+      "env": {
+        "PATH": "/usr/local/bin:/usr/bin:/bin"
+      },
+      "enabled": true,
+      "timeout": 60
+    }
+  }
+}
+```
+
+Then I opened the oMLX "Global Settings" from the web UI,
+scrolled down to "MCP", and set its "Config Path"
+to `/Users/{my-user-name}/.omlx/mcp.json`.
+
 ## VS Code
 
 Use VS Code's **Custom Endpoint** provider to send chat requests to the local
