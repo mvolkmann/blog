@@ -51,7 +51,7 @@ The server persists global settings in `~/.omlx/settings.json`.
 Options passed to the `omlx serve` command take precedence.
 [CLI configuration](https://github.com/jundot/omlx#cli-configuration)
 
-| Setting                      | Starting point                                                                                                                                          |
+| Global Setting               | Suggested starting value                                                                                                                                |
 |------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
 | API key                      | Use the main oMLX key as the bearer token in API clients when authentication is enabled.                                                                |
 | Host and Port                | Use `127.0.0.1:8000` for clients on the same Mac. Set a main API key before binding to a LAN address. Change the port if another service uses it.       |
@@ -70,15 +70,17 @@ You can also assign a model alias for clients that need a stable name. Check
 
 ## Models
 
-For an M5 Pro laptop with 48 GB of unified memory and a 2 TB SSD, start with
-**Qwen3.6-35B-A3B in 4-bit** for coding and general chat. Keep **Gemma 4 12B**
-as a smaller option for everyday writing and image prompts, or try
-**gpt-oss-20b** for text-only reasoning. These are starting points for different
-workloads.
+As an example, for a Mac computer with an M5 Pro processor,
+48 GB of unified memory, and a 2 TB SSD, start with these models:
+
+- **Qwen3.6-35B-A3B** or **Inkling 2 Mini** in 4-bit for coding and general chat.
+- **Gemma 4 12B** as a smaller option for everyday writing and image prompts.
+- **gpt-oss-20b** for text-only reasoning.
 
 | Model                                | Approximate download | When to use it                                                                                                                                                                                                                                                                                                       |
 |--------------------------------------|---------------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `mlx-community/Qwen3.6-35B-A3B-4bit` |              20.4 GB | Start here for code explanations, refactoring, and general chat. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main) |
+| `mlx-community/Inkling-2-Mini-oQ4e-mtp` |           16.8 GB | Try for coding, general chat, and image prompts. One oMLX community run on a 48 GB M5 Pro reported 20.4 GB of peak MLX memory and about 39 generated tokens per second at a 4,096-token context. [Model details](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) [Benchmark and settings](https://omlx.ai/benchmarks/performance/6m8vasbd) |
 | `mlx-community/gemma-4-12B-it-4bit`  |               6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main)                                                                                                                   |
 | `mlx-community/gpt-oss-20b-MXFP4-Q8` |              12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/)                                                                                                   |
 
