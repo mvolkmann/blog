@@ -194,17 +194,17 @@ To use oMLX from a chat inside VS Code:
 By default, the prompt assumes it is related to the focused source file.
 If lines in the file are selected, it assumes the prompt is related to those.
 
-I asked Codex 'Does the model picker revert to "Copilot Fusion" every time
-VS Code is restarted? Is there a way to change it to default to oMLX?"
-It said the following:
+To set a specific model served by oMLX as the default for new chats:
 
-No. VS Code normally remembers the last model you picked for that chat location and session type. If it can’t resolve your oMLX model on startup, it can fall back to Copilot Fusion or Auto. VS Code model selection behavior · Reported startup fallback
+1. Open the command palette.
+1. Select "Preferences: Open User Settings (JSON)".
+1. Open ~/Library/Application Support/Code/User/chatLanguageModels.json
+   to determine the desired model id.
+1. Add the line "chat.defaultModel": "{model-id}"
 
-It is not remembering to use oMLX and "Inkling 2 Mini" for me.
-
-You can set a specific model served by oMLX as the default for new chats. On your Mac, open the Command Palette with ⌘⇧P, run Preferences: Open User Settings (JSON), and add:
-"chat.defaultModel": "<model id from chatLanguageModels.json>"
-Replace the placeholder with the exact id from the model entry in your oMLX group. Start oMLX, then open a new chat to verify the picker shows that model. Existing chats keep their own selection, and a managed organization default can take precedence.
+Replace the placeholder with the exact id
+from the model entry in your oMLX group.
+Start oMLX, then open a new chat to verify the picker shows that model.
 
 [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 
