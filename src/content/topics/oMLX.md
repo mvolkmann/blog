@@ -6,10 +6,13 @@ layout: topic-layout.njk
 
 ## Overview
 
-[oMLX](https://omlx.ai/) is an open-source inference server that runs AI models
-locally on an Apple Silicon Mac using Apple's MLX framework. Use it to chat,
-summarize documents, analyze images with a vision model, or supply a local model
-to an editor or an application. A macOS menu bar app manages the server, and a
+Open Machine Learning X [oMLX](https://omlx.ai/)
+is an open-source inference server that runs AI models locally.
+It uses Apple's open source MLX array framework
+that is designed for machine learning on Apple Silicon.
+Use oMLX to chat, summarize documents, analyze images with a vision model,
+or supply a local model to an editor or an application.
+A macOS menu bar app manages the server, and a
 browser dashboard handles model downloads, settings, chat, and benchmarks.
 Applications can connect through OpenAI-compatible and Anthropic-compatible
 HTTP endpoints. [Project documentation](https://github.com/jundot/omlx)
