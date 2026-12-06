@@ -25,11 +25,12 @@ token. [Cache documentation](https://github.com/jundot/omlx#tiered-kv-cache-hot-
 
 ## Installing
 
-On Apple Silicon with macOS 15 or newer, download the `.dmg` from the
-[oMLX releases page](https://github.com/jundot/omlx/releases/latest). Open it,
-drag oMLX to Applications, and launch it. The welcome screen walks through
-choosing a model directory, starting the server, and downloading a first model.
-The app includes updates and precompiled Metal kernels.
+On Macs with an Apple Silicon processor, running macOS 15 or newer,
+download the `.dmg` from the
+[oMLX releases page](https://github.com/jundot/omlx/releases/latest).
+Open it, drag oMLX to Applications, and launch it.
+The welcome screen walks through choosing a model directory,
+starting the server, and downloading a first model.
 
 For a command-line installation, use the project's Homebrew tap.
 
