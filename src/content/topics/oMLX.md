@@ -180,10 +180,30 @@ above to copy a model ID. [oMLX command-line quickstart](https://github.com/jund
    For a model that supports tool calling, set `toolCalling` to `true`
    so it can appear for agent use.
 1. Save the file.
-1. Select the oMLX model in the Chat model picker, and send a test prompt.
 
-If you use the Copilot harness and the model is missing,
-check the `chat.agentHost.byokModels.enabled` setting.
+To use oMLX from a chat inside VS Code:
+
+1. Open the chat pane by selecting View ... Chat or press cmd-ctrl-i.
+1. Click the "Chat" tab if not already selected.
+1. Click the name of the model picker below the chat input,
+   such as "Copilot Fusion".
+1. In the dialog that appears, click "+" to select a new model picker,
+   or click the name of a previously pinned model picker such as oMLX.
+   Then click a model such as "Inkling 2 Mini".
+1. Enter a prompt.
+
+By default, the prompt assumes it is related to the focused source file.
+If lines in the file are selected, it assumes the prompt is related to those.
+
+I asked Codex 'Does the model picker revert to "Copilot Fusion" every time
+VS Code is restarted? Is there a way to change it to default to oMLX?"
+It said the following:
+
+No. VS Code normally remembers the last model you picked for that chat location and session type. If it can’t resolve your oMLX model on startup, it can fall back to Copilot Fusion or Auto. VS Code model selection behavior · Reported startup fallback
+
+You can set a specific model served by oMLX as the default for new chats. On your Mac, open the Command Palette with ⌘⇧P, run Preferences: Open User Settings (JSON), and add:
+"chat.defaultModel": "<model id from chatLanguageModels.json>"
+Replace the placeholder with the exact id from the model entry in your oMLX group. Start oMLX, then open a new chat to verify the picker shows that model. Existing chats keep their own selection, and a managed organization default can take precedence.
 
 [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 
