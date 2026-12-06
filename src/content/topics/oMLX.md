@@ -166,19 +166,26 @@ the integrated terminal. For the macOS app, use its menu bar controls or run
 `~/.omlx/bin/omlx start` in the integrated terminal. Use the model-list command
 above to copy a model ID. [oMLX command-line quickstart](https://github.com/jundot/omlx#cli)
 
-1. In the Command Palette, run **Chat: Manage Language Models**. Choose
-   **Add Models** → **Custom Endpoint**.
-2. Name the group `oMLX`, use your oMLX API key when prompted, and select
-   **Chat Completions** as the API type.
-3. In the generated `chatLanguageModels.json`, set the model `id` to the exact
-   ID from `/v1/models` and its `url` to
-   `http://localhost:8000/v1/chat/completions`. Set `maxInputTokens` and
-   `maxOutputTokens` to match the limits you chose in oMLX. For a model that
-   supports tool calling, set `toolCalling` to `true` so it can appear for agent use.
-4. Save the file, select the oMLX model in the Chat model picker, and send a test
-   prompt. If you use the Copilot harness and the model is missing, check the
-   `chat.agentHost.byokModels.enabled` setting.
-   [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
+1. Open the Command Palette and select "Chat: Manage Language Models".
+1. Choose "Add Models".
+1. Choose "Custom Endpoint".
+1. Name the group `oMLX`
+1. Enter your oMLX API key when prompted.
+1. Select "Chat Completions" as the API type.
+1. In the generated `chatLanguageModels.json`,
+   set the model `id` to the exact ID from `/v1/models`
+   and its `url` to `http://localhost:8000/v1/chat/completions`.
+1. Set `maxInputTokens` and `maxOutputTokens`
+   to match the limits you chose in oMLX.
+   For a model that supports tool calling, set `toolCalling` to `true`
+   so it can appear for agent use.
+1. Save the file.
+1. Select the oMLX model in the Chat model picker, and send a test prompt.
+
+If you use the Copilot harness and the model is missing,
+check the `chat.agentHost.byokModels.enabled` setting.
+
+[VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 
 ## Alternatives
 
