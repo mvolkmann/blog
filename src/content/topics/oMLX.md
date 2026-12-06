@@ -185,8 +185,7 @@ To use oMLX from a chat inside VS Code:
 
 1. Open the chat pane by selecting View ... Chat or press cmd-ctrl-i.
 1. Click the "Chat" tab if not already selected.
-1. Click the name of the model picker below the chat input,
-   such as "Copilot Fusion".
+1. Click the model name below the chat input, such as "Copilot Fusion".
 1. In the dialog that appears, click "+" to select a new model picker,
    or click the name of a previously pinned model picker such as oMLX.
    Then click a model such as "Inkling 2 Mini".
@@ -200,6 +199,8 @@ VS Code is restarted? Is there a way to change it to default to oMLX?"
 It said the following:
 
 No. VS Code normally remembers the last model you picked for that chat location and session type. If it can’t resolve your oMLX model on startup, it can fall back to Copilot Fusion or Auto. VS Code model selection behavior · Reported startup fallback
+
+It is not remembering to use oMLX and "Inkling 2 Mini" for me.
 
 You can set a specific model served by oMLX as the default for new chats. On your Mac, open the Command Palette with ⌘⇧P, run Preferences: Open User Settings (JSON), and add:
 "chat.defaultModel": "<model id from chatLanguageModels.json>"
