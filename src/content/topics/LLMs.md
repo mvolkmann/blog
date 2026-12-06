@@ -6,33 +6,40 @@ layout: topic-layout.njk
 
 ## Overview
 
-A large language model (LLM) is a neural network trained on large amounts of
-text to learn patterns in language. Most LLMs used for chat are based on the
-Transformer architecture and are trained to predict the next token in a
-sequence. Training adjusts the model's numerical parameters, including its
-weights. A model labeled `8B` has roughly eight billion parameters.
-[Hugging Face LLM course](https://huggingface.co/learn/llm-course/chapter1/6)
+A large language model (LLM) is a neural network
+trained on large amounts of text to learn patterns in language.
+Most LLMs used for chat are based on the Transformer architecture
+and are trained to predict the next token in a sequence.
+Training adjusts the model's numerical parameters, including its weights.
+A model labeled `8B` has roughly eight billion parameters.
 
-When you enter a prompt, a tokenizer splits it into tokens, such as words,
-parts of words, and punctuation. During inference, the model uses the prompt
-and the tokens it has already generated to predict what could come next.
-The inference engine selects a token and repeats the process to produce a
-response. The context window limits how many tokens the model can consider at
-once, including the prompt, conversation history supplied by the application,
+When a prompt is entered, a tokenizer splits it into
+tokens, such as words, parts of words, and punctuation.
+During inference, the model uses the prompt and
+the tokens it has already generated to predict what could come next.
+The inference engine selects a token and
+repeats the process to produce a response.
+The context window limits how many tokens the model can consider at once,
+including the prompt, conversation history supplied by the application,
 and generated response.
-[Text generation and context length](https://huggingface.co/learn/llm-course/chapter1/8)
 
-LLMs can draft text, summarize documents, translate languages, and generate
-code. They can also produce plausible but incorrect answers. When running a
-model locally, you need memory for both its weights and the data the inference
-engine keeps as it processes the context. Quantizing the weights can make a
-larger model fit on the same computer.
+LLMs can draft text, summarize documents, translate languages,
+and generate code.
+They can also produce plausible but incorrect answers.
+When running a model locally, memory is required for both its weights
+and the data the inference engine keeps as it processes the context.
+Quantizing the weights can make a larger model fit on the same computer.
+
+## Inference Engines
+
+TODO: Describe the role of inference engines and list of popular inference engines.
 
 ## Formats
 
-The same model can be distributed in several formats. Before downloading it,
-check that your inference engine supports the model architecture, the way it
-is packaged, and any quantization scheme it uses.
+The same model can be distributed in several formats.
+Before downloading one, verify that
+your inference engine supports the model architecture,
+the way it is packaged, and any quantization scheme it uses.
 
 - **Safetensors (`.safetensors`)** stores arrays of model weights. Hugging Face
   Transformers models commonly include one or more weight files, a separate
@@ -64,12 +71,10 @@ is packaged, and any quantization scheme it uses.
 - **ONNX (`.onnx`)** describes the model as a graph of operations for inference
   with engines such as ONNX Runtime. An export can include the weights in the
   graph file or store them in accompanying data files.
-  [Hugging Face ONNX export documentation](https://huggingface.co/docs/optimum-onnx/onnx/usage_guides/export_a_model)
 
-Labels such as `GPTQ` and `AWQ` identify quantization methods. Models using
-these methods can also be distributed in `.safetensors` files and need an
-inference engine that supports the advertised method.
-[vLLM quantization documentation](https://docs.vllm.ai/en/latest/features/quantization/)
+Labels such as `GPTQ` and `AWQ` identify quantization methods.
+Models using these methods can also be distributed in `.safetensors` files
+and need an inference engine that supports the advertised method.
 
 ## Quantization
 
