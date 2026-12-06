@@ -30,11 +30,7 @@ When running a model locally, memory is required for both its weights
 and the data the inference engine keeps as it processes the context.
 Quantizing the weights can make a larger model fit on the same computer.
 
-## Inference Engines
-
-TODO: Describe the role of inference engines and list of popular inference engines.
-
-## Formats
+## Model Formats
 
 The same model can be distributed in several formats.
 Before downloading one, verify that
@@ -75,6 +71,52 @@ Popular formats include:
 Labels such as `GPTQ` and `AWQ` identify quantization methods.
 Models using these methods can also be distributed in `.safetensors` files
 and need an inference engine that supports the advertised method.
+
+## Inference Engines
+
+An inference engine runs a trained model.
+It loads the model weights,
+runs the model's computations on a CPU or accelerator such as a GPU,
+and uses the model's scores to select the next token.
+It typically keeps a key-value (KV) cache so the model can
+reuse earlier attention computations as it generates more tokens.
+Engines built for serving can also batch work from multiple requests
+and stream text back as it is generated.
+
+Popular inference engines and libraries include the following.
+
+- **llama.cpp** runs GGUF models locally on CPUs and a range of GPUs.
+  It provides command-line tools and an HTTP server.
+
+- **MLX LM** runs language models on Apple Silicon using Apple's MLX
+  framework. It provides Python and command-line tools for generating text,
+  converting models, and quantizing weights.
+
+- **vLLM** serves models for many concurrent requests. It uses continuous
+  batching to add new requests while others are generating and PagedAttention
+  to manage KV cache memory. It includes an OpenAI-compatible HTTP API.
+
+- **SGLang** serves language and multimodal models and can reuse cached work
+  from the start of a prompt when several requests share the same prefix.
+
+- **TensorRT LLM** is NVIDIA's library for running and serving LLMs on its GPUs.
+  It supports execution across multiple GPUs for large models.
+
+- **ONNX Runtime GenAI** runs compatible ONNX model exports and provides
+  APIs for text generation.
+
+Tools for running models locally often package an engine
+with a way to download models and connect other applications.
+
+[oMLX](https://github.com/jundot/omlx)
+serves models using MLX LM on Apple Silicon.
+
+[Ollama](https://docs.ollama.com/)
+provides a command-line interface and a local API.
+
+[LM Studio](https://lmstudio.ai/docs/app/basics)
+provides a desktop interface for
+downloading and chatting with models.
 
 ## Quantization
 
