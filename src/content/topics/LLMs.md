@@ -88,22 +88,25 @@ Popular inference engines and libraries include the following.
 - **llama.cpp** runs GGUF models locally on CPUs and a range of GPUs.
   It provides command-line tools and an HTTP server.
 
-- **MLX LM** runs language models on Apple Silicon using Apple's MLX
-  framework. It provides Python and command-line tools for generating text,
-  converting models, and quantizing weights.
+- **MLX LM** runs language models on Apple Silicon
+  using Apple's MLX framework.
+  It provides Python and command-line tools for
+  generating text, converting models, and quantizing weights.
 
-- **vLLM** serves models for many concurrent requests. It uses continuous
-  batching to add new requests while others are generating and PagedAttention
-  to manage KV cache memory. It includes an OpenAI-compatible HTTP API.
+- **vLLM** serves models for many concurrent requests.
+  It uses continuous batching to add new requests while others are generating
+  and PagedAttention to manage KV cache memory.
+  It includes an OpenAI-compatible HTTP API.
 
-- **SGLang** serves language and multimodal models and can reuse cached work
-  from the start of a prompt when several requests share the same prefix.
+- **SGLang** serves language and multimodal models
+  and can reuse cached work from the start of a prompt
+  when several requests share the same prefix.
 
 - **TensorRT LLM** is NVIDIA's library for running and serving LLMs on its GPUs.
   It supports execution across multiple GPUs for large models.
 
-- **ONNX Runtime GenAI** runs compatible ONNX model exports and provides
-  APIs for text generation.
+- **ONNX Runtime GenAI** runs compatible ONNX model exports and
+  provides APIs for text generation.
 
 Tools for running models locally often package an engine
 with a way to download models and connect other applications.
