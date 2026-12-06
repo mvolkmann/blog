@@ -99,6 +99,10 @@ Some details about these models are provided in the table below.
 | `mlx-community/gemma-4-12B-it-4bit`           |               6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main)                                                                                                                                                                                 |
 | `mlx-community/gpt-oss-20b-MXFP4-Q8`          |              12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/)                                                                                                                                                                 |
 
+I tried the model pjain001/Inkling-2-Mini-oQ8e⁠, which is an 8-bit model,
+but it was very slow on my computer
+compared to mlx-community/Inkling-2-Mini-oQ4e-mtp.
+
 The SSD can hold several downloads and the disk cache. The 48 GB of unified
 memory is shared by macOS, other apps, model weights, and inference buffers.
 Run one large model at a time and increase the context limit gradually while
@@ -132,7 +136,7 @@ curl -fsS \
   http://localhost:8000/v1/models
 ```
 
-## Chatting
+## Chat
 
 To submit prompts, browse `http://localhost:8000/admin`,
 click "Chat" at the top, and enter a prompt in the text input at the bottom.
