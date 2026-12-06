@@ -152,6 +152,10 @@ Some search providers require an API key.
 Click the "Test search" button to test the provider
 before saving the settings changes.
 
+Once enabled, a "🌐 Search x" button will appear below the chat input,
+indicating that web search is enabled.
+It will remain enabled until that button is clicked.
+
 [oMLX web search settings](https://github.com/jundot/omlx/pull/2596)
 
 ## VS Code
