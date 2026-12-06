@@ -67,9 +67,12 @@ Options passed to the `omlx serve` command take precedence.
 | Temperature                  | Start with the model's defaults.                                                                                                                        |
 | Top P                        | Start with the model's defaults.                                                                                                                        |
 
-oMLX uses this default when an API request omits the model field.
-You can also assign a model alias for clients that need a stable name. Check
-`GET /v1/models` for the ID the server advertises.
+Since 8000 is a commonly used port by other servers,
+I changed the port to 1234.
+
+oMLX uses this default model when an API request omits the model field.
+You can also assign a model alias for clients that need a stable name.
+Check `GET /v1/models` for the ID the server advertises.
 [Per-model settings](https://github.com/jundot/omlx#per-model-settings)
 
 ## Models
@@ -101,7 +104,7 @@ memory is shared by macOS, other apps, model weights, and inference buffers.
 Run one large model at a time and increase the context limit gradually while
 checking **Memory Pressure** in Activity Monitor.
 
-## Running
+## Server
 
 1. Launch oMLX and start the server from its menu bar controls if it is stopped.
 2. In the dashboard at `http://localhost:8000/admin`, open the model downloader.
@@ -128,6 +131,15 @@ curl -fsS \
   -H "Authorization: Bearer $OMLX_API_KEY" \
   http://localhost:8000/v1/models
 ```
+
+## Chatting
+
+To submit prompts, browse `http://localhost:8000/admin`,
+click "Chat" at the top, and enter a prompt in the text input at the bottom.
+
+While you can enter prompts in the oMLX app, the web interface is better.
+
+To see the results of past prompts, click on in the left nav.
 
 ## Web Search
 
