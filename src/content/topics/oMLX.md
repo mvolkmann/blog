@@ -73,24 +73,29 @@ You can also assign a model alias for clients that need a stable name. Check
 As an example, for a Mac computer with an M5 Pro processor,
 48 GB of unified memory, and a 2 TB SSD, start with these models:
 
-- **Qwen3.6-35B-A3B** or **Inkling 2 Mini** in 4-bit for coding and general chat.
-- **Gemma 4 12B** as a smaller option for everyday writing and image prompts.
+- **Qwen3.6-35B-A3B in 6-bit** for coding and general chat. Try the 8-bit Qwen
+  build for a higher-precision comparison. Choose 4-bit Qwen or **Inkling 2 Mini**
+  when you want more memory available for other apps or longer prompts.
+- **Gemma 4 12B in 8-bit** for everyday writing and image prompts. The 4-bit
+  build uses less memory.
 - **gpt-oss-20b** for text-only reasoning.
 
-| Model                                | Approximate download | When to use it                                                                                                                                                                                                                                                                                                       |
-|--------------------------------------|---------------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `mlx-community/Qwen3.6-35B-A3B-4bit` |              20.4 GB | Start here for code explanations, refactoring, and general chat. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main) |
-| `mlx-community/Inkling-2-Mini-oQ4e-mtp` |           16.8 GB | Try for coding, general chat, and image prompts. One oMLX community run on a 48 GB M5 Pro reported 20.4 GB of peak MLX memory and about 39 generated tokens per second at a 4,096-token context. [Model details](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) [Benchmark and settings](https://omlx.ai/benchmarks/performance/6m8vasbd) |
-| `mlx-community/gemma-4-12B-it-4bit`  |               6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main)                                                                                                                   |
-| `mlx-community/gpt-oss-20b-MXFP4-Q8` |              12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/)                                                                                                   |
+Some details about these models are provided in the table below.
+
+| Model                                         | Approximate download | When to use it                                                                                                                                                                                                                                                                                                                                                                     |
+|-----------------------------------------------|---------------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `lmstudio-community/Qwen3.6-35B-A3B-MLX-6bit` |              29.1 GB | Start here for code explanations, refactoring, and general chat. An oMLX community run on a 48 GB M5 Pro reported 28.2 GB of peak MLX memory at a 4,096-token context. [Model files](https://huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-MLX-6bit/tree/main) [Benchmark and settings](https://omlx.ai/benchmarks/performance/t0s5qz7z)                                       |
+| `mlx-community/Qwen3.6-35B-A3B-mxfp8`         |              36.7 GB | Try this 8-bit build to compare answers on your coding tasks. A community run reported 35.2 GB of peak MLX memory at a 4,096-token context on the same hardware. Start with a short context when running it alongside other apps. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-mxfp8/tree/main) [Benchmark](https://omlx.ai/benchmarks/performance/pc1uzmoo) |
+| `mlx-community/Qwen3.6-35B-A3B-4bit`          |              20.4 GB | Use for coding and chat when you want more memory for other apps or longer prompts. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main)                                            |
+| `mlx-community/Inkling-2-Mini-oQ4e-mtp`       |              16.8 GB | Try for coding, general chat, and image prompts. One oMLX community run on a 48 GB M5 Pro reported 20.4 GB of peak MLX memory and about 39 generated tokens per second at a 4,096-token context. [Model details](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) [Benchmark and settings](https://omlx.ai/benchmarks/performance/6m8vasbd)                           |
+| `mlx-community/gemma-4-12B-it-8bit`           |              12.7 GB | Use for summaries, drafting, and questions about screenshots. A community run on a 48 GB M5 Pro reported 13.6 GB of peak MLX memory at a 4,096-token context. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-8bit/tree/main) [Benchmark and settings](https://omlx.ai/benchmarks/performance/eki7itf0)                                                          |
+| `mlx-community/gemma-4-12B-it-4bit`           |               6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main)                                                                                                                                                                                 |
+| `mlx-community/gpt-oss-20b-MXFP4-Q8`          |              12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/)                                                                                                                                                                 |
 
 The SSD can hold several downloads and the disk cache. The 48 GB of unified
 memory is shared by macOS, other apps, model weights, and inference buffers.
 Run one large model at a time and increase the context limit gradually while
-checking **Memory Pressure** in Activity Monitor. If you have headroom and want
-to compare quality, try a 6-bit Qwen build. One oMLX community run on a 48 GB
-M5 Pro reported 28.2 GB of peak MLX memory for that build at a 4,096-token
-context. [Benchmark and settings](https://omlx.ai/benchmarks/performance/t0s5qz7z)
+checking **Memory Pressure** in Activity Monitor.
 
 ## Running
 
