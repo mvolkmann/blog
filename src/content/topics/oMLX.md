@@ -45,7 +45,10 @@ The `.dmg` is the simplest way to get the kernels already built.
 Open the dashboard at `http://127.0.0.1:8000/admin`.
 Click "Settings" at the top, and then
 select Global Settings" for server options.
+
 Click "Model Settings" to tune the behavior of an individual model.
+To select the default model used by oMLX,
+click its radio button in the Default column.
 
 The server persists global settings in `~/.omlx/settings.json`.
 Options passed to the `omlx serve` command take precedence.
@@ -64,6 +67,7 @@ Options passed to the `omlx serve` command take precedence.
 | Temperature                  | Start with the model's defaults.                                                                                                                        |
 | Top P                        | Start with the model's defaults.                                                                                                                        |
 
+oMLX uses this default when an API request omits the model field.
 You can also assign a model alias for clients that need a stable name. Check
 `GET /v1/models` for the ID the server advertises.
 [Per-model settings](https://github.com/jundot/omlx#per-model-settings)
