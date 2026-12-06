@@ -42,21 +42,27 @@ The `.dmg` is the simplest way to get the kernels already built.
 
 ## Configuring
 
-Open the dashboard at `http://127.0.0.1:8000/admin`. Use its global settings for
-server options and the settings for an individual model to tune its behavior.
-The server persists global settings in `~/.omlx/settings.json`. Options passed to
-`omlx serve` take precedence. [CLI configuration](https://github.com/jundot/omlx#cli-configuration)
+Open the dashboard at `http://127.0.0.1:8000/admin`.
+Click "Settings" at the top, and then
+select Global Settings" for server options.
+Click "Model Settings" to tune the behavior of an individual model.
 
-| Setting | Starting point |
-| --- | --- |
-| Model directory | Use `~/.omlx/models` or point oMLX at an existing directory with one subdirectory per model. |
-| Host and port | Use `127.0.0.1:8000` for clients on the same Mac. Set a main API key before binding to a LAN address. Change the port if another service uses it. |
-| API key | Use the main oMLX key as the bearer token in API clients when authentication is enabled. |
-| Memory guard | Start with **Balanced**. Try **Safe** or a smaller model if Activity Monitor shows sustained memory pressure. |
-| SSD cache | Set a fixed cap, such as `20GB`, if you want a predictable disk budget. The `auto` limit can use about half of available space when the cache is empty. |
-| Concurrent requests | Leave the default for initial testing. Lower it if several requests at once put the Mac under memory pressure. |
-| Context and output limits | For one local user, start with an 8,192-token prompt limit and up to 2,048 generated tokens. Raise the prompt limit when you need to work with longer files or conversations. |
-| Sampling and model lifetime | Start with the model's defaults for temperature and `top_p`. Set an idle unload timeout to reclaim memory, or pin a model you want to keep loaded. |
+The server persists global settings in `~/.omlx/settings.json`.
+Options passed to the `omlx serve` command take precedence.
+[CLI configuration](https://github.com/jundot/omlx#cli-configuration)
+
+| Setting                      | Starting point                                                                                                                                          |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| API key                      | Use the main oMLX key as the bearer token in API clients when authentication is enabled.                                                                |
+| Host and Port                | Use `127.0.0.1:8000` for clients on the same Mac. Set a main API key before binding to a LAN address. Change the port if another service uses it.       |
+| Model Directories            | Use `~/.omlx/models` or point oMLX at an existing directory with one subdirectory per model.                                                            |
+| Memory guard                 | Start with **Balanced**. Try **Safe** or a smaller model if Activity Monitor shows sustained memory pressure.                                           |
+| Cold Cache Limit (SSD cache) | Set a fixed cap, such as `20GB`, if you want a predictable disk budget. The `auto` limit can use about half of available space when the cache is empty. |
+| Max Concurrent Requests      | Leave the default of 8 for initial testing. Lower it if several requests at once put the Mac under memory pressure.                                     |
+| Global Context Window Cap    | For one local user, start with an 8,192-token prompt limit. Raise the prompt limit when you need to work with longer files or conversations.            |
+| Max Tokens                   | For one local user, start with up to 2,048 generated tokens. Raise the prompt limit when you need to work with longer files or conversations.           |
+| Temperature                  | Start with the model's defaults.                                                                                                                        |
+| Top P                        | Start with the model's defaults.                                                                                                                        |
 
 You can also assign a model alias for clients that need a stable name. Check
 `GET /v1/models` for the ID the server advertises.
@@ -70,11 +76,11 @@ as a smaller option for everyday writing and image prompts, or try
 **gpt-oss-20b** for text-only reasoning. These are starting points for different
 workloads.
 
-| Model | Approximate download | When to use it |
-| --- | ---: | --- |
-| `mlx-community/Qwen3.6-35B-A3B-4bit` | 20.4 GB | Start here for code explanations, refactoring, and general chat. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main) |
-| `mlx-community/gemma-4-12B-it-4bit` | 6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main) |
-| `mlx-community/gpt-oss-20b-MXFP4-Q8` | 12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/) |
+| Model                                | Approximate download | When to use it                                                                                                                                                                                                                                                                                                       |
+|--------------------------------------|---------------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `mlx-community/Qwen3.6-35B-A3B-4bit` |              20.4 GB | Start here for code explanations, refactoring, and general chat. The mixture-of-experts model activates roughly 3 billion of its 35 billion parameters per token, while its full quantized weights still count toward memory use. [Model files](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/tree/main) |
+| `mlx-community/gemma-4-12B-it-4bit`  |               6.8 GB | Use for summaries, drafting, and questions about screenshots when you want more memory available for other apps. [Model files](https://huggingface.co/mlx-community/gemma-4-12B-it-4bit/tree/main)                                                                                                                   |
+| `mlx-community/gpt-oss-20b-MXFP4-Q8` |              12.1 GB | Try for text-only reasoning, coding questions, or tool calling. [Model files](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/tree/main) [Model overview](https://openai.com/index/introducing-gpt-oss/)                                                                                                   |
 
 The SSD can hold several downloads and the disk cache. The 48 GB of unified
 memory is shared by macOS, other apps, model weights, and inference buffers.
@@ -136,8 +142,8 @@ above to copy a model ID. [oMLX command-line quickstart](https://github.com/jund
 
 ## Alternatives
 
-| Alternative | Advantages | Trade-offs compared with oMLX |
-| --- | --- | --- |
-| Ollama | A model catalog, a short `ollama run` workflow, and a local API. Available on macOS, Linux, and Windows. | Its library and model configuration follow Ollama's own conventions. oMLX offers a browser dashboard for inspecting model residency, running benchmarks, and tuning its two-tier cache. [Ollama documentation](https://docs.ollama.com/) |
-| LM Studio | A desktop interface for finding models and managing chats, support for MLX and GGUF on Apple Silicon, and a local OpenAI-compatible server. | LM Studio centers on its desktop chat workflow. oMLX centers on managing a model server from the menu bar, with a browser dashboard and controls for sharing cached prompt prefixes across requests. [LM Studio documentation](https://lmstudio.ai/docs/app/basics) |
-| MLX LM | Direct access to MLX text generation from Python or the shell, with tools for quantizing and fine-tuning models. | You manage the Python environment and server yourself. oMLX adds a model downloader, a dashboard, and automatic loading and eviction when serving several models. [MLX LM documentation](https://github.com/ml-explore/mlx-lm) |
+| Alternative | Advantages                                                                                                                                  | Trade-offs compared with oMLX                                                                                                                                                                                                                                       |
+|-------------|---------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Ollama      | A model catalog, a short `ollama run` workflow, and a local API. Available on macOS, Linux, and Windows.                                    | Its library and model configuration follow Ollama's own conventions. oMLX offers a browser dashboard for inspecting model residency, running benchmarks, and tuning its two-tier cache. [Ollama documentation](https://docs.ollama.com/)                            |
+| LM Studio   | A desktop interface for finding models and managing chats, support for MLX and GGUF on Apple Silicon, and a local OpenAI-compatible server. | LM Studio centers on its desktop chat workflow. oMLX centers on managing a model server from the menu bar, with a browser dashboard and controls for sharing cached prompt prefixes across requests. [LM Studio documentation](https://lmstudio.ai/docs/app/basics) |
+| MLX LM      | Direct access to MLX text generation from Python or the shell, with tools for quantizing and fine-tuning models.                            | You manage the Python environment and server yourself. oMLX adds a model downloader, a dashboard, and automatic loading and eviction when serving several models. [MLX LM documentation](https://github.com/ml-explore/mlx-lm)                                      |
