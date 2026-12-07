@@ -47,6 +47,10 @@ The `.dmg` is the simplest way to get the kernels already built.
 To check for updates, run the oMLX app, click "Status" in the left nav,
 and scroll down to the "UPDATES" section.
 
+Consider using Splash with oMLX.
+See https://chatgpt.com/s/t_6b14003c41b8819187c288e85392f268.
+and https://github.com/jundot/omlx/blob/main/docs/Splash.md.
+
 ## Configuring
 
 Open the dashboard by selecting "Open Web Dashboard" from the oMLX menubar menu.
