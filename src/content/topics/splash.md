@@ -43,6 +43,7 @@ splash serve --model mlx-community/Qwen4-35B-A3B-4bit
 ```
 
 Another model to consider is Duckets/Inkling-2-Mini-Splash.
+However, the Qwen4 model above seems significantly faster in my testing.
 
 If the specified model has not yet been downloaded,
 the download process will start automatically.
