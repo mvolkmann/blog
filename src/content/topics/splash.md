@@ -111,12 +111,15 @@ To configure oMLX as a Splash client:
 
 1. Start the oMLX application.
 1. Browse its admin dashboard at http://localhost:{port}/admin.
-1. Click "Settings" at the top and select "Integration Settings".
+1. Click "Settings" at the top and select "Model Settings".
+1. Click the gear icon to the right of the target model,
+   such as as mlx-community/Qwen4-35B-A3B-4bit.
 1. Under "EXTERNAL ENGINES", verify that Splash is listed
    and marked as "Found automatically."
 1. Click "Settings" at the top and select "Model Settings".
 1. Under "ACCELERATION", toggle on "DFlash"
-   and select "RadixArk--Qwen4-35B-A3B-Dflash2".
+   and select "RadixArk/Qwen4-35B-A3B-Dflash2".
+1. Untoggle "DFlash" now?
 1. Under "ADVANCED SETTINGS", toggle on "Use external engine"
    and select "Splash" as the engine.
 1. Click the Save button at the bottom of the dialog.
@@ -126,6 +129,13 @@ select the model being served by Splash
 (such as mlx-community/Qwen4-35B-A3B-4bit)
 in the dropdown below the chat input.
 Then enter a chat message.
+
+oMLX starts its own splash serve process on a free localhost port
+when it loads the model.
+It is not necessary to manually start a Splash server.
+
+To verify that this is working, examine a log file
+in the ~/.omlx/logs/splash directory.
 
 ## Writing Files
 
