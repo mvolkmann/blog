@@ -7,8 +7,7 @@ if (location.hostname !== 'localhost' && 'serviceWorker' in navigator) {
 }
 */
 
-let nav;
-let navLeftWhenClosed;
+const NAV_SELECTOR = 'body > main > nav';
 
 /**
  * This determines whether the nav is currently visible.
@@ -21,14 +20,21 @@ function isNavOpen(nav) {
 /**
  * This toggles the hamburger menu between open and closed.
  */
-// eslint-disable-next-line no-unused-vars
 function toggleHamburgerMenu() {
+  const nav = document.querySelector(NAV_SELECTOR);
+  if (!nav) return;
+  const navLeftWhenClosed = '-' + nav.getBoundingClientRect().width + 'px';
   nav.style.left = isNavOpen(nav) ? navLeftWhenClosed : '0px';
 }
 
-window.onload = () => {
-  nav = document.querySelector('body > main > nav');
-  navLeftWhenClosed = '-' + nav.getBoundingClientRect().width + 'px';
+// Expose the toggle function for the inline onclick handler in BaseLayout.astro.
+window.toggleHamburgerMenu = toggleHamburgerMenu;
+
+window.addEventListener('load', () => {
+  const nav = document.querySelector(NAV_SELECTOR);
+  if (!nav) return;
+
+  const navLeftWhenClosed = '-' + nav.getBoundingClientRect().width + 'px';
   nav.style.left = navLeftWhenClosed;
 
   if (location.pathname === '/blog/topics/') {
@@ -37,4 +43,4 @@ window.onload = () => {
 
   // Make "Topics" be the default page.
   if (location.pathname === '/blog/') location.href += 'topics/';
-};
+});
