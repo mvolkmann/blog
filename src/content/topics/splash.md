@@ -18,23 +18,6 @@ It requires a Mac with an Apple M3 processor or newer and macOS 26.4 or later.
 To install Splash using Homebrew, open a terminal
 and enter `brew install incoai/tap/splash`.
 
-## Configuring
-
-Splash chooses memory and context limits automatically.
-Override them or change other server settings
-by adding flags to the `splash serve` command.
-
-| Example option       | When to use                                                                                            |
-|----------------------|--------------------------------------------------------------------------------------------------------|
-| `--port 8001`        | Use a different port when another server already uses the default port, 8000.                          |
-| `--max-memory 28G`   | Cap Metal memory use to leave room for other apps.                                                     |
-| `--max-context 32K`  | Limit the number of tokens the model can hold in context.                                              |
-| `--idle-release off` | Keep the model loaded between requests. By default, Splash releases it after 10 minutes of inactivity. |
-
-Run `splash serve --help` for the full list.
-
-[Server options](https://github.com/incoai/splash/blob/main/docs/server.md#server-options)
-
 ## Models
 
 Splash currently supports the following models:
@@ -58,8 +41,28 @@ To start a Splash server, open a terminal and enter a command like the following
 splash serve --model mlx-community/Qwen4-35B-A3B-4bit
 ```
 
+If the model has not yet been downloaded,
+this will download it before starting the server.
+
 WARNING: With 48 GB of memory or less, you cannot run two inference engines
 (like oMLX and Splash) at the same time.
+
+## Configuring
+
+Splash chooses memory and context limits automatically.
+Override them or change other server settings
+by adding flags to the `splash serve` command.
+
+| Example option       | When to use                                                                                            |
+|----------------------|--------------------------------------------------------------------------------------------------------|
+| `--port 8001`        | Use a different port when another server already uses the default port, 8000.                          |
+| `--max-memory 28G`   | Cap Metal memory use to leave room for other apps.                                                     |
+| `--max-context 32K`  | Limit the number of tokens the model can hold in context.                                              |
+| `--idle-release off` | Keep the model loaded between requests. By default, Splash releases it after 10 minutes of inactivity. |
+
+Run `splash serve --help` for the full list.
+
+[Server options](https://github.com/incoai/splash/blob/main/docs/server.md#server-options)
 
 ## Chat
 
