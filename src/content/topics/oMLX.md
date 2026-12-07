@@ -249,7 +249,7 @@ to `/Users/{my-user-name}/.omlx/mcp.json`.
 
 ## VS Code
 
-Use VS Code's **Custom Endpoint** provider to send chat requests to the local
+Use VS Code's "Custom Endpoint" provider to send chat requests to the local
 oMLX server. You can start the Homebrew-managed server with `omlx start` from
 the integrated terminal. For the macOS app, use its menu bar controls or run
 `~/.omlx/bin/omlx start` in the integrated terminal. Use the model-list command
@@ -261,7 +261,8 @@ above to copy a model ID. [oMLX command-line quickstart](https://github.com/jund
 1. Name the group `oMLX`
 1. Enter your oMLX API key when prompted.
 1. Select "Chat Completions" as the API type.
-1. In the generated `chatLanguageModels.json`,
+1. In the generated file
+   `~/Library/Application Support/Code/User/chatLanguageModels.json`,
    set the model `id` to the exact ID from `/v1/models`
    and its `url` to `http://localhost:8000/v1/chat/completions`.
 1. Set `maxInputTokens` and `maxOutputTokens`
@@ -294,6 +295,9 @@ To set a specific model served by oMLX as the default for new chats:
 Replace the placeholder with the exact id
 from the model entry in your oMLX group.
 Start oMLX, then open a new chat to verify the picker shows that model.
+
+The first request will be slow because the model must be loaded.
+Subsequent requests will be faster.
 
 [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 

@@ -105,7 +105,7 @@ Web search requires a client that can run a search tool.
 Splash returns the tool call, and the client runs it and sends back the results.
 [Splash tool calling](https://github.com/incoai/splash/blob/main/docs/api.md#tool-calls)
 
-There are several options for clients, including OpenCode and oMLX.
+There are several options for clients, including oMLX and OpenCode.
 
 To configure oMLX as a Splash client:
 
@@ -139,31 +139,18 @@ in the ~/.omlx/logs/splash directory.
 
 ## Writing Files
 
-File writes use the same tool-calling mechanism.
-Open a terminal in the directory you want to work in and run `splash opencode`.
-In OpenCode's Build mode, ask it to create a file such as `notes.md`
-and approve the change if prompted.
-OpenCode's `write` tool creates files,
-and its `edit` tool changes existing files.
-The client's permissions control which writes it can perform.
-[OpenCode file tools](https://opencode.ai/docs/tools/#files)
+One way to enable chat messages sent to Splash to write files
+is to configure oMLX to use Splash as an external engine,
+configure the MCP "server-filesystem" in oMLX
+and enter chat messages in oMLX.
+See the "Writing Files" section in the oMLX blog page.
 
 ## VS Code
 
-Open your project in VS Code and run `splash opencode`
-in the integrated terminal while the Splash server is running.
-The launcher configures OpenCode to use the model served by Splash.
-If you started Splash on a different port, pass it to the launcher.
-For example `splash opencode --port 8001`.
-[Splash agent launchers](https://github.com/incoai/splash/blob/main/docs/server.md#agent-launchers)
+One way to enable VS Code to send chat messages to Splash
+is to configure oMLX to use Splash as an external engine,
+and then configure VS Code to send chat messages to oMLX.
+See the "VS Code" section in the oMLX blog page.
 
-To use the model in VS Code's Chat view,
-run **Chat: Manage Language Models** from the Command Palette,
-then choose **Add Models** and **Custom Endpoint**.
-Choose **Chat Completions** and enter the server's API key
-if you configured one.
-In the `chatLanguageModels.json` file that opens, set the model's `url`
-to `http://127.0.0.1:8000/v1/chat/completions` and
-its `id` to the model ID returned by `GET /v1/models`.
-Save the file and select the model in the Chat model picker.
-[VS Code custom endpoints](https://code.visualstudio.com/docs/agent-customization/model-providers#add-a-custom-endpoint-model)
+The first request will be slow because the model must be loaded.
+Subsequent requests will be faster.
