@@ -35,14 +35,25 @@ Splash selects a matching DFlash2 draft model automatically.
 
 ## Server
 
-To start a Splash server, open a terminal and enter a command like the following:
+To start a Splash server, open a terminal
+and enter a command like the following:
 
 ```bash
 splash serve --model mlx-community/Qwen4-35B-A3B-4bit
 ```
 
-If the model has not yet been downloaded,
-this will download it before starting the server.
+Another model to consider is Duckets/Inkling-2-Mini-Splash.
+
+If the specified model has not yet been downloaded,
+the download process will start automatically.
+Depending on the model size, this could take around a half hour to complete.
+
+After the model is downloaded (or if it was already downloaded),
+the model will be loaded and
+many steps (14) labeled "Warming up" will be logged.
+This only takes around 10 seconds.
+
+Wait until the server outputs "Ready" before browsing its web UI.
 
 WARNING: With 48 GB of memory or less, you cannot run two inference engines
 (like oMLX and Splash) at the same time.
@@ -92,6 +103,18 @@ Use the model ID returned by `GET /v1/models` to serve a different model.
 Web search requires a client that can run a search tool.
 Splash returns the tool call, and the client runs it and sends back the results.
 [Splash tool calling](https://github.com/incoai/splash/blob/main/docs/api.md#tool-calls)
+
+There are several options for clients, including OpenCode and oMLX.
+
+To configure oMLX as a Splash client:
+
+1. Start the oMLX application.
+1. Browse its admin dashboard at http://localhost:{port}/admin.
+1. Click "Settings" at the top and select "Integration Settings".
+1. Under "EXTERNAL ENGINES", verify that Splash is listed
+   and marked as "Found automatically."
+1. Click "Settings" at the top and select "Model Settings".
+1.
 
 With OpenCode installed and the Splash server running, run `splash opencode`.
 Use `/connect` in OpenCode to configure a search provider such as Exa,
