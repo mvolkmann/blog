@@ -52,13 +52,19 @@ Splash selects a matching DFlash2 draft model automatically.
 
 ## Server
 
-To start a Splash server, open a terminal
-and enter `splash serve --model unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M`.
+To start a Splash server, open a terminal and enter a command like the following:
+
+```bash
+splash serve --model mlx-community/Qwen4-35B-A3B-4bit
+```
+
+WARNING: With 48 GB of memory or less, you cannot run two inference engines
+(like oMLX and Splash) at the same time.
 
 ## Chat
 
 Once the server prints `Ready`,
-open the [the chat page](http://127.0.0.1:8000/) in a browser,
+open the chat page (localhost:8000) in a browser,
 type a message, and send it.
 
 From a script or terminal, send a POST request

@@ -181,6 +181,13 @@ The web interface can:
 
 To see the results of past prompts, click on in the left nav.
 
+To see the number of tokens used used and the total processing time
+for the last chat message, click the oMLX logo in the upper-left,
+click "Logs" at the top, and click the last log entry.
+This will display results that include the model that was used,
+the number of output tokens (just labeled "tokens", the total time,
+and the number of input context tokens (labeled as "prompt").
+
 ## Web Search
 
 oMLX can search the web from the dashboard chat.
