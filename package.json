@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.5",
-    "astro": "^7.4.5",
+    "astro": "^7.4.14",
     "gray-matter": "^4.0.3",
     "markdown-it": "^14.2.0",
     "prismjs": "^1.30.0"
