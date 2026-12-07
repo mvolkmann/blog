@@ -44,10 +44,14 @@ the install command. That build requires full Xcode with the Metal toolchain.
 The `.dmg` is the simplest way to get the kernels already built.
 [Installation documentation](https://github.com/jundot/omlx#install)
 
+To check for updates, run the oMLX app, click "Status" in the left nav,
+and scroll down to the "UPDATES" section.
+
 ## Configuring
 
-Open the dashboard at `http://localhost:8000/admin`.
-Click "Settings" at the top, and then
+Open the dashboard by selecting "Open Web Dashboard" from the oMLX menubar menu.
+Alternatively, browse `http://localhost:8000/admin`.
+Next, click "Settings" at the top, and then
 select Global Settings" for server options.
 
 Click "Model Settings" to tune the behavior of an individual model.
@@ -65,6 +69,7 @@ Options passed to the `omlx serve` command take precedence.
 | Model Directories            | Use `~/.omlx/models` or point oMLX at an existing directory with one subdirectory per model.                                                            |
 | Memory guard                 | Start with **Balanced**. Try **Safe** or a smaller model if Activity Monitor shows sustained memory pressure.                                           |
 | Cold Cache Limit (SSD cache) | Set a fixed cap, such as `20GB`, if you want a predictable disk budget. The `auto` limit can use about half of available space when the cache is empty. |
+| Idle Timeout                 | Set to unload models after a given amount of inactivity, freeing up memory.                                                                             |
 | Max Concurrent Requests      | Leave the default of 8 for initial testing. Lower it if several requests at once put the Mac under memory pressure.                                     |
 | Global Context Window Cap    | For one local user, start with an 8,192-token prompt limit. Raise the prompt limit when you need to work with longer files or conversations.            |
 | Max Tokens                   | For one local user, start with up to 2,048 generated tokens. Raise the prompt limit when you need to work with longer files or conversations.           |
@@ -151,8 +156,9 @@ curl -fsS \
 
 ## Chat
 
-To submit prompts, browse `http://localhost:8000/admin`,
-click "Chat" at the top, and enter a prompt in the text input at the bottom.
+To submit prompts, select "Chat with oMLX" from the oMLX menu bar icon.
+Alternatively, browse `http://localhost:8000/admin` and click "Chat" at the top.
+Next, enter a prompt in the text input at the bottom.
 
 While you can enter prompts in the oMLX app, the web interface is better.
 The web interface can:
