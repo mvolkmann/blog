@@ -115,14 +115,17 @@ To configure oMLX as a Splash client:
 1. Under "EXTERNAL ENGINES", verify that Splash is listed
    and marked as "Found automatically."
 1. Click "Settings" at the top and select "Model Settings".
-1.
+1. Under "ACCELERATION", toggle on "DFlash"
+   and select "RadixArk--Qwen4-35B-A3B-Dflash2".
+1. Under "ADVANCED SETTINGS", toggle on "Use external engine"
+   and select "Splash" as the engine.
+1. Click the Save button at the bottom of the dialog.
 
-With OpenCode installed and the Splash server running, run `splash opencode`.
-Use `/connect` in OpenCode to configure a search provider such as Exa,
-or set its `EXA_API_KEY` environment variable before launch.
-Ask OpenCode to search the web and approve the search if prompted.
-OpenCode sends the search query to the selected provider.
-[OpenCode web search](https://opencode.ai/docs/websearch/)
+To use Splash to process a chat message,
+select the model being served by Splash
+(such as mlx-community/Qwen4-35B-A3B-4bit)
+in the dropdown below the chat input.
+Then enter a chat message.
 
 ## Writing Files
 
