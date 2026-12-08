@@ -30,6 +30,25 @@ When running a model locally, memory is required for both its weights
 and the data the inference engine keeps as it processes the context.
 Quantizing the weights can make a larger model fit on the same computer.
 
+## Popular Models
+
+AI models can be explored and downloaded from
+[Hugging Face](https://huggingface.co).
+Most are open source and free to run locally.
+
+Currently, the top open-weight models for coding tasks,
+in order from most to least popular, include
+Qwen, Inkling, DeepSeek, Kimi, Gemma, and GLM.
+
+On a Mac with an M5 processor and 48 GB of memory,
+the recommended models to try are Qwen 4 4-bit and Inkling 2 Mini 8-bit.
+
+There are many accounts that contribute models to Hugging Face.
+Trusted original model accounts include deepseek-ai (DeepSeek),
+google (Gemma), openai (GPT-OSS), moonshotai (Kimi), and Qwen.
+Trusted publishers of quantized models include
+bartowski, lmstudio-community, mlx-community, and unsloth.
+
 ## Model Formats
 
 The same model can be distributed in several formats.
