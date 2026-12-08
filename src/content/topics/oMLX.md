@@ -247,6 +247,50 @@ Then I opened the oMLX "Global Settings" from the web UI,
 scrolled down to "MCP", and set its "Config Path"
 to `/Users/{my-user-name}/.omlx/mcp.json`.
 
+## Tools to Consider
+
+In addition to configuring tools for web search and writing files,
+consider configuring tools to:
+
+- execute shell commands
+- perform Git operations including examining changes, reviewing history,
+  comparing branches, and identifying regressions
+  (see GitHub MCP)
+- find code examples in public repositories (see Grep by Vercel)
+- retrieving library documentation instead of relying on training data
+  (see Context7)
+- using Language Server Protocol (LSP) to find definitions, types, and so on
+  (see Serena)
+- running unit tests with Vitest, Jest, and others, and fixing failed tests
+- running end-to-end tests with Playwright
+- linting and typechecking with tools like ESLint and TypeScript
+- using Chrome DevTools (see Chrome DevTools MCP)
+- inspect database schemas and execute SQL queries
+  (see database-specific MCP servers)
+
+My `~/.omlx/mcp.json` file configures the following MCP tools:
+chrome-devtools, context7, filesystem, playwright, serena, and web-search.
+
+Changes to this file only take effect after the oMLX server is restarted.
+
+If your LLM has terminal access, installing these macOS tools
+makes it more capable without requiring additional MCP servers.
+
+| Tool         | Purpose                                  |
+|--------------|------------------------------------------|
+| rg (ripgrep) | Fast source code searches                |
+| fd           | Fast file searches                       |
+| ast-grep     | Syntax-aware code search and replacement |
+| jq           | Query and manipulate JSON                |
+| gh           | Interact with GitHub                     |
+| glab         | Interact with GitLab                     |
+| curl         | Test REST APIs and HTTP endpoints        |
+| shellcheck   | Analyze shell scripts                    |
+| semgrep      | Static analysis and security checks      |
+| axe-core     | Web accessibility testing                |
+
+Most of these can be installed with Homebrew.
+
 ## VS Code
 
 Use VS Code's "Custom Endpoint" provider to send chat requests to the local
