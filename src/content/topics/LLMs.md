@@ -38,6 +38,11 @@ which is a large repository of AI models,
 including LLMs that can be downloaded and run locally.
 Most are open source and free to run locally.
 
+Model IDs are comprised of a publisher name, a slash, and a model name.
+The model name encodes the number of parameters it uses (in billions)
+and other codes that reveal things like its quantization level (ex. 4bit)
+and format (ex. mtp or Splash).
+
 Currently, the top open-weight models for coding tasks,
 in order from most to least performance on my computer,
 include the following:

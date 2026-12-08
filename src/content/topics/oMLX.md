@@ -97,6 +97,7 @@ and modify the number after "Max Tool Rounds" to a value like 20.
 
 ## Models
 
+When a model is loaded, the entire thing must be loaded into memory.
 As an example, for a Mac computer with an M5 Pro processor,
 48 GB of unified memory, and a 2 TB SSD, start with these models:
 
