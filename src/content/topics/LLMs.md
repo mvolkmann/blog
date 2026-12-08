@@ -33,7 +33,9 @@ Quantizing the weights can make a larger model fit on the same computer.
 ## Popular Models
 
 AI models can be explored and downloaded from
-[Hugging Face](https://huggingface.co).
+[Hugging Face Hub](https://huggingface.co),
+which is a large repository of AI models,
+including LLMs that can be downloaded and run locally.
 Most are open source and free to run locally.
 
 Currently, the top open-weight models for coding tasks,
