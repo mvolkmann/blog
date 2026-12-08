@@ -48,8 +48,16 @@ in order from most to least performance on my computer,
 include the following:
 
 - Qwen: mlx-community/Qwen4-35B-A3B-4bit
+
+  35B means the model uses 35 billion parameters.
+  A3B means 3 billion activated parameters per token.
+
 - Inkling Splash: Duckets/Inkling-2-Mini-Splash
 - Inkling 4-bit: mlx-community/Inkling-2-Mini-oQ4e-mtp 
+
+  oQ4e means the model is quantized using oMLX's oQ format,
+  uses 4-bit quantization, and is a "mixture of experts" model.
+
 - Inkling 8-bit: pjain001/Inkling-2-Mini-oQ8e
 - DeepSeek: mlx-community/DeepSeek-R1-Distil1-Qwen-32B-4bit 
 
