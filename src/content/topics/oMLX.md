@@ -252,7 +252,7 @@ to `/Users/{my-user-name}/.omlx/mcp.json`.
 In addition to configuring tools for web search and writing files,
 consider configuring tools to:
 
-- execute shell commands
+- execute shell commands (see execute_shell_command tool in Serena)
 - perform Git operations including examining changes, reviewing history,
   comparing branches, and identifying regressions
   (see GitHub MCP)
