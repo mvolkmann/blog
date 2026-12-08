@@ -6,62 +6,65 @@ layout: topic-layout.njk
 
 ## Overview
 
-[Splash](https://inco.ai/blog/splash/) is an open-source inference engine
-for local compute, built around the model.
-Its claim to fame is the number of tokens it can generate per second.
-It requires a Mac with an Apple M3 processor or newer and macOS 26.4 or later.
+[Splash](https://inco.ai/blog/splash/) is an
+open-source inference engine for Apple silicon.
+It uses DFlash2 speculative decoding and model-specific
+Metal kernels to speed up token generation.
+Splash requires an M3 or newer and macOS 26.4 or later.
 
 [Splash quick start](https://github.com/incoai/splash#quick-start)
 
 ## Installing
 
-To install Splash using Homebrew, open a terminal
-and enter `brew install incoai/tap/splash`.
+Install the Splash CLI with Homebrew.
+
+```sh
+brew install incoai/tap/splash
+```
 
 ## Models
 
 Splash currently supports the following models:
 Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next,
-Qwen3.6-35B-A3B, Ornith-1.5-122B, Flint, and Inkling-2-Mini.
+Qwen3.6-35B-A3B, Qwen3.5-122B-A10B (including Ornith-1.5-122B),
+Flint, and Inkling-2-Mini.
 The project also lists the PQ2_0 builds of Prism ML Ternary Bonsai 2 and 2.5.
 
-Pass a supported Hugging Face repository to `--model`.
-For a GGUF repository, append the quantization variant after a colon,
-as in the server command below. For an MLX build, use the repository name
-on its own, such as `mlx-community/Qwen3.8-27B-4bit`.
-Splash selects a matching DFlash2 draft model automatically.
+Pass a supported Hugging Face repository ID to `--model`.
+For an MLX model, use the repository ID, such as `mlx-community/Qwen4-35B-A3B-4bit`.
+For a GGUF model, add the quantization variant after a colon, as in
+`unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M`.
+
+A DFlash2 draft model is a lightweight, specialized neural network
+used in block-based speculative decoding to accelerate local LLM inference
+without changing the output quality of your main model.
+When you run Splash directly,
+it selects a matching DFlash2 draft model automatically.
 
 [Supported models and variants](https://github.com/incoai/splash#models)
 
 ## Server
 
-To start a Splash server, open a terminal
-and enter a command like the following:
+Start a standalone Splash server in a terminal.
 
 ```bash
 splash serve --model mlx-community/Qwen4-35B-A3B-4bit
 ```
 
-Another model to consider is Duckets/Inkling-2-Mini-Splash.
-However, the Qwen4 model above seems significantly faster in my testing.
+Another option is `Duckets/Inkling-2-Mini-Splash`. In my testing,
+the Qwen4 checkpoint above generated tokens faster.
 
-If the specified model has not yet been downloaded,
-the download process will start automatically.
+On the first run, Splash downloads the model and its draft.
 Depending on the model size, this could take around a half hour to complete.
 
-After the model is downloaded (or if it was already downloaded),
-the model will be loaded and
-many steps (14) labeled "Warming up" will be logged.
-This only takes around 10 seconds.
-
-Wait until the server outputs "Ready" before browsing its web UI.
-
-WARNING: With 48 GB of memory or less, you cannot run two inference engines
-(like oMLX and Splash) at the same time.
+Later runs reuse the downloaded files.
+Wait for `Ready` after warmup (takes ~ 10 seconds),
+and leave the terminal open while using Splash.
+Press Ctrl+C in that terminal to stop the server.
 
 ## Configuring
 
-Splash chooses memory and context limits automatically.
+Standalone Splash chooses memory and context limits automatically.
 Override them or change other server settings
 by adding flags to the `splash serve` command.
 
@@ -72,6 +75,10 @@ by adding flags to the `splash serve` command.
 | `--max-context 32K`  | Limit the number of tokens the model can hold in context.                                              |
 | `--idle-release off` | Keep the model loaded between requests. By default, Splash releases it after 10 minutes of inactivity. |
 
+If you run a standalone Splash server alongside oMLX, both compete for unified
+memory. How much they need depends on the models and context limits.
+If Splash cannot start, unload the other model or try a smaller context limit.
+
 Run `splash serve --help` for the full list.
 
 [Server options](https://github.com/incoai/splash/blob/main/docs/server.md#server-options)
@@ -79,8 +86,9 @@ Run `splash serve --help` for the full list.
 ## Chat
 
 Once the server prints `Ready`,
-open the chat page (localhost:8000) in a browser,
-type a message, and send it.
+open the [local chat page](http://127.0.0.1:8000) in a browser
+and send a message.
+If you set `--port`, use that port in the URL and in the commands below.
 
 From a script or terminal, send a POST request
 to the OpenAI-compatible Chat Completions endpoint.
@@ -90,67 +98,69 @@ For example:
 curl http://127.0.0.1:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M",
+    "model": "mlx-community/Qwen4-35B-A3B-4bit",
     "messages": [{"role": "user", "content": "What is speculative decoding?"}]
   }'
 ```
 
-Use the model ID returned by `GET /v1/models` to serve a different model.
+If you started Splash with another checkpoint,
+run `curl http://127.0.0.1:8000/v1/models`
+and use the served model ID in the request.
+You can also omit `model` to use the currently served model.
 
 [Splash API reference](https://github.com/incoai/splash/blob/main/docs/api.md)
 
+## Using Splash with oMLX
+
+oMLX can use Splash as an external engine for a model in its model list.
+It starts its own `splash serve` process on a free local port when it loads
+the model. Send chat and API requests to oMLX.
+
+1. Open the oMLX web dashboard.
+   The default admin URL is `http://127.0.0.1:8000/admin`.
+1. Open **Settings → Integrations → External engines** and
+   confirm that oMLX shows the Splash launcher and version.
+   Enter the launcher path if oMLX did not find it.
+1. Download a supported checkpoint in oMLX,
+   such as `mlx-community/Qwen4-35B-A3B-4bit`.
+   This checkpoint requires Splash 1.7.6 or later.
+1. Open the checkpoint's **Model Settings → Advanced** and
+   use the draft download button to get the matching DFlash2 draft.
+   For Qwen4, that is `RadixArk/Qwen4-35B-A3B-Dflash2`.
+1. In the same settings, enable **Use external engine**,
+   select **Splash**, and save.
+   The **DFlash** toggle under **Acceleration**
+   configures oMLX's own MLX engines.
+1. In the oMLX dashboard chat, select the checkpoint
+   and send a message to load it.
+   Look for the Splash log in `~/.omlx/logs/splash/` to verify startup.
+
+[oMLX Splash setup](https://github.com/jundot/omlx/blob/main/docs/Splash.md#setup)
+
 ## Web Search
 
-Web search requires a client that can run a search tool.
-Splash returns the tool call, and the client runs it and sends back the results.
+Splash returns tool calls for the client to execute.
+In oMLX dashboard chat, select the model configured above,
+open the **+** menu below the chat input, and enable **Web search**.
+Send a prompt that needs current information.
+
+[oMLX web search settings](/blog/oMLX/#web-search) ·
 [Splash tool calling](https://github.com/incoai/splash/blob/main/docs/api.md#tool-calls)
-
-There are several options for clients, including oMLX and OpenCode.
-
-To configure oMLX as a Splash client:
-
-1. Start the oMLX application.
-1. Browse its admin dashboard at http://localhost:{port}/admin.
-1. Click "Settings" at the top and select "Model Settings".
-1. Click the gear icon to the right of the target model,
-   such as as mlx-community/Qwen4-35B-A3B-4bit.
-1. Under "EXTERNAL ENGINES", verify that Splash is listed
-   and marked as "Found automatically."
-1. Click "Settings" at the top and select "Model Settings".
-1. Under "ACCELERATION", toggle on "DFlash"
-   and select "RadixArk/Qwen4-35B-A3B-Dflash2".
-1. Untoggle "DFlash" now?
-1. Under "ADVANCED SETTINGS", toggle on "Use external engine"
-   and select "Splash" as the engine.
-1. Click the Save button at the bottom of the dialog.
-
-To use Splash to process a chat message,
-select the model being served by Splash
-(such as mlx-community/Qwen4-35B-A3B-4bit)
-in the dropdown below the chat input.
-Then enter a chat message.
-
-oMLX starts its own splash serve process on a free localhost port
-when it loads the model.
-It is not necessary to manually start a Splash server.
-
-To verify that this is working, examine a log file
-in the ~/.omlx/logs/splash directory.
 
 ## Writing Files
 
-One way to enable chat messages sent to Splash to write files
-is to configure oMLX to use Splash as an external engine,
-configure the MCP "server-filesystem" in oMLX
-and enter chat messages in oMLX.
+After configuring Splash as an external engine,
+set up the `server-filesystem` MCP server in oMLX
+and use the oMLX dashboard chat.
 See the "Writing Files" section in the oMLX blog page.
+[oMLX file-writing setup](/blog/oMLX/#writing-files)
 
 ## VS Code
 
-One way to enable VS Code to send chat messages to Splash
-is to configure oMLX to use Splash as an external engine,
-and then configure VS Code to send chat messages to oMLX.
+Configure VS Code to use oMLX as its custom endpoint,
+and select the model you configured to run through Splash.
 See the "VS Code" section in the oMLX blog page.
 
-The first request will be slow because the model must be loaded.
-Subsequent requests will be faster.
+The first request after the model has been unloaded
+takes longer because oMLX has to load it again.
+[oMLX setup for VS Code](/blog/oMLX/#vs-code)
