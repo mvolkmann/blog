@@ -120,6 +120,17 @@ The memory must hold the entire model and the context window.
 See [llm-sizer](https://www.theaibridges.com/tools/llm-sizer)
 from Alex Grankin, and check out his YouTube channel.
 
+There's no need to backup downloaded models
+since they can easily be downloaded again if lost.
+To prevent Time Machine from backing up local models,
+open the Time Machine settings, click the "Options..." button,
+click "+" under the "Exclude from Backups" list,
+enter "~/.omlx", and click the "Done" button.
+To prevent Backblaze from backing up local models,
+open the "Backblaze Preferences...", click "Settings...",
+click "Exclusions", click "+" under the list,
+enter "~/.omlx", and click the "OK" button.
+
 ## Server
 
 1. Launch oMLX and start the server from its menu bar controls if it is stopped.
