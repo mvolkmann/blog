@@ -110,10 +110,15 @@ Codex says "Inkling-2-Mini-oQ4e-mtp looks like the better fit
 for long chats on your laptop. Your oMLX logs show that
 Inkling-2-Mini-oQ8e also ran successfully, though with less memory headroom."
 
-The SSD can hold several downloads and the disk cache. The 48 GB of unified
-memory is shared by macOS, other apps, model weights, and inference buffers.
-Run one large model at a time and increase the context limit gradually while
-checking **Memory Pressure** in Activity Monitor.
+The SSD can hold several model downloads and the disk cache.
+The 48 GB of unified memory is shared by macOS,
+other apps, model weights, and inference buffers.
+Run one large model at a time and increase the context limit gradually
+while checking **Memory Pressure** in Activity Monitor.
+The memory must hold the entire model and the context window.
+
+See [llm-sizer](https://www.theaibridges.com/tools/llm-sizer)
+from Alex Grankin, and check out his YouTube channel.
 
 ## Server
 
