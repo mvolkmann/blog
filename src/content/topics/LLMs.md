@@ -39,15 +39,20 @@ including LLMs that can be downloaded and run locally.
 Most are open source and free to run locally.
 
 Currently, the top open-weight models for coding tasks,
-in order from most to least popular, include the following.
-The model IDs are for ones that will fit on my computer.
+in order from most to least performance on my computer,
+include the following:
 
-- Qwen: mlx-community/Qwen4-35B-A3B-4bit 
-- Inkling: mlx-community/Inkling-2-Mini-oQ4e-mtp 
+- Qwen: mlx-community/Qwen4-35B-A3B-4bit
+- Inkling Splash: Duckets/Inkling-2-Mini-Splash
+- Inkling 4-bit: mlx-community/Inkling-2-Mini-oQ4e-mtp 
+- Inkling 8-bit: pjain001/Inkling-2-Mini-oQ8e
 - DeepSeek: mlx-community/DeepSeek-R1-Distil1-Qwen-32B-4bit 
-- Kimi: mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit
+
+These models are popular, but do not fit on my computer:
+
 - Gemma: mlx-community/gemma-4-31B-it-qat-4bit 
 - GLM: mlx-community/GLM-4.7-Flash-6bit 
+- Kimi: mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit
 
 On a Mac with an M5 processor and 48 GB of memory,
 the recommended models to try are Qwen 4 4-bit and Inkling 2 Mini 8-bit.

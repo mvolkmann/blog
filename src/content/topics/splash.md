@@ -8,8 +8,8 @@ layout: topic-layout.njk
 
 [Splash](https://inco.ai/blog/splash/) is an
 open-source inference engine for Apple silicon.
-It uses DFlash2 speculative decoding and model-specific
-Metal kernels to speed up token generation.
+It uses DFlash2 speculative decoding (requires additional models)
+and model-specific Metal kernels to speed up token generation.
 Splash requires an M3 or newer and macOS 26.4 or later.
 
 [Splash quick start](https://github.com/incoai/splash#quick-start)
