@@ -30,6 +30,17 @@ When running a model locally, memory is required for both its weights
 and the data the inference engine keeps as it processes the context.
 Quantizing the weights can make a larger model fit on the same computer.
 
+## Local LLMs
+
+Sending prompts using commercial LLM services
+can be costly, may expose sensitive data, and requires being online.
+Those issues are addressed by using local LLMs,
+while giving up some performance and response quality
+compared to frontier models like Claude and GPT (used by Codex).
+But with so many ways to run LLMs locally,
+it can be hard to know where to start.
+The best setup depends on your hardware and goals.
+
 ## Popular Models
 
 AI models can be explored and downloaded from
