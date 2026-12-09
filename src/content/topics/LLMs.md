@@ -23,12 +23,9 @@ The context window limits how many tokens the model can consider at once,
 including the prompt, conversation history supplied by the application,
 and generated response.
 
-LLMs can draft text, summarize documents, translate languages,
-and generate code.
-They can also produce plausible but incorrect answers.
-When running a model locally, memory is required for both its weights
-and the data the inference engine keeps as it processes the context.
-Quantizing the weights can make a larger model fit on the same computer.
+When running a model locally, there must sufficient memory to support
+the operating system, all running applications, the entire model, the context,
+and data the inference engine keeps as it processes the context.
 
 ## Local LLMs
 
@@ -148,13 +145,30 @@ Large values are referred to as outliers.
 Most full (unquantized) models use 16-bit weight values (FP16 or BF16),
 but some use 32-bit values (FP32).
 
+The name of each model typically indicates the number of parameters it uses.
+For example, 35B means the model has around 36 billion parameters,
+the vast majority of which are weights.
+
 Smaller versions of full models are produced by
 using lower precision values for the weights,
 typically only 8 or 4 bits per weight.
+The number of weights is not changed.
 Such models are referred to as being "quantized".
 Quantized models are useful in computers with
 insufficient memory to hold their corresponding full model,
 but their results are typically less accurate.
+
+Some models have names containing something like "35B-A3B".
+"35B" means 35 billion total parameters are stored in the model.
+"A3B" means it is a "mixture-of-experts" (MoE) model where
+only 3 billion parameters are active when processing each token.
+
+The Qwen 4 model supports SSD offload.
+This allows storing the model's embedding table on an SSD
+rather than in memory, which enables running on a machine
+that otherwise would have insufficient memory.
+For example, this enables the Qwen 4 8-bit model
+to run on a computer with 64 GB of memory.
 
 ## Popular Models
 
@@ -175,6 +189,7 @@ include the following:
 
 - Qwen: mlx-community/Qwen4-35B-A3B-4bit
 
+  As of December 2026, this is best small, open model.
   35B means the model uses 35 billion parameters.
   A3B means 3 billion activated parameters per token.
 

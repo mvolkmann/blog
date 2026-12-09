@@ -113,8 +113,11 @@ You can also omit `model` to use the currently served model.
 ## Using Splash with oMLX
 
 oMLX can use Splash as an external engine for a model in its model list.
-It starts its own `splash serve` process on a free local port when it loads
-the model. Send chat and API requests to oMLX.
+This can provide better performance than using either on their own.
+NOTE: oMLX 0.8.6 and above may be faster than Splash.
+oMLX starts its own `splash serve` process on a free local port
+when it loads the model.
+You can then send chat and API requests to oMLX, which forwards them to Splash.
 
 1. Open the oMLX web dashboard.
    The default admin URL is `http://127.0.0.1:8000/admin`.
