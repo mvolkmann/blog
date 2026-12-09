@@ -300,6 +300,18 @@ makes it more capable without requiring additional MCP servers.
 
 Most of these can be installed with Homebrew.
 
+## Splash
+
+Using Splash as an external inference engine inside oMLX
+pairs Splash's model-specialized, precompiled Metal kernels
+with oMLX's multi-model management, unified API routing,
+and lifecycle automation.
+Rather than choosing between Splash's raw speed
+and oMLX's day-to-day orchestration,
+running them together gives you both.
+
+To configure this, see my Splash blog page.
+
 ## VS Code
 
 Use VS Code's "Custom Endpoint" provider to send chat requests to the local
