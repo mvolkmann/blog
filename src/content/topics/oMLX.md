@@ -194,6 +194,9 @@ the number of output tokens (just labeled "tokens"),
 the time in seconds (after the model loaded, if not already loaded),
 and the number of input context tokens (labeled as "prompt").
 
+See your ~/bin/omlx-stats script which outputs information about the last chat.
+Just enter `omlx-stats` to run it.
+
 ## Web Search
 
 oMLX can search the web from the dashboard chat.
