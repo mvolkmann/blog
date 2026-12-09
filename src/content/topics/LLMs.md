@@ -129,6 +129,19 @@ The following is a list of common tasks performed using local LLMs:
   information extraction, content moderation, semantic similarity analysis,
   function selection, and tool selection.
 
+## Models
+
+Each model is packaged in a single, binary file.
+Most of the data in the file is a set of weights.
+Each weight is a floating point number that can be positive or negative.
+Most weight values are between -0.2 and 0.2,
+but they can have any value.
+Large values are referred to as outliers.
+Model files can also include metadata about versioning and training, and
+configuration that describes the architecture, rules, and sample settings.
+
+Most unquantized models use 16-bit weight values, but some use 32-bit values.
+
 ## Popular Models
 
 AI models can be explored and downloaded from
