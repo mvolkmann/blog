@@ -131,16 +131,30 @@ The following is a list of common tasks performed using local LLMs:
 
 ## Models
 
-Each model is packaged in a single, binary file.
-Most of the data in the file is a set of weights.
-Each weight is a floating point number that can be positive or negative.
-Most weight values are between -0.2 and 0.2,
-but they can have any value.
-Large values are referred to as outliers.
-Model files can also include metadata about versioning and training, and
-configuration that describes the architecture, rules, and sample settings.
+A model file contains weights learned during training,
+stored in one or more binary files.
+Each weight is represented by a floating point number.
+Depending on the format, the files can also include
+architecture settings, tokenizer data, and defaults for text generation.
 
-Most unquantized models use 16-bit weight values, but some use 32-bit values.
+The majority of the data in a model file is weights, but they can also include
+metadata about versioning and training, and configuration that
+describes the architecture, settings, and generation defaults.
+
+Each weight is a floating point number that can be positive or negative.
+Most weight values are between -0.2 and 0.2, but they can have any value.
+Large values are referred to as outliers.
+
+Most full (unquantized) models use 16-bit weight values (FP16 or BF16),
+but some use 32-bit values (FP32).
+
+Smaller versions of full models are produced by
+using lower precision values for the weights,
+typically only 8 or 4 bits per weight.
+Such models are referred to as being "quantized".
+Quantized models are useful in computers with
+insufficient memory to hold their corresponding full model,
+but their results are typically less accurate.
 
 ## Popular Models
 
