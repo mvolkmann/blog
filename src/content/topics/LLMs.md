@@ -41,6 +41,12 @@ But with so many ways to run LLMs locally,
 it can be hard to know where to start.
 The best setup depends on your hardware and goals.
 
+Comparing the capabilities of local LLMs to cloud-based frontier models
+is similar to comparing slide rules to calculators.
+Both can compute the products of floating point numbers.
+But it takes longer to do this on a slide rule than a calculator
+and the results aren't as accurate.
+
 ## Common Tasks
 
 The following is a list of common tasks performed using local LLMs:
