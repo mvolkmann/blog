@@ -104,6 +104,9 @@ As an example, for a Mac computer with an M5 Pro processor,
 - mlx-community/Qwen4-35B-A3B-4bit
 - mlx-community/Inkling-2-Mini-oQ4e-mtp
 
+The unsloth version of the Qwen4-35B-A3B-MLX-4bit model
+seems much slower than the mlx-community version.
+
 I tried the model pjain001/Inkling-2-Mini-oQ8e⁠, which is an 8-bit model,
 but it was very slow on my computer
 compared to mlx-community/Inkling-2-Mini-oQ4e-mtp.
