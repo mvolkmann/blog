@@ -307,7 +307,7 @@ pairs Splash's model-specialized, precompiled Metal kernels
 with oMLX's multi-model management, unified API routing,
 and lifecycle automation.
 Rather than choosing between Splash's raw speed
-and oMLX's day-to-day orchestration,
+and oMLX's orchestration features,
 running them together gives you both.
 
 To configure this, see my Splash blog page.
