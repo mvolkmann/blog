@@ -175,6 +175,26 @@ to run on a computer with 64 GB of memory.
 > Although originally known for e-commerce, it has become
 > a major player in cloud computing and artificial intelligence.
 
+### Mixture of Experts
+
+A mixture-of-experts (MoE) model has several sub-networks called experts.
+A router decides which experts process each token at certain layers.
+The router usually picks one or two experts, and
+the layer combines their outputs using weights from the router.
+
+For example, a layer might contain eight experts and use two per token.
+Two neighboring tokens can go to different pairs,
+and the same word can be routed differently in different contexts.
+The experts learn during training and can develop different strengths,
+though those strengths rarely map neatly to labels like "coding" or "math".
+
+The main benefit of an MoE model is that it can have
+many more parameters than it uses for any one token.
+This gives it more capacity while keeping per-token computation
+lower than in a dense model with the same total parameter count.
+The trade-off is that the system still needs access to all the expert weights,
+and routing adds overhead, especially when experts are spread across GPUs.
+
 ## Popular Models
 
 AI models can be explored and downloaded from
