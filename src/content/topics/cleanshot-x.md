@@ -343,6 +343,17 @@ Editing options include:
 
 - hide/show cursor
 - change cursor size, style, and motion (Natural or Smooth)
+- mouse click press effects
+
+  This makes the mouse cursor briefly shrink when you click
+  and then return to its normal size, creating a visual impression
+  of the cursor physically pressing into the screen.
+
+- mouse click ripple animations
+
+  A colored circle radiates outward from the click location,
+  providing a more noticeable visual indication.
+
 - hide/show keystrokes
 - change keystroke display size, style, and position
 - show only command keys or all keys
