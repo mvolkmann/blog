@@ -354,6 +354,39 @@ Subsequent requests will be faster.
 
 [VS Code model provider documentation](https://code.visualstudio.com/docs/agent-customization/model-providers#_add-a-custom-endpoint-model)
 
+### oMLX Copilot Chat extension
+
+The VS Code extension "oMLX Copilot Chat" can simplify this.
+It registers oMLX as a VS Code Language Model Chat Provider
+and talks to the oMLX OpenAI-compatible API.
+
+After installing this extension, follow these steps to configure it:
+
+- Verify that the oMLX app is running and its server is started.
+- Open the command palette and run "oMLX: Set API Token".
+- Enter your oMLX API token.
+- Wait for the token validation message.
+- Open the command palette and run "oMLX: Test Connection".
+- Open the command palette and run "Chat: Manage Language Models".
+- For each model listed under oMLX, click its eyeball icon
+  to toggle whether it should be available as a chat option.
+- Open the Chat tab.
+- Click the current model name below the chat input.
+- In the dialog that appears, click the oMLX icon (two stars).
+- Select an oMLX model to use.
+- Click the "New Session" button in the upper-right.
+- In the input with the misleading placeholder "Chat with Copilot",
+  enter a chat prompt and press the return key.
+
+The default endpoint is http://127.0.0.1:8000/v1.
+If you configured oMLX to use a port other than 8000 (such as 1234),
+add the following line in the settings JSON file
+(~/Library/Application Support/Code/User/settings.json):
+
+```json
+"omlx.baseUrl": "http://127.0.0.1:1234/v1",
+```
+
 ## Alternatives
 
 | Alternative | Advantages                                                                                                                                                                                                                                                                | Trade-offs compared with oMLX                                                                                                                                                                                                                                                                                                                                                |
