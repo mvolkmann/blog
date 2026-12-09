@@ -130,7 +130,7 @@ enter "~/.omlx", and click the "Done" button.
 To prevent Backblaze from backing up local models,
 open the "Backblaze Preferences...", click "Settings...",
 click "Exclusions", click "+" under the list,
-enter "~/.omlx", and click the "OK" button.
+enter `~/.omlx` and `~/.cache/huggingface`, and click the "OK" button.
 
 ## Server
 
