@@ -346,6 +346,13 @@ To use oMLX from a chat inside VS Code:
    Then click a model such as "Inkling 2 Mini".
 1. Enter a prompt.
 
+Currently there isn't a way to select a reasoning level
+to use with an oMLX model.
+
+After new models are downloaded and configure in oMLX,
+open the command palette and run "oMLX: Refresh Models"
+to make them available in VS Code. 
+
 By default, the prompt assumes it is related to the focused source file.
 If lines in the file are selected, it assumes the prompt is related to those.
 
