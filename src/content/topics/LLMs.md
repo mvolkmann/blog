@@ -163,12 +163,17 @@ Some models have names containing something like "35B-A3B".
 "A3B" means it is a "mixture-of-experts" (MoE) model where
 only 3 billion parameters are active when processing each token.
 
-The Qwen 4 model supports SSD offload.
+The Qwen 4, from Alibaba, model supports SSD offload.
 This allows storing the model's embedding table on an SSD
 rather than in memory, which enables running on a machine
 that otherwise would have insufficient memory.
 For example, this enables the Qwen 4 8-bit model
 to run on a computer with 64 GB of memory.
+
+> Alibaba Group is a Chinese multinational technology company
+> and one of the largest technology companies in the world.
+> Although originally known for e-commerce, it has become
+> a major player in cloud computing and artificial intelligence.
 
 ## Popular Models
 
