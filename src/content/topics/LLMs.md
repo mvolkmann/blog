@@ -41,6 +41,88 @@ But with so many ways to run LLMs locally,
 it can be hard to know where to start.
 The best setup depends on your hardware and goals.
 
+## Common Tasks
+
+The following is a list of common tasks performed using local LLMs:
+
+- Software development
+
+  This includes code generation, completion, explanation, debugging,
+  refactoring, review, and translation to other programming languages.
+  It can generate documentation and many kinds of tests.
+  Agentic coding can autonomously modify files, execute commands, and run tests.
+
+- Writing and editing
+
+  This includes generating emails, letters, articles, and creative writing.
+  It can correct spelling and grammar, rewrite text for clarity,
+  adjust tone and reading level, generate outlines, summarize long documents,
+  translate between languages, and generate titles and headlines.
+  
+- Research and learning
+
+  It can answer general knowledge questions, explain complex concepts,
+  compare technologies and products, provide step-by-step tutorials,
+  generate study guides and flashcards, create practice questions,
+  analyze arguments, and conduct web research using external search tools.
+
+- Speech to text
+
+  It can transcribe speech into text and generate speech audio from text.
+
+- Document processing
+
+  It can answer questions about local documents (including PDFs),
+  summarize technical documentation, compare multiple documents,
+  classify documents by subject,
+  convert unstructured text into structured data, and
+  extract names, dates, and other data.
+
+- Data analysis
+
+  It can analyze CSV and JSON files, interpret spreadsheet data.
+  identify patterns and anomalies, generate regular expressions,
+  transform data between formats, generate synthetic test data,
+  categorize and label data, generate reports from raw data,
+  and perform sentiment analysis.
+
+- Reasoning and problem-solving
+
+  It can solve mathematical problems, solve logic puzzles,
+  evaluate alternative approaches, make recommendations,
+  break complex problems into smaller tasks, develop implementation plans,
+  identify potential risks, and brainstorm solutions.
+
+- Personal productivity
+
+  It can create task lists, develop schedules and itineraries,
+  summarize meeting transcripts, extract action items from notes,
+  organize personal information, create checklists,
+  assist with decision-making, and generate meal plans.
+
+- Image understanding
+
+  It can Describe photographs, interpret screenshots,
+  extract text from images (OCR), analyze charts and graphs,
+  interpret diagrams, review user interface designs,
+  generate HTML and CSS from screenshots, and
+  diagnose application errors from screenshots.
+
+- Automation and tool usage
+
+  It can process local files (read, create, and modify),
+  execute shell commands, search the web, interact with websites,
+  query databases, call REST APIs, test web applications with Playwright,
+  interact with Git repositories,
+  invoke Model Context Protocol (MCP) servers, and
+  execute multi-step workflows autonomously.
+
+- Specialized machine learning tasks
+
+  It can perform text classification, named entity recognition,
+  information extraction, content moderation, semantic similarity analysis,
+  function selection, and tool selection.
+
 ## Popular Models
 
 AI models can be explored and downloaded from
