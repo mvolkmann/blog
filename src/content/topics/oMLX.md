@@ -165,8 +165,13 @@ curl -fsS \
 
 ## Chat
 
-To submit prompts, select "Chat with oMLX" from the oMLX menu bar icon.
-Alternatively, browse `http://localhost:8000/admin` and click "Chat" at the top.
+Chat messages must be entered in the oMLX web UI, not in the oMLX app.
+To submit chat messages, browse `http://localhost:8000/admin`
+and click "Chat" at the top.
+Alternatively, select "Chat with oMLX" from the oMLX menu bar icon,
+which opens the same URL in your default browser.
+You will be prompted to enter your oMLX API key the first time this is done,
+or if it's been over a month since doing so.
 Next, enter a prompt in the text input at the bottom.
 
 While you can enter prompts in the oMLX app, the web interface is better.
@@ -180,7 +185,7 @@ The web interface can:
 - upload audio and video files for transcription
   if a compatible speech-to-text model is installed
 - use configured MCP tools in a conversation,
-  such as a filesystem tool
+  such as a server-filesystem tool
 - and more
 
 To see the results of past prompts, click on in the left nav.
@@ -229,9 +234,12 @@ It will remain enabled until that button is clicked.
 
 [oMLX web search settings](https://github.com/jundot/omlx/pull/2596)
 
-## Writing Files
+## File System Access
 
-To enable writing files, I created the file `$HOME/.omlx/mcp.json`
+The server-filesystem MCP tool enables local LLMs to
+interact with files and directories on your computer.
+It is implemented using Node.js, so that must be installed.
+To enable it in oMLX, create the file `$HOME/.omlx/mcp.json`
 containing the following:
 
 ```json
@@ -239,25 +247,77 @@ containing the following:
   "servers": {
     "filesystem": {
       "transport": "stdio",
-      "command": "/usr/local/bin/npx",
+      "command": "npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
-        "/Users/mark/Documents"
+        "/Users/mark/tmp"
       ],
       "env": {
         "PATH": "/usr/local/bin:/usr/bin:/bin"
       },
-      "enabled": true,
       "timeout": 60
     }
   }
 }
 ```
 
-Then I opened the oMLX "Global Settings" from the web UI,
-scrolled down to "MCP", and set its "Config Path"
+The last element in "args" above specifies the only directory
+where the tool can interact with files and directories.
+Any number of directories can be specified.
+
+The "timeout" value is in seconds and controls how long oMLX waits
+for an individual tool call before returning a timeout error.
+The default timeout is 30 seconds, and is used
+for tools that do not specify a different value.
+To change the default value to 60,
+add the following at the top level of this JSON file:
+
+```json
+"default_timeout": 60
+```
+
+After creating the `mcp.json` file,
+open the oMLX "Global Settings" from the web UI,
+scroll down to "MCP", and set its "Config Path"
 to `/Users/{my-user-name}/.omlx/mcp.json`.
+
+To cause changes in the `mcp.json` file to take effect,
+restart the oMLX server.
+
+In the example above, all file system tools
+can be used in the specified directory.
+To restrict the allowed tools, add another "args" value like the following:
+
+```json
+"--allow", "^read_text_file$,^search_files$",
+```
+
+The supported tools include
+
+The supported append_file, copy_file, create_directory, directory_tree,
+edit_file, get_file_info, list_allowed_directories, list_directory_with_sizes,
+list_directory, move_file, read_media_file, read_multiple_files,
+read_text_file, search_files, and write_file.
+There is no tool for deleting files.
+
+The values in the `--allow` value are regular expressions.
+Adding `^` before each value and `$` after each value
+make it so only matches of the entire tool name are allowed.
+
+To allow different operations in different directories,
+create multiple configurations for the server-filesystem tool
+within the `mcp.json` file.
+There's nothing special about the name "filesystem".
+The multiple configurations can have names like "blog" and "my-project".
+
+All tools specified in `mcp.json` are enabled by default.
+To temporarily disable a tool, but keep its configuration,
+add the following to its configuration:
+
+```json
+"enabled": false
+```
 
 ## Tools to Consider
 
@@ -281,7 +341,7 @@ consider configuring tools to:
   (see database-specific MCP servers)
 
 My `~/.omlx/mcp.json` file configures the following MCP tools:
-chrome-devtools, context7, filesystem, playwright, serena, and web-search.
+chrome-devtools, context7, playwright, serena, server-filesystem, and web-search.
 
 Changes to this file only take effect after the oMLX server is restarted.
 
