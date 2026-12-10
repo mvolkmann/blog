@@ -106,6 +106,8 @@ The following is a list of common tasks performed using local LLMs:
 - Speech to text
 
   It can transcribe speech into text and generate speech audio from text.
+  In macOS, the easiest way to transcribe speech into text
+  is to use the free [Handy app](https://handy.computer).
 
 - Document processing
 
