@@ -314,6 +314,9 @@ and caches them locally on your machine.
 Because the rates are cached, currency conversions
 still work offline using the most recently synced rates.
 
+For more information on the expressions that Raycast understands,
+see its [Calculator page](https://manual.raycast.com/calculator).
+
 ### Date Calculations
 
 Raycast can be perform many date calculations.
@@ -1009,6 +1012,16 @@ that a dedicated uninstaller would find.
 By default, all the files are checked, but they can be unchecked.
 Press the return key to move all the checked files to the trash.
 They aren't actually deleted until the trash is emptied.
+
+### Weather
+
+To see specific weather forecasts, enter expressions like the following:
+
+- weather here
+- precipitation here
+- wind here
+- weather in 4 hours
+- weather in Brooklyn OR Brooklyn weather
 
 ### Window Management
 
