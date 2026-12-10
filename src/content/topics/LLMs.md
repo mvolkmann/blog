@@ -51,29 +51,12 @@ rather than having to purchase a million tokens at a time.
 Here are representative standard API rates as of December 2026,
 per million tokens.
 
-Claude Opus 5.5
-
-- input tokens: $4.00
-- cached input tokens: $0.20
-- output tokens: $20
-
-Claude Fable 5.2
-
-- input tokens: $8.00
-- cached input tokens: $0.20
-- output tokens: $40.00
-
-GPT-6.2 Sol
-
-- input tokens: $2.00
-- cached input tokens: $0.10
-- output tokens: $10.00
-
-GPT-6.2 Astra
-
-- input tokens: $8.00
-- cached input tokens: $0.40
-- output tokens: $40.00
+| Model            | Input tokens | Cached input tokens | Output tokens |
+| ---------------- | -----------: | ------------------: | ------------: |
+| Claude Opus 5.5  |        $4.00 |               $0.20 |           $20 |
+| Claude Fable 5.2 |        $8.00 |               $0.20 |        $40.00 |
+| GPT-6.2 Sol      |        $2.00 |               $0.10 |        $10.00 |
+| GPT-6.2 Astra    |        $8.00 |               $0.40 |        $40.00 |
 
 Longer contexts, cache creation, and certain tools can incur additional charges.
 
