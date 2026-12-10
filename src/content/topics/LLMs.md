@@ -40,7 +40,8 @@ source code, and files supplied to the model.
 Output tokens include generated text, source code, and other responses.
 Cached input tokens include previously processed input
 that can be reused, typically at a discounted rate.
-Reasoning tokens include internal thinking performed by reasoning models, generally billed as output tokens.
+Reasoning tokens include internal thinking performed by reasoning models,
+generally billed as output tokens.
 
 Output tokens typically cost considerably more than input tokens.
 
@@ -52,7 +53,7 @@ Here are representative standard API rates as of December 2026,
 per million tokens.
 
 | Model            | Input tokens | Cached input tokens | Output tokens |
-| ---------------- | -----------: | ------------------: | ------------: |
+|------------------|-------------:|--------------------:|--------------:|
 | Claude Opus 5.5  |        $4.00 |               $0.20 |           $20 |
 | Claude Fable 5.2 |        $8.00 |               $0.20 |        $40.00 |
 | GPT-6.2 Sol      |        $2.00 |               $0.10 |        $10.00 |
