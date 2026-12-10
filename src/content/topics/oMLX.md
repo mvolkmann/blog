@@ -285,27 +285,13 @@ to `/Users/{my-user-name}/.omlx/mcp.json`.
 To cause changes in the `mcp.json` file to take effect,
 restart the oMLX server.
 
-In the example above, all file system tools
+In the example above, all file system operations
 can be used in the specified directory.
-To restrict the allowed tools, add another "args" value like the following:
+To restrict the allowed operations, add flags like `--read-only`.
+Keep in mind that other configured MCP tools such as serena and playwright
+may still be able to write files.
 
-```json
-"--allow", "^read_text_file$,^search_files$",
-```
-
-The supported tools include
-
-The supported append_file, copy_file, create_directory, directory_tree,
-edit_file, get_file_info, list_allowed_directories, list_directory_with_sizes,
-list_directory, move_file, read_media_file, read_multiple_files,
-read_text_file, search_files, and write_file.
-There is no tool for deleting files.
-
-The values in the `--allow` value are regular expressions.
-Adding `^` before each value and `$` after each value
-make it so only matches of the entire tool name are allowed.
-
-To allow different operations in different directories,
+To specify different options in different directories,
 create multiple configurations for the server-filesystem tool
 within the `mcp.json` file.
 There's nothing special about the name "filesystem".
@@ -321,7 +307,7 @@ add the following to its configuration:
 
 ## Tools to Consider
 
-In addition to configuring tools for web search and writing files,
+In addition to configuring tools for web search and file system access,
 consider configuring tools to:
 
 - execute shell commands (see execute_shell_command tool in Serena)
