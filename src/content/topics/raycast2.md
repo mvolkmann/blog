@@ -543,11 +543,12 @@ because it is like a command palette.
 
 Raycast Notes provides a lightweight way to capture notes.
 Markdown syntax is supported.
+The free plan has a limit of five notes.
 
 There are four Raycast commands related to note-taking:
 
-- "Raycast Notes" toggles display of the Notes window.
 - "Create Note" creates a new note and opens the window.
+- "Raycast Notes" toggles display of the Notes window.
 - "Create Daily Note" opens today's note,
   titled with today's date in your region's format.
   If it doesn't exist yet, the command creates it
