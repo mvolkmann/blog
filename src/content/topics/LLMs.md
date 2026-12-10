@@ -27,6 +27,56 @@ When running a model locally, there must sufficient memory to support
 the operating system, all running applications, the entire model, the context,
 and data the inference engine keeps as it processes the context.
 
+## Commercial LLMs
+
+When you use AI services such as Claude or OpenAI Codex
+through an API without a subscription,
+you generally pay for both input and output tokens.
+This is known as pay-as-you-go pricing.
+
+Input tokens include prompts, system instructions, conversation history,
+source code, and files supplied to the model.
+
+Output tokens include generated text, source code, and other responses.
+Cached input tokens include previously processed input
+that can be reused, typically at a discounted rate.
+Reasoning tokens include internal thinking performed by reasoning models, generally billed as output tokens.
+
+Output tokens typically cost considerably more than input tokens.
+
+Prices are typically expressed in dollars per one million tokens,
+although you are billed based on actual usage
+rather than having to purchase a million tokens at a time.
+
+Here are representative standard API rates as of December 2026,
+per million tokens.
+
+Claude Opus 5.5
+
+- input tokens: $4.00
+- cached input tokens: $0.20
+- output tokens: $20
+
+Claude Fable 5.2
+
+- input tokens: $8.00
+- cached input tokens: $0.20
+- output tokens: $40.00
+
+GPT-6.2 Sol
+
+- input tokens: $2.00
+- cached input tokens: $0.10
+- output tokens: $10.00
+
+GPT-6.2 Astra
+
+- input tokens: $8.00
+- cached input tokens: $0.40
+- output tokens: $40.00
+
+Longer contexts, cache creation, and certain tools can incur additional charges.
+
 ## Local LLMs
 
 Sending prompts using commercial LLM services
