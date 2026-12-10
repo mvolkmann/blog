@@ -253,9 +253,6 @@ containing the following:
         "@modelcontextprotocol/server-filesystem",
         "/Users/mark/tmp"
       ],
-      "env": {
-        "PATH": "/usr/local/bin:/usr/bin:/bin"
-      },
       "timeout": 60
     }
   }
@@ -268,6 +265,7 @@ Any number of directories can be specified.
 
 The "timeout" value is in seconds and controls how long oMLX waits
 for an individual tool call before returning a timeout error.
+This can be omitted if the default timeout is acceptable.
 The default timeout is 30 seconds, and is used
 for tools that do not specify a different value.
 To change the default value to 60,
