@@ -393,6 +393,20 @@ and select "Move Favorite Up" or "Move Favorite Down".
 To remove an item from the Favorites list,
 select it, press cmd-k, and select "Remove from Favorites".
 
+### Flight tracking
+
+For flight information today, enter "flight {flight-number}"
+or just a flight number with no spaces in the flight number.
+For example, "WN2885".
+
+This provides the city name, time, and airport code
+for both the departure and arrival cities.
+It also indicates whether the flight is delayed.
+
+For flight information on a different day,
+added that day after the flight number.
+For example, "tomorrow", "December 25", or "on Christmas".
+
 ### GIF search
 
 To search for a GIF image,
