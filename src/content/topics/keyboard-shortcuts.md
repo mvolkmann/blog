@@ -66,3 +66,11 @@ Rex refers to its hotkeys as shortcuts.
 | Shift Pane Right  | cmd-option-shift-→ |
 | Shift Pane Up     | cmd-option-shift-↑ |
 | Shift Pane Down   | cmd-option-shift-↓ |
+
+## handy App for Speech-to-Text
+
+There are two ways to use,
+hold down the shortcut key while speaking and release it when finished,
+OR press the shortcut key, speak, and press it again when finished.
+
+I configured the shortcut key to be cmd-F5, which is the microphone key.

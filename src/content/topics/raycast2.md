@@ -539,6 +539,21 @@ the View menu contains the "as List" command.
 I assigned the hotkey rightCmd-p to this command
 because it is like a command palette.
 
+### Notes
+
+Raycast Notes provides a lightweight way to capture notes.
+Markdown syntax is supported.
+
+There are four Raycast commands related to note-taking:
+
+- "Raycast Notes" toggles display of the Notes window.
+- "Create Note" creates a new note and opens the window.
+- "Create Daily Note" opens today's note,
+  titled with today's date in your region's format.
+  If it doesn't exist yet, the command creates it
+  with the date as a heading and places the cursor below it.
+- "Search Notes" allows you to search all your notes by title and content.
+
 ### Processes
 
 To kill the process listening on a given port,
