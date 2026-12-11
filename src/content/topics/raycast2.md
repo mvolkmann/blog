@@ -963,16 +963,6 @@ The checkmark at the end of each row
 allows its shortcuts to be temporarily disabled.
 Most items will likely not have an alias or hotkey.
 
-### Sleep
-
-To cause the computer to sleep now, run the "Sleep" command.
-
-To prevent the computer from sleeping
-which allows a long running process to continue,
-install the "Coffee" extension.
-Then run the "Caffeinate" command.
-To allow the compute to sleep again, run the "Decaffeinate" command.
-
 ### Snippets
 
 To enable use of snippets, open "System Settings",
@@ -1023,6 +1013,46 @@ which finds tech-related SVG logos for things like
 frameworks, cloud providers, developer tools, social platforms, and AI tools.
 Enter text to find matching logos.
 Press the return key to copy it to the clipboard.
+
+### System Commands
+
+The commands described in this section focus on
+those that run in both macOS and Windows,
+and also those that only run on macOS.
+Commands that only run on Windows are not listed here.
+The commands I find most useful are in bold.
+
+Many of these commands become more useful when
+they are assigned a hotkey and executed using it.
+
+The supported system commands include:
+
+- **Empty Trash**
+- Lock Screen
+- Log Out
+- Open Trash
+- **Restart**
+- **Show Desktop**
+- Show Screen Saver
+- **Shut Down**
+- **Sleep**
+- Sleep Displays
+- **Toggle Hidden Files**
+- **Toggle System Appearance**
+
+To prevent the computer from sleeping
+which allows a long running process to continue,
+install the "Coffee" extension.
+Then run the "Caffeinate" command.
+To allow the compute to sleep again, run the "Decaffeinate" command.
+
+The following commands affect audio and other media:
+
+- Play, Pause
+- Next Track, Previous Track
+- Toggle Mute
+- Turn Volume Up, Turn Volume Down
+- Set Volume {percent}
 
 ### System Info
 
