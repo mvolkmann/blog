@@ -985,6 +985,16 @@ I created the following snippets:
 A snippet can contain [dynamic placeholder](#dynamic-placeholders)
 For an example, see my @log snippet.
 
+### Stock Prices
+
+To see the current stock price for a given ticker symbol, and
+its changes over the past day (1D), week (1W), month (1M), or year (1Y),
+enter "stock {ticker}" or "${ticker}".
+For example, "$aapl" for Apple stock.
+
+Displaying the values of indexes like the Dow Jones Industrial Average,
+the S&P 500, and the NASDAQ Composite are not currently supported.
+
 ### SVG Search
 
 The Svgl extension provides the command "Search SVG Logos"
@@ -1076,6 +1086,7 @@ Currently the provided widgets include:
   To configure the subscriptions described from "Manage Widgets",
   right-click the widget and select "Configure Widget...".
   Currently only Raycast AI and ChatGPT are supported.
+  Click the widget to access additional options like usage limit resets.
 - Flappy: game
 - Flight Tracker: displays details about a single, selected flight
 - My Schedule: displays all the Calendar events for today

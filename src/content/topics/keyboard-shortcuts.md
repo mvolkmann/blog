@@ -73,7 +73,9 @@ There are two ways to convert speech to text.
 1. Hold down the shortcut key while speaking and release it when finished.
 2. press the shortcut key, speak, and press it again when finished.
 
-I configured the shortcut key to be cmd-F5, which is the microphone key.
+handy dictation is current better than Apple dictation.
+I changed the shortcut key for Apple dictation to be cmd-F5.
+I set the shortcut key for handy to be F5, which is the microphone key.
 
 ## CleanShot X
 
