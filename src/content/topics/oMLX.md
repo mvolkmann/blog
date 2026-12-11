@@ -8,7 +8,11 @@ layout: topic-layout.njk
 
 Open Machine Learning X [oMLX](https://omlx.ai/)
 is an open-source inference server that runs AI models locally.
-It uses Apple's open source MLX array framework
+There's no official explanation of the name as an acronym,
+but the "o" likely stands for "optimized" or "open",
+and "MLX" likely stands for "Machine Learning eXplore".
+
+oMLX uses Apple's open source MLX array framework
 that is designed for machine learning on Apple Silicon.
 Use oMLX to chat, summarize documents, analyze images with a vision model,
 or supply a local model to an editor or an application.
