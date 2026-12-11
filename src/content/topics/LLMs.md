@@ -212,6 +212,16 @@ to run on a computer with 64 GB of memory.
 > and one of the largest technology companies in the world.
 > Although originally known for e-commerce, it has become
 > a major player in cloud computing and artificial intelligence.
+>
+> Alibaba's original "Qwen Technical Report"⁠ explains that
+> Qwen is a shortened form of Qianwen,
+> meaning "thousands of prompts".
+>
+> Qian (千) — thousand  
+> Wen (问) — question or to ask  
+>
+> Qwen is pronounced "kwen" which rhymes with "when".
+> It is not an acronym.
 
 ### Mixture of Experts
 
