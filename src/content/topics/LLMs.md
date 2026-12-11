@@ -296,6 +296,7 @@ Popular formats include:
 
 - **GGUF (`.gguf`)** packages model weights with metadata
   about the architecture and tokenizer, usually in one file.
+  It stands for GPT-Generated Unified Format.
   It is designed for local inference with engines such as `llama.cpp`
   and supports both floating-point weights
   and quantized variants such as `Q4_K_M`.
@@ -303,6 +304,7 @@ Popular formats include:
   some multimodal models also need a separate vision projector file.
 
 - **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
+  It likely stands for Machine Learning eXplore.
   They typically use `.safetensors` for weights
   and include a configuration and tokenizer files.
   The configuration describes how to load any MLX-quantized weights.
@@ -318,6 +320,7 @@ Popular formats include:
 
 - **ONNX (`.onnx`)** describes the model as a graph of operations
   or inference with engines such as ONNX Runtime.
+  It stands for Open Neural Network Exchange.
   An export can include the weights in the graph file
   or store them in accompanying data files.
 
