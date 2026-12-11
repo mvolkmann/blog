@@ -1095,6 +1095,8 @@ To see specific weather forecasts, enter expressions like the following:
 
 The "Manage Widgets" command opens a dialog where up to four widgets
 can be dragged to a new row to be displayed below the root search input.
+The widgets are automatically sized to occupy
+equal portions of the entire width of the Raycast window.
 To remove a widget, drag it out of that row.
 The widgets only appear in the root search and
 only when nothing has been entered in the search input yet.
