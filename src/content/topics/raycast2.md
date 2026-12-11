@@ -564,8 +564,12 @@ because it is like a command palette.
 To switch to any open window in any application,
 run the "Switch Windows" command.
 This displays a list of the open windows.
-Select one and press the return key to make it the active window.
 I assigned the hotkey rightCmd-w to this.
+
+Select a window and press the return key to make it the active window.
+
+Other supported actions on the selected window include
+"Close Window", "Enter Fullscreen", and "Quit Application".
 
 ### Notes
 
