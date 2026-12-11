@@ -727,7 +727,8 @@ AppleScript (macOS-only), Bash, C#, Go, JavaScript,
 PowerShell (Windows-only), Python, Ruby, Swift, and TypeScript.
 
 Raycast extension to be published in the official store
-must be implemented in JavaScript/TypeScript and can use React.
+must be implemented in JavaScript/TypeScript and
+can use React to implement their user interface.
 
 Let's walk through the steps to create a simple script command in TypeScript.
 
