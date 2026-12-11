@@ -41,7 +41,7 @@ begin with cmd-shift.
 | Maximize             | cmd-shift-m          |
 | Move to Next Display | cmd-shift-n          |
 
-These are the hotkeys for other Raycast commands.
+These are the hotkeys I assigned to other Raycast commands.
 
 | Command                  | Hotkey     |
 |--------------------------|------------|
@@ -59,6 +59,25 @@ These are the hotkeys for other Raycast commands.
 
 The reason I chose rightCmd-p for "Search Menu Bar Items"
 is that it is like a command palette.
+
+These are the aliases I assigned to Raycast commands.
+
+| Command                   | Alias      |
+|---------------------------|------------|
+| oMLX chat                 | ai         |
+| Bank of America website   | boa        |
+| My Schedule               | cal        |
+| Search Contacts           | con        |
+| Desktop Directory         | desktop    |
+| AI Chat (Google Gemini)   | gemini     |
+| Keynote app               | kn         |
+| my GitHub page            | mg         |
+| Project Gutenberg website | pg         |
+| my retirement spreadsheet | retirement |
+| my RunningLog spreadsheet | runlog     |
+| Search Files              | sf         |
+| Star of Honolulu website  | soh        |
+| My Google Translate       | translate  |
 
 ## Rex Tabs and Panes
 

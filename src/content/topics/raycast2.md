@@ -674,7 +674,7 @@ I created the following quicklinks, some with an alias and/or hotkey:
 - Remove Background Image website, alias "bg"
 - my retirement spreadsheet, alias "retirement"
 - my RunningLog spreadsheet, alias "runlog"
-- oMLX Chat, alias "chat" (local LLM)
+- oMLX Chat, alias "ai" (local LLM)
 - Star of Honolulu website, alias "soh"
 
 ### Reminders
@@ -693,7 +693,7 @@ I assigned the hotkey rightCmd-r to open the Apple Reminders app.
 To see scheduled Calendar app items, run the "My Schedule" command.
 This displays calendar items in groups listed in the following order:
 Today, Next Week, Rest of {current month}, and each month that follows.
-I gave this the alias "cal".
+I assigned the alias "cal" to this.
 
 To view an item in the Calendar app,
 double-click it (or select it press the return key).
@@ -1436,7 +1436,7 @@ The Raycast features that are also available in Spotlight include:
   Find and execute workflows created in Apple's Shortcuts app.
 - **short command aliases**:
   Spotlight's "Quick Keys" resemble Raycast aliases.
-  For example, type `sm` to run the "Send Message" command.
+  For example, type `sm` to run the fictional "Send Message" command.
 - **menu command search**:
   Find commands from the active app's menu bar without navigating its menus.
 
