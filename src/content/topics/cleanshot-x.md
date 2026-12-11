@@ -395,6 +395,8 @@ To delete a clip, select it and press the delete key.
 
 CleanShot X doesn't support inserting video clips into an existing video.
 Consider using other apps to do that, such as iMovie which is free.
+iMovie also supports adding transitions, text overlays,
+narration, and background music.
 
 To upload a screen recording to CleanShot Cloud,
 click the cloud button in the upper-right.
