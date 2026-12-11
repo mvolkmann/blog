@@ -1095,6 +1095,7 @@ To see specific weather forecasts, enter expressions like the following:
 
 The "Manage Widgets" command opens a dialog where up to four widgets
 can be dragged to a new row to be displayed below the root search input.
+Widgets in the row can be dragged left or right to reorder them.
 
 By default, the widgets are automatically sized to occupy
 equal portions of the entire width of the Raycast window.
@@ -1157,6 +1158,9 @@ Currently the provided widgets include:
 - Weather: displays weather forecast for today in the current location
 
   Click the widget to open the Apple Weather app.
+
+For more detail on using widgets in Raycast,
+see [Widgets](https://manual.raycast.com/widgets).
 
 ### Window Management
 
