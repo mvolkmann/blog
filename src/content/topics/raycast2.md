@@ -520,7 +520,7 @@ opens a web page the displays "¿Qué hora es?".
 
 The command "Toggle System Appearance"
 toggles the system between light and dark mode.
-I assigned the hotkey rightCmd-t to this command.
+I assigned the hotkey rightCmd-a to this command.
 
 ### Math
 
@@ -558,6 +558,14 @@ the View menu contains the "as List" command.
 
 I assigned the hotkey rightCmd-p to this command
 because it is like a command palette.
+
+### Navigation
+
+To switch to any open window in any application,
+run the "Switch Windows" command.
+This displays a list of the open windows.
+Select one and press the return key to make it the active window.
+I assigned the hotkey rightCmd-w to this.
 
 ### Notes
 
@@ -1128,7 +1136,6 @@ Currently the provided widgets include:
 - Weather: displays weather forecast for today in the current location
 
   Click the widget to open the Apple Weather app.
-
 
 ### Window Management
 

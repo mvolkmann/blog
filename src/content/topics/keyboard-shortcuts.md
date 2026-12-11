@@ -26,9 +26,10 @@ on the current screen.
 | top window on top and next window on bottom | fn-ctrl-space-upArrow    |
 | top window on bottom and next window on top | fn-ctrl-space-downArrow  |
 
-## Raycast Window Management
+## Raycast
 
-All the hotkeys I selected for these commands begin with cmd-shift.
+All the hotkeys I selected for the window management commands
+begin with cmd-shift.
 
 | Command              | Hotkey               |
 |----------------------|----------------------|
@@ -39,6 +40,25 @@ All the hotkeys I selected for these commands begin with cmd-shift.
 | Last Fourth          | cmd-shift-rightArrow |
 | Maximize             | cmd-shift-m          |
 | Move to Next Display | cmd-shift-n          |
+
+These are the hotkeys for other Raycast commands.
+
+| Command                  | Hotkey     |
+|--------------------------|------------|
+| Bank of America website  | rightCmd-b |
+| Confetti                 | rightCmd-c |
+| Reminders app            | rightCmd-r |
+| Search Emoji & Symbols   | rightCmd-e |
+| Search Files             | rightCmd-f |
+| Search for GIFs          | rightCmd-g |
+| Search Menu Bar Items    | rightCmd-p |
+| Show Desktop (toggles)   | rightCmd-d |
+| Switch Windows           | rightCmd-w |
+| Toggle Menu Bar          | rightCmd-m |
+| Toggle System Appearance | rightCmd-a |
+
+The reason I chose rightCmd-p for "Search Menu Bar Items"
+is that it is like a command palette.
 
 ## Rex Tabs and Panes
 
