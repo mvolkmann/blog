@@ -692,6 +692,9 @@ Other actions on the selected screenshot include:
 - Delete Screenshot
 - and more
 
+The Raycast settings include many related to Screenshots,
+which can be selected in the Settings left nav.
+
 ### Script Commands
 
 Script Commands are used to run scripts written in many languages including
