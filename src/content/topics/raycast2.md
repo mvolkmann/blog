@@ -653,6 +653,7 @@ I created the following quicklinks, some with an alias and/or hotkey:
 - Remove Background Image website, alias "bg"
 - my retirement spreadsheet, alias "retirement"
 - my RunningLog spreadsheet, alias "runlog"
+- oMLX Chat, alias "chat" (local LLM)
 - Star of Honolulu website, alias "soh"
 
 ### Reminders
@@ -1058,6 +1059,32 @@ To see specific weather forecasts, enter expressions like the following:
 - wind here
 - weather in 4 hours
 - weather in Brooklyn OR Brooklyn weather
+
+### Widgets
+
+The "Manage Widgets" command opens a dialog where up to four widgets
+can be dragged to a new row to be displayed below the root search input.
+To remove a widget, drag it out of that row.
+Currently the provided widgets include:
+
+- AI Chat: Sessions: evaluates an AI chat prompt; Pro-only
+- AI Usage: displays usage percentages remaining in the next 5 hours
+  and the next week for selected AI subscriptions
+  To configure the subscriptions described from "Manage Widgets",
+  right-click the widget and select "Configure Widget...".
+  Currently only Raycast AI and ChatGPT are supported.
+- Flappy: game
+- Flight Tracker: displays details about a single, selected flight
+- My Schedule: displays all the Calendar events for today
+- Next Event: displays the next Calendar event
+- Now Playing: displays the currently playing song in the Music app
+- Pac-Man: game
+- Raycast Focus: to start a focus session
+- Raycast Notes: to see a list of created notes and select one to display it
+- Snake: game
+- Tetris: game
+- Weather: displays weather forecast for today in the current location
+
 
 ### Window Management
 
