@@ -1078,9 +1078,12 @@ To remove a widget, drag it out of that row.
 The widgets only appear in the root search and
 only when nothing has been entered in the search input yet.
 
+Clicking some widgets displays additional information or opens a related app.
+
 Currently the provided widgets include:
 
 - AI Chat: Sessions: evaluates an AI chat prompt; Pro-only
+
 - AI Usage: displays usage percentages remaining in the next 5 hours
   and the next week for selected AI subscriptions.
 
@@ -1099,16 +1102,32 @@ Currently the provided widgets include:
   Click the widget to access additional options like usage limit resets.
 
 - Flappy: game
+
 - Flight Tracker: displays details about a single, selected flight
+
+  Click the widget to display more detail.
+
 - My Schedule: displays all the Calendar events for today
+
 - Next Event: displays the next Calendar event
+
 - Now Playing: displays the currently playing song in the Music app
+
+  Click the widget to toggle between play and pause.
+
 - Pac-Man: game
+
 - Raycast Focus: to start a focus session
+
 - Raycast Notes: to see a list of created notes and select one to display it
+
 - Snake: game
+
 - Tetris: game
+
 - Weather: displays weather forecast for today in the current location
+
+  Click the widget to open the Apple Weather app.
 
 
 ### Window Management
