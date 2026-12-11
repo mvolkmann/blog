@@ -184,6 +184,9 @@ which is displayed by pressing cmd-k.
 To execute an action in the action panel,
 selected it and press the return key or double-click it.
 
+To recall a previously used command, repeatedly press the up arrow key
+until it appears and then press the return key to run it again.
+
 ## Basic Features
 
 ### Launch an application
