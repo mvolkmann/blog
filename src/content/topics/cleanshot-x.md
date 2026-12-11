@@ -385,13 +385,16 @@ zoom level, mode (Follow Cursor or Manual), and animation settings.
 Manual zooms can be dragged to a specific area of the video
 whose size is determined by the zoom level.
 
+To delete a zoom segment, select it and press the delete key.
+
 To split a video clip into two, so one can be trimmed or deleted,
 move the scrubber to the timestamp where the split should occur
 and select Edit ... Split Clip at Playhead (or press cmd-b).
 To trim a clip, drag one of its ends.
 To delete a clip, select it and press the delete key.
 
-To delete a zoom segment, select it and press the delete key.
+CleanShot X doesn't support inserting video clips into an existing video.
+Consider using other apps to do that, such as iMovie which is free.
 
 To upload a screen recording to CleanShot Cloud,
 click the cloud button in the upper-right.
