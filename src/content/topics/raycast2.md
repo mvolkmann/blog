@@ -396,7 +396,7 @@ select it, press cmd-k, and select "Remove from Favorites".
 ### Flight tracking
 
 For flight information today, enter "flight {flight-number}"
-or just a flight number with no spaces in the flight number.
+or just the flight number with no spaces in the flight number.
 For example, "WN2885".
 
 This provides the city name, time, and airport code
@@ -675,6 +675,22 @@ double-click it (or select it press the return key).
 
 For other operations on an item, select it and press cmd-k.
 These include "Create Event", "Edit Event", and "Delete Event".
+
+### Screenshots
+
+The "Search Screenshots" command lists all the screenshots
+currently on your computer.
+Select one and then press the return key to copy it to the clipboard.
+Other actions on the selected screenshot include:
+
+- Open (in the Preview app)
+- Open with... (a selected app)
+- Quick Look,
+- Show in Finder
+- Annotate in CleanShot X (if installed)
+- Copy Text from Image
+- Delete Screenshot
+- and more
 
 ### Script Commands
 

@@ -67,10 +67,17 @@ Rex refers to its hotkeys as shortcuts.
 | Shift Pane Up     | cmd-option-shift-↑ |
 | Shift Pane Down   | cmd-option-shift-↓ |
 
-## handy App for Speech-to-Text
+## handy App
 
-There are two ways to use,
-hold down the shortcut key while speaking and release it when finished,
-OR press the shortcut key, speak, and press it again when finished.
+There are two ways to convert speech to text.
+
+1. Hold down the shortcut key while speaking and release it when finished.
+2. press the shortcut key, speak, and press it again when finished.
 
 I configured the shortcut key to be cmd-F5, which is the microphone key.
+
+## CleanShot X
+
+| Command            | Shortcut   |
+|--------------------|------------|
+| Capture Text (OCR) | rightCmd-o |
