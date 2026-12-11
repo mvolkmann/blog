@@ -1082,11 +1082,22 @@ Currently the provided widgets include:
 
 - AI Chat: Sessions: evaluates an AI chat prompt; Pro-only
 - AI Usage: displays usage percentages remaining in the next 5 hours
-  and the next week for selected AI subscriptions
-  To configure the subscriptions described from "Manage Widgets",
+  and the next week for selected AI subscriptions.
+
+  To enable tracking usage of Claude and/or ChatGPT,
+  open the Raycast settings, select AI in the left nav,
+  click "Models & Providers", find the "Local AI Subscriptions" section,
+  and toggle them on.
+
+  To configure the subscriptions described that are described,
+  run the "Manage Widgets" command,
   right-click the widget and select "Configure Widget...".
-  Currently only Raycast AI and ChatGPT are supported.
+  Currently only Raycast AI, ChatGPT, and Claude are supported.
+  The Claude Free plan does not include Claude Code access
+  and isn't tracked in the "AI Usage" widget.
+
   Click the widget to access additional options like usage limit resets.
+
 - Flappy: game
 - Flight Tracker: displays details about a single, selected flight
 - My Schedule: displays all the Calendar events for today
