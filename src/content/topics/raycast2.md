@@ -287,6 +287,15 @@ To edit a clipboard entry, select it, press cmd-k, and select "Edit".
 
 To delete a clipboard entry, select it, press cmd-k, and select "Delete".
 
+### Cloud Sync
+
+Cloud Sync, a Pro feature, keeps your Raycast setup consistent
+on every device where you're signed in.
+This includes shortcuts, Quicklinks, Snippets, Notes, AI chats,
+themes, window management layouts, and more.
+The setup is synced continuously in the background.
+Devices that have been offline catch up automatically.
+
 ### Color Picker
 
 To copy the hex code for a color from a selected pixel on the screen,
