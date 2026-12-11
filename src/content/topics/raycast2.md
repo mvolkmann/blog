@@ -1065,6 +1065,9 @@ To see specific weather forecasts, enter expressions like the following:
 The "Manage Widgets" command opens a dialog where up to four widgets
 can be dragged to a new row to be displayed below the root search input.
 To remove a widget, drag it out of that row.
+The widgets only appear in the root search and
+only when nothing has been entered in the search input yet.
+
 Currently the provided widgets include:
 
 - AI Chat: Sessions: evaluates an AI chat prompt; Pro-only
