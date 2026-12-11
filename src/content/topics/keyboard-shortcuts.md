@@ -118,6 +118,9 @@ I set the shortcut key for handy to be F5, which is the microphone key.
 
 ## CleanShot X
 
-| Command            | Shortcut   |
-|--------------------|------------|
-| Capture Text (OCR) | rightCmd-o |
+| Command            | Shortcut    |
+|--------------------|-------------|
+| Capture Fullscreen | cmd-shift-3 |
+| Capture Area       | cmd-shift-4 |
+| All-In-One         | cmd-shift-5 |
+| Capture Text (OCR) | rightCmd-o  |
