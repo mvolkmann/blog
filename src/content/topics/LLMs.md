@@ -27,6 +27,10 @@ When running a model locally, there must sufficient memory to support
 the operating system, all running applications, the entire model, the context,
 and data the inference engine keeps as it processes the context.
 
+The diagram below shows the components of an ecosystem from using local LLMs.
+
+![local LLM ecosystem](/blog/assets/local-llm-ecosystem.png "local LLM ecosystem")
+
 ## Commercial LLMs
 
 When you use AI services such as Claude or OpenAI Codex
