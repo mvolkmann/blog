@@ -1478,6 +1478,9 @@ More extensions to consider:
 - YouTube Search
 - Wikipedia
 
+For detail on writing your own extensions, see
+[Extensions Guidelines](https://manual.raycast.com/extensions-guidelines).
+
 ## Comparing to macOS Spotlight
 
 macOS Spotlight now covers several of Raycast’s everyday uses,
