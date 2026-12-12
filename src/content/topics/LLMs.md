@@ -404,6 +404,10 @@ sequences of bytes or characters during tokenizer training.
 Token IDs are just vocabulary indexes.
 Their numeric values have no inherent semantic meaning.
 
+<img alt="LLM flow" style="width: 90%"
+  src="/blog/assets/llm-flow.png"
+  title="LLM flow">
+
 Popular inference engines and libraries include the following.
 
 - **llama.cpp** runs GGUF models locally on CPUs and a range of GPUs.
