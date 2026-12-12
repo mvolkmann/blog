@@ -1073,6 +1073,22 @@ Printers & Scanners, Privacy& Security, Sharing, Software Update, Sound,
 Spotlight, Storage, Time Machine, Touch ID & Password, Users & Groups,
 Wallet & Apple Pay, Wallpaper, and Wi-Fi.
 
+### Themes
+
+Themes customize the look and feel of Raycast.
+They can specify the background, primary text, and
+colors which adapt between light and dark mode.
+
+The "Switch Theme" command enables selecting a new theme
+from the set of defined themes.
+Four dark and four light themes are provided.
+Use the up and down arrow keys to select a theme.
+The currently selected theme is previewed in the Raycast window.
+It becomes the current theme when the return key is pressed.
+
+Theme Studio is a built-in editor that is Pro-only.
+It can tweak an existing theme and design a new theme from scratch.
+
 ### Time
 
 To find the current time in another city,
