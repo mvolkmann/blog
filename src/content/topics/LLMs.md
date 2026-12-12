@@ -23,6 +23,10 @@ The context window limits how many tokens the model can consider at once,
 including the prompt, conversation history supplied by the application,
 and generated response.
 
+For efficient local inference, a computer should have enough
+available physical memory to hold all of the model's weights,
+plus the additional data required during inference.
+
 When running a model locally, there must sufficient memory to support
 the operating system, all running applications, the entire model, the context,
 and data the inference engine keeps as it processes the context.
