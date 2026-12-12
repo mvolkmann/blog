@@ -258,7 +258,8 @@ AI models can be explored and downloaded from
 [Hugging Face Hub](https://huggingface.co),
 which is a large repository of AI models,
 including LLMs that can be downloaded and run locally.
-Most are open source and free to run locally.
+Most are open source and free to run locally,
+and are referred to as "open weight models".
 
 Model IDs are comprised of a publisher name, a slash, and a model name.
 The model name encodes the number of parameters it uses (in billions)
@@ -352,13 +353,31 @@ and need an inference engine that supports the advertised method.
 ## Inference Engines
 
 An inference engine runs a trained model.
-It loads the model weights,
+It tokenizes input prompts, loads the model weights,
 runs the model's computations on a CPU or accelerator such as a GPU,
 and uses the model's scores to select the next token.
 It typically keeps a key-value (KV) cache so the model can
 reuse earlier attention computations as it generates more tokens.
 Engines built for serving can also batch work from multiple requests
 and stream text back as it is generated.
+
+Text prompts are converted to a sequence of integers
+through a process called tokenization.
+The tokenizer splits the text into tokens, which can be whole words,
+portions of words, punctuation, or whitespace.
+Each token is mapped to a unique integer, which is its token ID,
+using a predefined vocabulary associated with the model.
+The resulting sequence of integers is passed to the model,
+which converts each token ID into a vector of numbers called an embedding.
+For example, the input prompt "I love programming!" could be
+split into the tokens "I", "love", "programming", and "!".
+Those tokens could be represented by the token IDs 40, 3021, 15840, and 0.
+
+Many LLM tokenizers use an algorithm called Byte Pair Encoding (BPE),
+which builds a vocabulary by repeatedly merging frequently occurring
+sequences of bytes or characters during tokenizer training.
+Token IDs are just vocabulary indexes.
+Their numeric values have no inherent semantic meaning.
 
 Popular inference engines and libraries include the following.
 
