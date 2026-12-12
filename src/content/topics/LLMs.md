@@ -187,15 +187,6 @@ The name of each model typically indicates the number of parameters it uses.
 For example, 35B means the model has around 36 billion parameters,
 the vast majority of which are weights.
 
-Smaller versions of full models are produced by
-using lower precision values for the weights,
-typically only 8 or 4 bits per weight.
-The number of weights is not changed.
-Such models are referred to as being "quantized".
-Quantized models are useful in computers with
-insufficient memory to hold their corresponding full model,
-but their results are typically less accurate.
-
 Some models have names containing something like "35B-A3B".
 "35B" means 35 billion total parameters are stored in the model.
 "A3B" means it is a "mixture-of-experts" (MoE) model where
@@ -222,6 +213,24 @@ to run on a computer with 64 GB of memory.
 >
 > Qwen is pronounced "kwen" which rhymes with "when".
 > It is not an acronym.
+
+### Quantization
+
+Smaller versions of full models are produced by
+using lower precision values for the weights,
+typically only 8 or 4 bits per weight.
+The number of weights is not changed.
+Such models are referred to as being "quantized".
+Quantized models are useful in computers with
+insufficient memory to hold their corresponding full model,
+but their results are typically less accurate.
+
+With 4-bits per weight, there can only be 16 distinct values.
+However, most quantization approaches divide the weights
+into groups of 32, 64, or 128 weights.
+Each group has a scaling factor that is multiplied by
+the weights in the group to get their actual values.
+This allows the weights to have a much larger range of values.
 
 ### Mixture of Experts
 
