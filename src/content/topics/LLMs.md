@@ -38,6 +38,14 @@ The context includes:
 - information retained from previous conversations
 - tokens generated during the current response
 
+Every model has a limit on the amount of context it can process,
+known as its context window size.
+Many inference engines can be configured to use a smaller context window
+in order to reduce memory requirements.
+When the limit is reached and more context needs to be accommodated,
+older context data may be removed or summarized.
+This can result in information from earlier interactions being forgotten.
+
 Typically, macOS consumes around 4 GB of memory, although this varies
 depending on system configuration and running background services.
 Typically, Windows 11 consumes 8 to 10 GB
