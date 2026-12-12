@@ -433,6 +433,43 @@ Popular inference engines and libraries include the following.
 - **ONNX Runtime GenAI** runs compatible ONNX model exports and
   provides APIs for text generation.
 
+## Harnesses
+
+An agent harness is the software that connects an LLM to tools
+and coordinates the steps it takes to complete a task.
+The inference engine generates the model's response.
+The harness decides what context to send with each request,
+which tools to make available, and whether a requested action is permitted.
+It can also save session history and summarize older messages
+as the conversation approaches the model's context limit.
+
+When the model requests a tool call, the harness runs the tool
+(if the action is allowed) and sends the result back to the model.
+The model can then request another tool call or return an answer.
+This is called the agent loop.
+For example, a coding agent can read a source file, edit it, and run tests.
+If a test fails, the model can use the test output to revise the edit
+and ask the harness to run the tests again.
+
+Examples of coding agents with harnesses include the following.
+
+- **OpenAI Codex** runs shell and file tools in a sandbox and supports
+  tools provided by Model Context Protocol (MCP) servers.
+  [Codex harness overview](https://openai.com/index/unlocking-the-codex-harness/)
+- **Claude Code** can read and edit project files and run commands
+  from a terminal or an editor integration.
+  [Claude Code documentation](https://code.claude.com/docs/en/overview)
+- **OpenCode** supports models from cloud providers and local servers,
+  including Ollama and LM Studio.
+  [OpenCode model configuration](https://opencode.ai/docs/models/)
+
+For a local setup, the harness sends requests to a local model server,
+which uses an inference engine to run the selected model.
+For example, OpenCode can send requests to oMLX
+through its OpenAI-compatible API.
+For the agent loop to work, the model must be able to produce tool calls
+in a format the server can parse and return to the harness.
+
 ## Local Model Applications and Servers
 
 The inference engine is the component that runs the model and generates tokens.
