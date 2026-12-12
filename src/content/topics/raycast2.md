@@ -243,6 +243,24 @@ Raycast AI features such as "Quick AI" and "AI Chat"
 are only available in the Pro version which currently costs
 $10 per month or $8 per month when billed annually.
 
+### Auto Quit
+
+Any application can be configured to quit automatically
+when it is hasn't been the front-most app
+for a specific amount of time which defaults to three minutes.
+
+To configure the time for all auto quits, open the Raycast settings,
+click "Applications" in the left nav, click "Auto Quit",
+and select a different duration.
+The options are 1, 3, 5, 10, and 15 minutes.
+
+To configure an application to auto quit,
+find it from the root search, select it,
+press cmd-k, and select "Enable Auto Quit".
+
+To disable this, repeat the same process,
+but select "Disable Auto Quit".
+
 ### Calculator History
 
 The "Calculator History" command displays a list of all the expressions that
