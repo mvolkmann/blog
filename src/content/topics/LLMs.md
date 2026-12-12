@@ -32,6 +32,7 @@ The context includes:
 - the chat conversation, including user prompts and previous model responses
 - content from supplied files, including text, images, audio, and video
 - instructions that define the model's role, behavior, and constraints
+  (TODO: Is this typically the contents of agents.md?)
 - tool definitions, including those provided through MCP
 - tool call requests and their results
 - information retrieved from external sources
