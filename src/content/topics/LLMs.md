@@ -26,6 +26,10 @@ and generated response.
 For efficient local inference, a computer should have enough
 available physical memory to hold all of the model's weights,
 plus the additional data required during inference.
+Typically, macOS consumes around 4 GB of memory, although this varies
+depending on system configuration and running background services.
+Typically, Windows 11 consumes 8 to 10 GB
+for the operating system and background applications.
 
 When running a model locally, there must sufficient memory to support
 the operating system, all running applications, the entire model, the context,
