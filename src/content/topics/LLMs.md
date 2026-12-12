@@ -24,16 +24,24 @@ including the prompt, conversation history supplied by the application,
 and generated response.
 
 For efficient local inference, a computer should have enough
-available physical memory to hold all of the model's weights,
-plus the additional data required during inference.
+available physical memory to hold the operating system,
+all running applications, the entire model, and the context.
+
+The context includes:
+
+- the chat conversation, including user prompts and previous model responses
+- content from supplied files, including text, images, audio, and video
+- instructions that define the model's role, behavior, and constraints
+- tool definitions, including those provided through MCP
+- tool call requests and their results
+- information retrieved from external sources
+- information retained from previous conversations
+- tokens generated during the current response
+
 Typically, macOS consumes around 4 GB of memory, although this varies
 depending on system configuration and running background services.
 Typically, Windows 11 consumes 8 to 10 GB
 for the operating system and background applications.
-
-When running a model locally, there must sufficient memory to support
-the operating system, all running applications, the entire model, the context,
-and data the inference engine keeps as it processes the context.
 
 ![local LLM ecosystem](/blog/assets/local-llm-ecosystem.png "local LLM ecosystem")
 
