@@ -463,12 +463,20 @@ Examples of coding agents with harnesses include the following.
   including Ollama and LM Studio.
   [OpenCode model configuration](https://opencode.ai/docs/models/)
 
-For a local setup, the harness sends requests to a local model server,
+When a coding agent uses a local model,
+its harness sends requests to a local model server,
 which uses an inference engine to run the selected model.
 For example, OpenCode can send requests to oMLX
-through its OpenAI-compatible API.
+through its OpenAI-compatible API. OpenCode runs the agent loop,
+and oMLX serves the model.
 For the agent loop to work, the model must be able to produce tool calls
 in a format the server can parse and return to the harness.
+
+The oMLX macOS app manages the local model server,
+and its built-in web chat can act as a lightweight harness.
+With a compatible model and web search enabled,
+the chat can run a search requested by the model and send the results back.
+The model can then request another search or use the results to answer.
 
 ## Local Model Applications and Servers
 
