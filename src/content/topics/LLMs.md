@@ -285,9 +285,9 @@ Each token is mapped to a unique integer, which is its token ID,
 using a predefined vocabulary associated with the model.
 The resulting sequence of integers is passed to the model,
 which converts each token ID into a vector of numbers called an embedding.
-For example, the input prompt "I love programming!" could be
-split into the tokens "I", "love", "programming", and "!".
-Those tokens could be represented by the token IDs 40, 3021, 15840, and 0.
+For example, the `cl100k_base` tokenizer splits `"Tokenization is fun!"`
+into `"Token"`, `"ization"`, `" is"`, `" fun"`, and `"!"`.
+The corresponding token IDs are 3404, 2065, 374, 2523, and 0.
 
 Many LLM tokenizers use an algorithm called Byte Pair Encoding (BPE),
 which builds a vocabulary by repeatedly merging frequently occurring
