@@ -1684,7 +1684,9 @@ Windows provides a Search bar that, like macOS Spotlight,
 acts as a system-wide application launcher and does much more.
 By default, it is placed to the right of the Start button on the taskbar.
 However, it can be configured to only show an icon or be hidden entirely.
-When hidden, press Win + S to open it.
+
+Press Win + S to open Windows Search,
+even if the search box is hidden from the taskbar.
 Pressing Win + S also displays past searches.
 
 The Search bar can also:
@@ -1717,5 +1719,3 @@ To narrow the scope of the search, add prefixes like
 `photos:`, `settings:`, `videos:`, and `web:`.
 Searches can also filter on metadata such as
 `kind:document`, `datemodified:today`, `size:>10MB`, or `ext:.pdf`.
-
-TODO: Can it be opened by pressing Win-s?
