@@ -23,10 +23,6 @@ The context window limits how many tokens the model can consider at once,
 including the prompt, conversation history supplied by the application,
 and generated response.
 
-For efficient local inference, a computer should have enough
-available physical memory to hold the operating system,
-all running applications, the entire model, and the context.
-
 The context includes:
 
 - the chat conversation, including user prompts and previous model responses
@@ -46,6 +42,10 @@ in order to reduce memory requirements.
 When the limit is reached and more context needs to be accommodated,
 older context data may be removed or summarized.
 This can result in information from earlier interactions being forgotten.
+
+For efficient local inference, a computer should have enough
+available physical memory to hold the operating system,
+all running applications, the entire model, and the context.
 
 Typically, macOS consumes around 4 GB of memory, although this varies
 depending on system configuration and running background services.
@@ -146,7 +146,7 @@ The following is a list of common tasks performed using local LLMs:
 
 - Data analysis
 
-  It can analyze CSV and JSON files, interpret spreadsheet data.
+  It can analyze CSV and JSON files, interpret spreadsheet data,
   identify patterns and anomalies, generate regular expressions,
   transform data between formats, generate synthetic test data,
   categorize and label data, generate reports from raw data,
@@ -168,7 +168,7 @@ The following is a list of common tasks performed using local LLMs:
 
 - Image understanding
 
-  It can Describe photographs, interpret screenshots,
+  It can describe photographs, interpret screenshots,
   extract text from images (OCR), analyze charts and graphs,
   interpret diagrams, review user interface designs,
   generate HTML and CSS from screenshots, and
@@ -217,33 +217,6 @@ The name of each model typically indicates the number of parameters it uses.
 For example, 35B means the model has around 36 billion parameters,
 the vast majority of which are weights.
 
-Some models have names containing something like "35B-A3B".
-"35B" means 35 billion total parameters are stored in the model.
-"A3B" means it is a "mixture-of-experts" (MoE) model where
-only 3 billion parameters are active when processing each token.
-
-The Qwen 4, from Alibaba, model supports SSD offload.
-This allows storing the model's embedding table on an SSD
-rather than in memory, which enables running on a machine
-that otherwise would have insufficient memory.
-For example, this enables the Qwen 4 8-bit model
-to run on a computer with 64 GB of memory.
-
-> Alibaba Group is a Chinese multinational technology company
-> and one of the largest technology companies in the world.
-> Although originally known for e-commerce, it has become
-> a major player in cloud computing and artificial intelligence.
->
-> Alibaba's original "Qwen Technical Report"⁠ explains that
-> Qwen is a shortened form of Qianwen,
-> meaning "thousands of prompts".
->
-> Qian (千) — thousand  
-> Wen (问) — question or to ask  
->
-> Qwen is pronounced "kwen" which rhymes with "when".
-> It is not an acronym.
-
 ### Quantization
 
 Smaller versions of full models are produced by
@@ -262,6 +235,103 @@ Each group has a scaling factor that is multiplied by
 the weights in the group to get their actual values.
 This allows the weights to have a much larger range of values.
 
+Quantization reduces the number of bits used to represent model weights.
+This allows you to run larger models locally without requiring as much memory.
+
+The primary trade-off between 4-bit, 6-bit, and 8-bit LLMs
+is memory consumption and inference speed versus response quality.
+
+| Characteristic        | 4-bit                 | 6-bit             | 8-bit               |
+|-----------------------|-----------------------|-------------------|---------------------|
+| Memory usage          | Lowest                | Moderate          | Highest             |
+| Generation speed      | Typically fastest     | Intermediate      | Typically slowest   |
+| Response quality      | Good                  | Very good         | Near original       |
+| Reasoning accuracy    | More degradation      | Minor degradation | Minimal degradation |
+| Coding accuracy       | More potential errors | Very good         | Excellent           |
+| Download size         | Smallest              | Moderate          | Largest             |
+| Long-context headroom | Most                  | Moderate          | Least               |
+| Power consumption     | Typically lowest      | Moderate          | Typically highest   |
+
+These comparisons assume the same underlying model
+and comparable quantization techniques.
+Actual results vary by model architecture and inference engine.
+
+Memory requirements
+
+The following table shows approximate memory requirements,
+assuming uniform quantization, for model weights alone,
+excluding quantization overhead, context caching, and runtime memory.
+
+| Parameters | 4-bit |   6-bit | 8-bit |
+|------------|------:|--------:|------:|
+| 8 billion  |  4 GB |    6 GB |  8 GB |
+| 14 billion |  7 GB | 10.5 GB | 14 GB |
+| 32 billion | 16 GB |   24 GB | 32 GB |
+| 70 billion | 35 GB | 52.5 GB | 70 GB |
+
+#### 4-bit models
+
+Pros
+
+- Significantly lower memory requirements.
+- Typically faster token generation, especially on memory-bandwidth-limited hardware like Apple Silicon.
+- Enable running models with more parameters.
+- Leave more memory available for long conversations and other applications.
+
+Cons
+
+- Greater potential for hallucinations and incorrect answers.
+- Can struggle more with complex reasoning and mathematics.
+- May introduce subtle errors in generated code.
+- Can be less reliable at following complicated instructions and producing structured output.
+
+#### 6-bit models
+
+Pros
+
+- Excellent balance between performance and accuracy.
+- Often difficult to distinguish from 8-bit models in everyday use.
+- Use approximately 25% less weight memory than 8-bit models.
+- Generally preserve most of the original model’s capabilities.
+
+Cons
+
+- Require approximately 50% more weight memory than 4-bit models.
+- Less commonly available in MLX format.
+- Speed improvements over 8-bit depend on inference engine optimizations.
+
+#### 8-bit models
+
+Pros
+
+- Minimal quality loss compared with a full-precision model.
+- Better preservation of subtle reasoning capabilities.
+- Generally more reliable for complex programming tasks.
+- Less risk of quantization-related errors.
+
+Cons
+
+- Twice the theoretical weight memory requirements of 4-bit models.
+- Typically slower token generation.
+- Less memory available for large context windows.
+- May prevent you from running larger, more capable models.
+- Larger models versus higher precision
+
+A larger 4-bit model will often outperform a smaller 8-bit model.
+
+For example, assuming comparable model families and training quality:
+
+| Model        | Weight memory | Likely capability                      |
+|--------------|--------------:|----------------------------------------|
+| 8B at 8-bit  |          8 GB | Good                                   |
+| 14B at 4-bit |          7 GB | Better                                 |
+| 32B at 4-bit |         16 GB | Significantly better                   |
+| 14B at 8-bit |         14 GB | Better precision, but fewer parameters |
+
+Increasing parameter count often provides more benefit
+than increasing quantization precision,
+although this is not universally true.
+
 ### Mixture of Experts
 
 A mixture-of-experts (MoE) model has several sub-networks called experts.
@@ -275,110 +345,17 @@ and the same word can be routed differently in different contexts.
 The experts learn during training and can develop different strengths,
 though those strengths rarely map neatly to labels like "coding" or "math".
 
+Some models have names containing something like "35B-A3B".
+"35B" means 35 billion total parameters are stored in the model.
+"A3B" means it is a "mixture-of-experts" (MoE) model where
+only 3 billion parameters are active when processing each token.
+
 The main benefit of an MoE model is that it can have
 many more parameters than it uses for any one token.
 This gives it more capacity while keeping per-token computation
 lower than in a dense model with the same total parameter count.
 The trade-off is that the system still needs access to all the expert weights,
 and routing adds overhead, especially when experts are spread across GPUs.
-
-## Popular Models
-
-AI models can be explored and downloaded from
-[Hugging Face Hub](https://huggingface.co),
-which is a large repository of AI models,
-including LLMs that can be downloaded and run locally.
-Most are open source and free to run locally,
-and are referred to as "open weight models".
-
-Model IDs are comprised of a publisher name, a slash, and a model name.
-The model name encodes the number of parameters it uses (in billions)
-and other codes that reveal things like its quantization level (ex. 4bit)
-and format (ex. mtp or Splash).
-
-Currently, the top open-weight models for coding tasks,
-in order from most to least performance on my computer,
-include the following:
-
-- Qwen: mlx-community/Qwen4-35B-A3B-4bit
-
-  As of December 2026, this is best small, open model.
-  35B means the model uses 35 billion parameters.
-  A3B means 3 billion activated parameters per token.
-
-- Inkling Splash: Duckets/Inkling-2-Mini-Splash
-- Inkling 4-bit: mlx-community/Inkling-2-Mini-oQ4e-mtp 
-
-  oQ4e means the model is quantized using oMLX's oQ format,
-  uses 4-bit quantization, and is a "mixture of experts" model.
-
-- Inkling 8-bit: pjain001/Inkling-2-Mini-oQ8e
-- DeepSeek: mlx-community/DeepSeek-R1-Distil1-Qwen-32B-4bit 
-
-These models are popular, but do not fit on my computer:
-
-- Gemma: mlx-community/gemma-4-31B-it-qat-4bit 
-- GLM: mlx-community/GLM-4.7-Flash-6bit 
-- Kimi: mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit
-
-On a Mac with an M5 processor and 48 GB of memory,
-the recommended models to try are Qwen 4 4-bit and Inkling 2 Mini 8-bit.
-
-There are many accounts that contribute models to Hugging Face.
-Trusted original model accounts include deepseek-ai (DeepSeek),
-google (Gemma), openai (GPT-OSS), moonshotai (Kimi), and Qwen.
-Trusted publishers of quantized models include
-bartowski, lmstudio-community, mlx-community, and unsloth.
-
-## Model Formats
-
-The same model can be distributed in several formats.
-Before downloading one, verify that
-your inference engine supports the model architecture,
-the way it is packaged, and any quantization scheme it uses.
-
-Popular formats include:
-
-- **Safetensors (`.safetensors`)** stores arrays of model weights.
-  Hugging Face Transformers models commonly include one or more weight files,
-  a separate `config.json` that describes the architecture, and tokenizer files.
-  When the weights are split into multiple files called shards,
-  an index maps each weight tensor to its file.
-  Keep these files together when downloading the model.
-
-- **GGUF (`.gguf`)** packages model weights with metadata
-  about the architecture and tokenizer, usually in one file.
-  It stands for GPT-Generated Unified Format.
-  It is designed for local inference with engines such as `llama.cpp`
-  and supports both floating-point weights
-  and quantized variants such as `Q4_K_M`.
-  Large releases can be split across files, and
-  some multimodal models also need a separate vision projector file.
-
-- **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
-  It likely stands for Machine Learning eXplore.
-  They typically use `.safetensors` for weights
-  and include a configuration and tokenizer files.
-  The configuration describes how to load any MLX-quantized weights.
-  To run a model through oMLX's MLX backend, look for a release built for MLX,
-  such as one from `mlx-community`.
-  The `.safetensors` extension alone tells you how the tensors are stored,
-  so check the model card for runtime compatibility.
-
-- **PyTorch checkpoints (`.bin`, `.pt`, or `.pth`)**
-  typically contain a model's saved parameters.
-  A training checkpoint can also include optimizer state so training can resume.
-  Older Hugging Face repositories may use `pytorch_model.bin` for their weights.
-
-- **ONNX (`.onnx`)** describes the model as a graph of operations
-  or inference with engines such as ONNX Runtime.
-  It stands for Open Neural Network Exchange.
-  An export can include the weights in the graph file
-  or store them in accompanying data files.
-
-Labels such as `GPTQ` and `AWQ` identify quantization methods.
-Models using these methods can also be distributed in `.safetensors` files
-and need an inference engine that supports the advertised method.
 
 ## Inference Engines
 
@@ -438,6 +415,37 @@ Popular inference engines and libraries include the following.
 - **ONNX Runtime GenAI** runs compatible ONNX model exports and
   provides APIs for text generation.
 
+## Local Model Applications and Servers
+
+The inference engine is the component that runs the model and generates tokens.
+A local model application or server uses one or more inference engines and
+provides ways to download and manage models, chat with them,
+or connect other software through an API.
+The roles can overlap within a single project.
+For example, `llama.cpp` includes both an inference engine and an HTTP server.
+
+- **Ollama** manages model downloads and gives users
+  a command-line interface, a desktop app, and a local API.
+  Its server dispatches local requests to a bundled inference backend.
+  [Ollama quickstart](https://docs.ollama.com/quickstart)
+  [Ollama backend documentation](https://github.com/ollama/ollama/blob/main/docs/development.md#native-build-model)
+
+- **LM Studio** provides a desktop interface for finding, downloading, and
+  chatting with models, and can serve them through a local API.
+  It uses `llama.cpp` for GGUF models and
+  also offers an MLX runtime on Apple Silicon.
+  [LM Studio documentation](https://lmstudio.ai/docs/app)
+
+- **oMLX** is an inference server with a macOS menu bar app and a web dashboard.
+  It uses MLX LM to run supported language models on Apple Silicon
+  and can delegate supported GGUF models to the external Splash engine.
+  [oMLX documentation](https://github.com/jundot/omlx#models)
+
+When choosing a model download,
+check which runtime the application will use for that model.
+For example, in LM Studio, a GGUF download goes to `llama.cpp`,
+while a compatible MLX download goes to the MLX runtime.
+
 ## Harnesses
 
 An agent harness is the software that connects an LLM to tools
@@ -491,139 +499,129 @@ With a compatible model and web search enabled,
 the chat can run a search requested by the model and send the results back.
 The model can then request another search or use the results to answer.
 
-## Local Model Applications and Servers
+## Model Formats
 
-The inference engine is the component that runs the model and generates tokens.
-A local model application or server uses one or more inference engines and
-provides ways to download and manage models, chat with them,
-or connect other software through an API.
-The roles can overlap within a single project.
-For example, `llama.cpp` includes both an inference engine and an HTTP server.
+The same model can be distributed in several formats.
+Before downloading one, verify that
+your inference engine supports the model architecture,
+the way it is packaged, and any quantization scheme it uses.
 
-- **Ollama** manages model downloads and gives users
-  a command-line interface, a desktop app, and a local API.
-  Its server dispatches local requests to a bundled inference backend.
-  [Ollama quickstart](https://docs.ollama.com/quickstart)
-  [Ollama backend documentation](https://github.com/ollama/ollama/blob/main/docs/development.md#native-build-model)
+Popular formats include:
 
-- **LM Studio** provides a desktop interface for finding, downloading, and
-  chatting with models, and can serve them through a local API.
-  It uses `llama.cpp` for GGUF models and
-  also offers an MLX runtime on Apple Silicon.
-  [LM Studio documentation](https://lmstudio.ai/docs/app)
+- **Safetensors (`.safetensors`)** stores arrays of model weights.
+  Hugging Face Transformers models commonly include one or more weight files,
+  a separate `config.json` that describes the architecture, and tokenizer files.
+  When the weights are split into multiple files called shards,
+  an index maps each weight tensor to its file.
+  Keep these files together when downloading the model.
 
-- **oMLX** is an inference server with a macOS menu bar app and a web dashboard.
-  It uses MLX LM to run supported language models on Apple Silicon
-  and can delegate supported GGUF models to the external Splash engine.
-  [oMLX documentation](https://github.com/jundot/omlx#models)
+- **GGUF (`.gguf`)** packages model weights with metadata
+  about the architecture and tokenizer, usually in one file.
+  It stands for GPT-Generated Unified Format.
+  It is designed for local inference with engines such as `llama.cpp`
+  and supports both floating-point weights
+  and quantized variants such as `Q4_K_M`.
+  Large releases can be split across files, and
+  some multimodal models also need a separate vision projector file.
 
-When choosing a model download,
-check which runtime the application will use for that model.
-For example, in LM Studio, a GGUF download goes to `llama.cpp`,
-while a compatible MLX download goes to the MLX runtime.
+- **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
+  It likely stands for Machine Learning eXplore.
+  They typically use `.safetensors` for weights
+  and include a configuration and tokenizer files.
+  The configuration describes how to load any MLX-quantized weights.
+  To run a model through oMLX's MLX backend, look for a release built for MLX,
+  such as one from `mlx-community`.
+  The `.safetensors` extension alone tells you how the tensors are stored,
+  so check the model card for runtime compatibility.
 
-## Quantization
+- **PyTorch checkpoints (`.bin`, `.pt`, or `.pth`)**
+  typically contain a model's saved parameters.
+  A training checkpoint can also include optimizer state so training can resume.
+  Older Hugging Face repositories may use `pytorch_model.bin` for their weights.
 
-Quantization reduces the number of bits used to represent model weights.
-This allows you to run larger models locally without requiring as much memory.
+- **ONNX (`.onnx`)** describes the model as a graph of operations
+  for inference with engines such as ONNX Runtime.
+  It stands for Open Neural Network Exchange.
+  An export can include the weights in the graph file
+  or store them in accompanying data files.
 
-The primary trade-off between 4-bit, 6-bit, and 8-bit LLMs
-is memory consumption and inference speed versus response quality.
+Labels such as `GPTQ` and `AWQ` identify quantization methods.
+Models using these methods can also be distributed in `.safetensors` files
+and need an inference engine that supports the advertised method.
 
-| Characteristic        | 4-bit                 | 6-bit             | 8-bit               |
-|-----------------------|-----------------------|-------------------|---------------------|
-| Memory usage          | Lowest                | Moderate          | Highest             |
-| Generation speed      | Typically fastest     | Intermediate      | Typically slowest   |
-| Response quality      | Good                  | Very good         | Near original       |
-| Reasoning accuracy    | More degradation      | Minor degradation | Minimal degradation |
-| Coding accuracy       | More potential errors | Very good         | Excellent           |
-| Download size         | Smallest              | Moderate          | Largest             |
-| Long-context headroom | Most                  | Moderate          | Least               |
-| Power consumption     | Typically lowest      | Moderate          | Typically highest   |
+## Popular Models
 
-These comparisons assume the same underlying model
-and comparable quantization techniques.
-Actual results vary by model architecture and inference engine.
+AI models can be explored and downloaded from
+[Hugging Face Hub](https://huggingface.co),
+which is a large repository of AI models,
+including LLMs that can be downloaded and run locally.
+Most are open source and free to run locally,
+and are referred to as "open weight models".
 
-Memory requirements
+Model IDs are comprised of a publisher name, a slash, and a model name.
+The model name encodes the number of parameters it uses (in billions)
+and other codes that reveal things like its quantization level (ex. 4bit)
+and format (ex. mtp or Splash).
 
-The following table shows approximate memory requirements,
-assuming uniform quantization, for model weights alone,
-excluding quantization overhead, context caching, and runtime memory.
+Currently, the top open-weight models for coding tasks,
+in order from most to least performance on my computer,
+include the following:
 
-| Parameters | 4-bit |   6-bit | 8-bit |
-|------------|------:|--------:|------:|
-| 8 billion  |  4 GB |    6 GB |  8 GB |
-| 14 billion |  7 GB | 10.5 GB | 14 GB |
-| 32 billion | 16 GB |   24 GB | 32 GB |
-| 70 billion | 35 GB | 52.5 GB | 70 GB |
+- Qwen: mlx-community/Qwen4-35B-A3B-4bit
 
-### 4-bit models
+  As of December 2026, this is the best small, open model.
+  35B means the model uses 35 billion parameters.
+  A3B means 3 billion activated parameters per token.
 
-Pros
+  The Qwen 4, from Alibaba, model supports SSD offload.
+  This allows storing the model's embedding table on an SSD
+  rather than in memory, which enables running on a machine
+  that otherwise would have insufficient memory.
+  For example, this enables the Qwen 4 8-bit model
+  to run on a computer with 64 GB of memory.
 
-- Significantly lower memory requirements.
-- Typically faster token generation, especially on memory-bandwidth-limited hardware like Apple Silicon.
-- Enable running models with more parameters.
-- Leave more memory available for long conversations and other applications.
+  > Alibaba Group is a Chinese multinational technology company
+  > and one of the largest technology companies in the world.
+  > Although originally known for e-commerce, it has become
+  > a major player in cloud computing and artificial intelligence.
+  >
+  > Alibaba's original "Qwen Technical Report"⁠ explains that
+  > Qwen is a shortened form of Qianwen,
+  > meaning "thousands of prompts".
+  >
+  > Qian (千) — thousand  
+  > Wen (问) — question or to ask  
+  >
+  > Qwen is pronounced "kwen" which rhymes with "when".
+  > It is not an acronym.
 
-Cons
+- Inkling Splash: Duckets/Inkling-2-Mini-Splash
+- Inkling 4-bit: mlx-community/Inkling-2-Mini-oQ4e-mtp 
 
-- Greater potential for hallucinations and incorrect answers.
-- Can struggle more with complex reasoning and mathematics.
-- May introduce subtle errors in generated code.
-- Can be less reliable at following complicated instructions and producing structured output.
+  oQ4e means the model is quantized using oMLX's oQ format,
+  uses 4-bit quantization, and is a "mixture of experts" model.
 
-### 6-bit models
+- Inkling 8-bit: pjain001/Inkling-2-Mini-oQ8e
+- DeepSeek: mlx-community/DeepSeek-R1-Distil1-Qwen-32B-4bit 
 
-Pros
+These models are popular, but do not fit on my computer:
 
-- Excellent balance between performance and accuracy.
-- Often difficult to distinguish from 8-bit models in everyday use.
-- Use approximately 25% less weight memory than 8-bit models.
-- Generally preserve most of the original model’s capabilities.
+- Gemma: mlx-community/gemma-4-31B-it-qat-4bit 
+- GLM: mlx-community/GLM-4.7-Flash-6bit 
+- Kimi: mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit
 
-Cons
+On a Mac with an M5 processor and 48 GB of memory,
+the recommended models to try are Qwen 4 4-bit and Inkling 2 Mini 8-bit.
 
-- Require approximately 50% more weight memory than 4-bit models.
-- Less commonly available in MLX format.
-- Speed improvements over 8-bit depend on inference engine optimizations.
-
-### 8-bit models
-
-Pros
-
-- Minimal quality loss compared with a full-precision model.
-- Better preservation of subtle reasoning capabilities.
-- Generally more reliable for complex programming tasks.
-- Less risk of quantization-related errors.
-
-Cons
-
-- Twice the theoretical weight memory requirements of 4-bit models.
-- Typically slower token generation.
-- Less memory available for large context windows.
-- May prevent you from running larger, more capable models.
-- Larger models versus higher precision
-
-A larger 4-bit model will often outperform a smaller 8-bit model.
-
-For example, assuming comparable model families and training quality:
-
-| Model        | Weight memory | Likely capability                      |
-|--------------|--------------:|----------------------------------------|
-| 8B at 8-bit  |          8 GB | Good                                   |
-| 14B at 4-bit |          7 GB | Better                                 |
-| 32B at 4-bit |         16 GB | Significantly better                   |
-| 14B at 8-bit |         14 GB | Better precision, but fewer parameters |
-
-Increasing parameter count often provides more benefit
-than increasing quantization precision,
-although this is not universally true.
+There are many accounts that contribute models to Hugging Face.
+Trusted original model accounts include deepseek-ai (DeepSeek),
+google (Gemma), openai (GPT-OSS), moonshotai (Kimi), and Qwen.
+Trusted publishers of quantized models include
+bartowski, lmstudio-community, mlx-community, and unsloth.
 
 ## My Recommendation
 
-For a MacBook Pro with a M5 Pro processor and 48 GB of unified memory,
+For a MacBook Pro with an M5 Pro processor and 48 GB of unified memory,
 and using oMLX, the following strategy is recommended:
 
 | Use case                           | Preferred quantization |
