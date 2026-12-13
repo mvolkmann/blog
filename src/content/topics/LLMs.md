@@ -75,19 +75,19 @@ can incur additional charges.
 
 ## Local LLMs
 
-Sending prompts using commercial LLM services
-can be costly, may expose sensitive data, and requires being online.
-Those issues are addressed by using local LLMs,
-while giving up some performance and response quality
-compared to frontier models like Claude and GPT (used by Codex).
+Sending prompts using commercial LLM services can be costly,
+may expose sensitive data, and requires an internet connection.
+Using local LLMs addresses those issues, though you give up some performance
+and response quality compared with frontier models
+like Claude and GPT (used by Codex).
 But with so many ways to run LLMs locally,
 it can be hard to know where to start.
 The best setup depends on your hardware and goals.
 
-Comparing the capabilities of local LLMs to cloud-based frontier models
+Comparing local LLMs to cloud-based frontier models
 is similar to comparing slide rules to calculators.
-Both can compute the products of floating point numbers.
-But it takes longer to do this on a slide rule than a calculator
+Both can compute the products of floating-point numbers.
+But it takes longer to do this on a slide rule than on a calculator,
 and the results aren't as accurate.
 
 ## Common Tasks
@@ -122,7 +122,7 @@ Some require a model that accepts images or an application that provides tools.
   to transcribe audio or synthesize speech.
   On macOS, [Handy](https://handy.computer) is a free app
   for local speech-to-text dictation.
-  
+
 - Document processing
 
   It can answer questions about local documents (including PDFs),
@@ -179,22 +179,23 @@ Some require a model that accepts images or an application that provides tools.
 
 ## Models
 
-A model file contains weights learned during training,
-stored in one or more binary files.
-Each weight is represented by a floating point number.
+A model's weights are learned during training
+and stored in one or more binary files.
+Each weight is represented by a floating-point number.
 Depending on the format, the files can also include
 architecture settings, tokenizer data, and defaults for text generation.
 
-The majority of the data in a model file is weights, but they can also include
-metadata about versioning and training, and configuration that
-describes the architecture, settings, and generation defaults.
+Weights make up most of the data in a model file,
+but the file can also include metadata about versioning and training
+as well as configuration that describes the
+architecture, settings, and generation defaults.
 
 Model files can be quite large.
 A good goal is to select models that
 fit within half the total memory in your computer.
 But it's possible to use models that are larger than this.
 
-Each weight is a floating point number that can be positive or negative.
+Each weight is a floating-point number that can be positive or negative.
 Most weight values are between -0.2 and 0.2, but they can have any value.
 Large values are referred to as outliers.
 
@@ -348,7 +349,7 @@ For example, `llama.cpp` includes both an inference engine and an HTTP server.
   and can delegate supported GGUF models to the external Splash engine.
   [oMLX documentation](https://github.com/jundot/omlx#models)
 
-When choosing a model download,
+When choosing a model to download,
 check which runtime the application will use for that model.
 For example, in LM Studio, a GGUF download goes to `llama.cpp`,
 while a compatible MLX download goes to the MLX runtime.
@@ -434,7 +435,7 @@ Common formats and packaging conventions include the following.
 - **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
 
   MLX likely stands for Machine Learning eXplore.
-  These typically include `.safetensors` weight files,
+  These packages typically include `.safetensors` weight files,
   a model configuration, and tokenizer files.
   The configuration describes how to load any MLX-quantized weights.
   To run a model through oMLX's MLX backend, look for a release built for MLX,
@@ -462,7 +463,7 @@ The [Hugging Face Hub](https://huggingface.co) hosts many open-weight models,
 whose trained weights are available to download.
 Check the model card and license for usage and redistribution terms.
 Some releases also provide the code and training data information
-required by the 
+required by the
 [Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition).
 
 A Hugging Face model ID has the form `publisher/model-name`.
@@ -498,8 +499,9 @@ These are my local coding picks as of December 2026, in order of preference.
   > Qian (千) — thousand  
   > Wen (问) — question or to ask  
   >
-  > Qwen is pronounced "kwen" which rhymes with "when".
+  > Qwen is pronounced "kwen", which rhymes with "when".
   > It is not an acronym.
+
 - **Inkling 2 Mini for Splash**.
   [Splash download](https://huggingface.co/Duckets/Inkling-2-Mini-Splash)
 
