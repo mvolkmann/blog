@@ -37,8 +37,9 @@ The steps to install Raycast in macOS are:
 - Browse <https://www.raycast.com/new> (for v2).
 - Click the "Download" button.
 - Double-click the downloaded file.
-- Double-click the Raycast app in the Applications directory to start it.
+- Drag the Raycast app to the Applications folder.
 
+Double-click the Raycast app in the Applications folder to start it.
 This adds a menu bar item for Raycast.
 Clicking it opens a menu containing many items including
 "Send Feedback...", "Manual" (opens in the default web browser),
