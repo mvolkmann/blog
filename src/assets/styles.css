@@ -27,9 +27,7 @@ body {
 }
 
 body a {
-  --anchor-color: var(--accent-color);
-
-  color: var(--anchor-color);
+  color: var(--anchor-color, var(--accent-color));
 }
 
 body > footer {
@@ -275,6 +273,7 @@ table th {
 @media (prefers-color-scheme: dark) {
   :root {
     --accent-color: #002d62;
+    --anchor-color: #9ec5ff;
     --bg-color: black;
     --fg-color: white;
     --nav-bg-color: #0047ab;
