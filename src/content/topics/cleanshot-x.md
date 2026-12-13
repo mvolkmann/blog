@@ -15,8 +15,8 @@ All its features can be accessed from the Mac menu bar.
 ## Screen Capture
 
 CleanShot X provides many options for capturing part of the screen
-as an image or to the clipboard.
-The image format defaults to PNG, but can be configured.
+and saving the capture as an image or copying it to the clipboard.
+The image format defaults to PNG but can be configured.
 
 1. Capture Area
 
@@ -25,7 +25,7 @@ The image format defaults to PNG, but can be configured.
 
 1. Capture Window
 
-   With this option, the cursor turns to a camera
+   With this option, the cursor turns into a camera,
    and you click the window to capture.
 
 1. Capture Fullscreen
@@ -50,13 +50,13 @@ The image format defaults to PNG, but can be configured.
 
 1. Capture Text (OCR)
 
-   With this option, you drag out a rectangle around the text to be captured
-   and the text is copied to the clipboard,
-   ready to paste anywhere that accepts text.
+   With this option, you drag out a rectangle around the text to be captured.
+   CleanShot X copies the text to the clipboard
+   so you can paste it anywhere that accepts text.
 
 1. Capture Previous Area
 
-   This option is similar to Capture Area,
+   This option is similar to Capture Area
    but doesn't require dragging out the area to capture.
    It instead uses the same rectangular region selected previously.
 
@@ -67,9 +67,9 @@ The image format defaults to PNG, but can be configured.
    This is useful for capturing menus, tooltips, popovers,
    and other temporary UI elements that
    disappear when you initiate a normal screenshot.
-   The delay defaults to 5 seconds, but can be configured.
+   The delay defaults to 5 seconds but can be configured.
 
-After each capture, a scaled-down, Quick Access Overlay image appears.
+After each capture, a scaled-down Quick Access Overlay image appears.
 By default, it will be in the lower-right corner of the screen,
 but the position can be configured.
 
@@ -93,7 +93,7 @@ See the "CleanShot Cloud" section below.
   src="/blog/assets/cleanshot-quick-access-overlay-hover.png">
 
 By default, the capture isn't saved until the Save button is pressed.
-It saves the file in the Desktop directory with the name
+CleanShot X saves the file in the Desktop directory with the name
 `CleanShot {year}-{month}-{day} at {hour}.{minute}.{second} {AM|PM}.png`.
 
 To configure CleanShot X to automatically save captures:
@@ -108,14 +108,14 @@ To configure CleanShot X to automatically save captures:
    convenient access to editing, copying, and sharing.
 
 When "Save" is enabled, Quick Access Overlays contain a "Move to Trash" button,
-represented by a trashcan icon, instead of a Save button.
+represented by a trash can icon, instead of a Save button.
 
 To configure where the file is saved:
 
 1. Click the CleanShot X icon in the macOS menu bar.
 1. Select Settings.
 1. Select General.
-1. Locate the "Export location", click the "Choose..." button.
+1. Locate "Export location" and click the "Choose..." button.
 1. Select a target directory.
 
 To configure the file name used for captures:
@@ -132,8 +132,8 @@ However, this is temporary storage and
 should not be relied upon for permanent retention.
 
 If you click the edit button (pencil icon) in the Quick Access Overlay,
-an Annotate tool window is opened which allows the image
-to be annotated and modified in various ways.
+the Annotate tool opens so you can annotate and modify the image
+in various ways.
 
 <img title="CleanShot Annotate tool"
   alt="CleanShot Annotate tool" style="width: 70%"
@@ -163,9 +163,9 @@ When it is unlocked, the drawn segments can be dragged to new locations.
 Regardless of the lock state, the color and line thickness
 of the drawn segments can be changed.
 
-With the Highlighter tool, when dragging over text,
-the highlight must be a horizontal line and
-its thickness matches the text regardless of the selected thickness.
+When you drag the Highlighter tool over text,
+the highlight must be a horizontal line,
+and its thickness matches the text regardless of the selected thickness.
 The lock button prevents the highlight you've drawn from being selected.
 This allows you to apply multiple highlights over the same area
 without accidentally selecting or moving the existing ones.
@@ -191,13 +191,13 @@ inside the padding.
 The Corners slider controls the corner radius applied to the image.
 
 The Alignment buttons control the placement of the image inside the padding.
-The default alignment of center is the most common choice.
+Centered alignment is the default and the most common choice.
 
 The Ratio dropdown controls the aspect ratio of the image.
 The default ratio of Auto keeps the ratio of the original image,
 with evenly applied padding, if any.
 
-The zoom dropdown at the bottom is useful for fine editing,
+The zoom dropdown at the bottom is useful for fine editing
 but doesn't affect the saved image.
 
 The "Drag Me" button is used to drag the annotated image
@@ -206,7 +206,7 @@ into another application that accepts dragged images, like Keynote.
 The Share button presents options for sharing the image in many ways
 with people and applications.
 
-The Pin button pins a scaled down, floating screenshot for the image
+The Pin button pins a scaled-down, floating copy of the image
 to the screen so it always appears above other windows.
 It can serve as a reminder to finish working with the image later.
 Right-click inside it and select "Open Annotation Tool" to resume editing.
@@ -232,9 +232,8 @@ Right-click a past capture for more options that include
 "Open Annotation Tool...", "Pin to the screen",
 "Quick Look", "Copy", "Restore", and "Delete".
 
-The number of days of captures that are stored
-is controlled by a setting.
-To view and adjust this, open the CleanShot X settings,
+You can configure how long CleanShot X stores captures.
+To view and adjust this setting, open the CleanShot X settings,
 select Advanced in the left nav, and
 look under "Capture History" for "Keep history".
 The options are "Disabled", "1 day", "3 days (default)",
@@ -243,7 +242,7 @@ The options are "Disabled", "1 day", "3 days (default)",
 ## Annotating Existing Files
 
 CleanShot X can annotate a range of supported image files
-regardless of whether it created the file.
+regardless of whether it created them.
 The supported image formats include
 BMP, cleanshot, GIF, HEIC, JPEG, PNG, TIFF, and WebP.
 To annotate an image file, click the CleanShot X menu bar icon,
@@ -259,7 +258,7 @@ It provides an easy way to share assets with others.
 1 GB of space is provided with a paid Basic license.
 A paid Pro plan includes unlimited storage.
 
-To see your "CleanShot Cloud" page, browse https://cleanshot.com,
+To see your "CleanShot Cloud" page, browse to https://cleanshot.com,
 click "Log in", and enter your credentials.
 The screenshot below shows this page with two uploaded assets,
 a screen recording and a screen capture.
@@ -272,7 +271,7 @@ Each asset appears in a rectangle containing its name,
 the date and time it was uploaded, and the buttons described below.
 
 To rename an item, hover over it and click its Rename button.
-Then type the new name and press return.
+Then type the new name and press Return.
 
 To download an item, hover over it and click its Download button.
 By default, it will be downloaded into the ~/Downloads folder.
@@ -300,7 +299,7 @@ The capture interface shown below will appear.
   src="/blog/assets/cleanshot-record-screen-controls.png">
 
 Many settings can be changed by clicking the settings icon
-(looks like three vertical sliders) in the upper-left.
+(three vertical sliders) in the upper-left corner.
 This opens the settings dialog below.
 
 <img alt="CleanShot X Record Screen settings" style="width: 60%"
@@ -310,17 +309,17 @@ By default, the "Show Keystrokes" feature is set to "Show only command keys".
 To avoid showing keystrokes, turn the "Show keystrokes" toggle off.
 To show all keystrokes, change the "Show keystrokes" option to "Show all keys".
 
-To begin recording, click the "Record Video", "Record GIF",
+To begin recording, click "Record Video", "Record GIF",
 or "Record in Studio Mode".
-The difference between these is what happens when you stop the recording
+Your choice determines what happens when you stop the recording
 and which editing options are available.
 
-When recording is stopped in "Record Video", an audio dialog appears.
+When you stop a recording made with "Record Video", an audio dialog appears.
 This allows you to preview the video,
 including audio from the microphone and the system.
 There are sliders that adjust the volume of each.
 
-When both microphone and system audio were recorded,
+If you recorded both microphone and system audio,
 click the "Don't Merge" button to
 keep those audio tracks separate with their own volumes, or
 click the "Merge Audio" button to merge them into a single audio track.
@@ -330,9 +329,9 @@ Hover over it to reveal a Quick Access Overlay.
 Click the "Open Video Editor" button (scissors icon)
 to edit the video in limited ways.
 
-When recording is stopped in "Record in Studio Mode",
-the Video Editor is opened.
-This supports more editing options than in "Record Screen",
+When you stop a recording made with "Record in Studio Mode",
+the Video Editor opens.
+The editor offers more editing options in Studio Mode than in "Record Screen",
 including changing the cursor size, smoothing cursor movement,
 editing keystroke overlays, and modifying the webcam placement.
 
@@ -367,7 +366,7 @@ Editing options include:
 - change the background (including gradient colors)
 - add wallpaper
 - change the aspect ratio, padding, shadow, and corner radii
-- select amount of motion blur
+- select the amount of motion blur
 - select zoom animations (Smooth or Dynamic)
 
 To rename a screen recording, click its title at the top and enter a new name.
@@ -385,18 +384,18 @@ zoom level, mode (Follow Cursor or Manual), and animation settings.
 Manual zooms can be dragged to a specific area of the video
 whose size is determined by the zoom level.
 
-To delete a zoom segment, select it and press the delete key.
+To delete a zoom segment, select it and press the Delete key.
 
-To split a video clip into two, so one can be trimmed or deleted,
+To split a video clip into two so one can be trimmed or deleted,
 move the scrubber to the timestamp where the split should occur
 and select Edit ... Split Clip at Playhead (or press cmd-b).
 To trim a clip, drag one of its ends.
-To delete a clip, select it and press the delete key.
+To delete a clip, select it and press the Delete key.
 
 CleanShot X doesn't support inserting video clips into an existing video.
-Consider using other apps to do that, such as iMovie which is free.
+Consider using other apps to do that, such as iMovie, which is free.
 iMovie also supports adding transitions, text overlays,
 narration, and background music.
 
 To upload a screen recording to CleanShot Cloud,
-click the cloud button in the upper-right.
+click the cloud button in the upper-right corner.
