@@ -42,6 +42,8 @@ begin with cmd-shift.
 | Move to Next Display | cmd-shift-n          |
 
 These are the hotkeys I assigned to other Raycast commands.
+I have the right command key mapped to be the hyper key,
+which simulates pressing cmd-ctrl-option-shift all together.
 
 | Command                  | Hotkey     |
 |--------------------------|------------|

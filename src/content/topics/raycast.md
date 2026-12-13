@@ -91,6 +91,7 @@ and matching items are listed.
 But the items aren't listed in separate groups as in Expanded mode.
 I much prefer Expanded mode!
 
+The Raycast "hyper key" simulates pressing cmd-ctrl-option-shift all together.
 To configure a key to be the hyper key
 which can be used for global hotkeys,
 open the Raycast settings, search for "Hyper Key",
