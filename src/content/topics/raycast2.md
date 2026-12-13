@@ -47,11 +47,12 @@ Clicking it opens a menu containing many items including
 "Troubleshooting" (opens in default web browser),
 "Check for updates", "Settings...", "Quit Raycast", and more.
 
+On a Mac that meets the v2 requirements, Raycast can also be installed
+with Homebrew by running `brew install --cask raycast`.
+
 The steps to install Raycast in Windows are:
 
-TODO: Try this on one of Jeremy's laptops.
-
-- same as for macOS?
+TODO: Try this on one of Jeremy's laptops and add detail here.
 
 ## Configuring
 
@@ -122,6 +123,9 @@ To view the Raycast Manual, open the Raycast Settings and select "Manual".
 Raycast displays a single stack of windows starting at the root search.
 To pop the current window off of the stack,
 returning to the previous window, press the esc key.
+When at the root search, press esc to close the Raycast window.
+On macOS, press cmd-w to close the window from any view.
+
 The root search window displays the Raycast icon before the text input.
 All other windows display a left chevron before the text input.
 So you have returned to the root search when you see the Raycast icon.
@@ -303,7 +307,15 @@ Alternatively, select an entry and press cmd-. to toggle whether it is pinned.
 
 To edit a clipboard entry, select it, press cmd-k, and select "Edit".
 
-To delete a clipboard entry, select it, press cmd-k, and select "Delete".
+To delete a clipboard entry, select it, press cmd-k, and select "Delete Entry".
+To clear entries from a recent time window, select "Delete Recent Entries..."
+and select from "Last 5 Minutes", "Last 15 Minutes", "Last 30 Minutes",
+"Last Hour", and "Last 24 Hours".
+To clear the entire history, select "Delete All Entries".
+
+To keep Raycast from recording clipboard entries from an app such as 1Password,
+open the Raycast settings, select "Clipboard History" in the left nav,
+and add the app under "Disabled Applications".
 
 ### Cloud Sync
 
@@ -396,6 +408,11 @@ It's ridiculous that this is so complicated!
 To paste a past dictation, enter "Dictation History",
 select one and press the return key.
 
+### Dictionary
+
+On macOS, run the "Define Word" command and
+type a word to look up its definition.
+
 ### Emoji search
 
 To search for an emoji,
@@ -407,6 +424,12 @@ select it and press the return key.
 
 To copy an emoji to the clipboard,
 select it, press cmd-k, and select "Copy to Clipboard".
+
+When focus is in a Raycast text field, not a text field in another application,
+there's an easy way to insert an emoji.
+Type `:` to open the inline emoji picker and type part of the emoji name.
+Then either click the desired emoji or
+use the arrow keys to navigate to it and press the return key.
 
 ### Favorites
 
@@ -607,7 +630,8 @@ The free plan has a limit of five notes.
 There are four Raycast commands related to note-taking:
 
 - "Create Note" creates a new note and opens the window.
-- "Raycast Notes" toggles display of the Notes window.
+- "Raycast Notes" toggles display of a floating Notes window
+  that says above all other apps.
 - "Create Daily Note" opens today's note,
   titled with today's date in your region's format.
   If it doesn't exist yet, the command creates it
@@ -658,6 +682,13 @@ select the web browser in which to open it, optionally enter tags
 and press cmd-return to save it.
 
 A quicklink URL can contain [dynamic placeholder](#dynamic-placeholders).
+For example, to create a quicklink that searches YouTube, use the URL
+`https://www.youtube.com/results?search_query={argument name="query"}`.
+Raycast prompts for the search term when you open the quicklink.
+
+To use a ready-made quicklink, open the Raycast settings,
+select "Quicklinks" in the left nav, and click "Add from Library".
+Examples include Wikipedia and YouTube searches.
 
 To open a quicklink, enter part of its name,
 select it, and press the return key.
@@ -704,6 +735,13 @@ To create a new reminder, run the "Create Reminder" command.
 This opens a dialog where the details can be entered.
 Press cmd-return to create it.
 
+Run the "My Reminders" command to find and complete reminders.
+Select an option from the filter dropdown in the upper-right
+to filter the reminders display to only those that are
+Overdue, Today, Scheduled, All, or in a specific list.
+Use "Quick Add Reminder" to add a reminder
+to the default list (typically Inbox).
+
 I assigned the hotkey rightCmd-r to open the Apple Reminders app.
 
 ### Schedule
@@ -718,6 +756,16 @@ double-click it (or select it press the return key).
 
 For other operations on an item, select it and press cmd-k.
 These include "Create Event", "Edit Event", and "Delete Event".
+
+To show your current or next event in the macOS menu bar,
+open the Raycast settings, select "Calendar" in the left nav,
+and choose when events should appear under "Show Events in Menu Bar".
+This feature is disabled by selecting "Never".
+
+On macOS, Raycast needs permission to access your calendars.
+If events are missing, open "System Settings",
+select "Privacy & Security" in the left nav, select "Calendars",
+and verify that "Raycast.app" is present and enabled.
 
 ### Screenshots
 
@@ -1498,8 +1546,32 @@ More extensions to consider:
 - YouTube Search
 - Wikipedia
 
-For detail on writing your own extensions, see
+### Creating Custom Extensions
+
+Raycast extensions are implemented with TypeScript, React, and Node.js.
+The Raycast API provides its own UI components,
+including lists, forms, and detail views that render Markdown.
+Extensions can also add macOS menu bar items with actions and
+optionally refresh them at a set interval.
+See [Menu Bar Commands](https://developers.raycast.com/api-reference/menu-bar-commands).
+
+1. Run the "Create Extension" command.
+1. Enter a name, choose a template such as "Detail", and select the parent folder.
+1. Open a terminal in the generated project folder, run `npm install`,
+   and then `npm run dev`.
+1. Find the new command in Raycast and run it.
+   While `npm run dev` is running,
+   changes to the extension are picked up automatically.
+
+The extension's `package.json` serves as its manifest.
+It declares the extension's commands, arguments, and preferences.
+
+For more detail on creating extensions, see
+[Create Your First Extension](https://developers.raycast.com/basics/create-your-first-extension),
 [Extensions Guidelines](https://manual.raycast.com/extensions-guidelines).
+[Manifest reference](https://developers.raycast.com/information/manifest), and
+[Publish an Extension](https://developers.raycast.com/basics/publish-an-extension).
+
 AI tools can be used to create extensions, and even widgets they provide.
 
 ## Comparing to macOS Spotlight
