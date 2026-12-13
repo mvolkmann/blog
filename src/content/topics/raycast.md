@@ -28,7 +28,7 @@ migrating existing extensions, snippets, and settings.
 It also runs on Windows 10 and 11.
 
 Most of the functionality provided by Raycast can be used for free,
-but some features (especially those related to AI) require a paid, Pro plan.
+but some features (especially those related to AI) require a paid Pro plan.
 
 TODO: Look for more details to add in <https://manual.raycast.com/new-in-v2>.
 
@@ -43,8 +43,8 @@ The steps to install Raycast in macOS are:
 
 This adds a menu bar item for Raycast.
 Clicking it opens a menu containing many items including
-"Send Feedback...", "Manual" (opens in default web browser),
-"Troubleshooting" (opens in default web browser),
+"Send Feedback...", "Manual" (opens in the default web browser),
+"Troubleshooting" (opens in the default web browser),
 "Check for updates", "Settings...", "Quit Raycast", and more.
 
 On a Mac that meets the v2 requirements, Raycast can also be installed
@@ -60,7 +60,7 @@ To open the Raycast settings, launch Raycast and
 click the menu button in the lower-left (or press cmd-,).
 
 The hotkey for launching Raycast defaults to option-space.
-The change this to cmd-space, replacing the use of Spotlight,
+To change this to cmd-space, replacing the use of Spotlight,
 open the Raycast settings, select "General" in the left nav,
 and click the "Replace Spotlight" button.
 
@@ -81,12 +81,12 @@ search for "Show Raycast on", and select one of the following options:
 The "General" category within the Raycast settings
 allows setting the "Window Mode" to Compact or Expanded.
 In Expanded mode, the window opens at its full height and retains that height.
-The list below the search input,
+The list below the search input
 shows matching items in groups that appear in the following order:
 Favorites, Suggestions,
 Commands (includes AI Commands, Quicklinks, and Shortcuts),
 Applications, and System Settings.
-In Compact mode, a small window opens contain only the search input.
+In Compact mode, a small window opens containing only the search input.
 As soon as typing begins, the window expands to its full height
 and matching items are listed.
 But the items aren't listed in separate groups as in Expanded mode.
@@ -133,7 +133,7 @@ To return to the root search without needing to
 press the escape key multiple times, press cmd-esc.
 
 The root search window lists items marked as favorites first,
-followed by suggestions (How are those determined?),
+followed by suggestions (TODO: How are those determined?),
 and then the most recently used commands.
 
 By default, Raycast will remember the last content it was displaying
@@ -174,19 +174,19 @@ When an item is selected,
 its primary action is executed by pressing the return key.
 For example, the primary action for an application is to launch it.
 You may prefer launching applications this way
-rather than moving the cursor to the dock and clicking them.
-If so, most (or even all) applications can be removed from the dock.
+rather than moving the cursor to the Dock and clicking them.
+If so, most (or even all) applications can be removed from the Dock.
 
 Many items also have a secondary action that is executed by pressing cmd-return.
-For example, when a file selected,
+For example, when a file is selected,
 the primary action is to open it in its default application and
-the secondary action is to open it in the finder
+the secondary action is to open it in the Finder
 so you can see where the file is located.
 
 Additional item-specific actions can be selected from an "action panel"
 which is displayed by pressing cmd-k.
 To execute an action in the action panel,
-selected it and press the return key or double-click it.
+select it and press the return key or double-click it.
 
 To recall a previously used command, repeatedly press the up arrow key
 until it appears and then press the return key to run it again.
@@ -233,8 +233,9 @@ it tends to favor filename prefixes and word beginnings.
 
 ### Find a file based on its content
 
-If not already enabled, press cmd-, to open the Raycast settings,
-enter "File Search", click it, scroll down, and turn on "Content Search".
+If Content Search isn't already enabled,
+press cmd-, to open the Raycast settings, enter "File Search",
+click it, scroll down, and turn on "Content Search".
 
 1. Run the "Search Files" command.
 1. Enter text contained in the file.
@@ -274,7 +275,7 @@ $10 per month or $8 per month when billed annually.
 ### Auto Quit
 
 Any application can be configured to quit automatically
-when it is hasn't been the front-most app
+when it hasn't been the front-most app
 for a specific amount of time which defaults to three minutes.
 
 To configure the time for all auto quits, open the Raycast settings,
@@ -385,7 +386,7 @@ see its [Calculator page](https://manual.raycast.com/calculator).
 
 ### Date Calculations
 
-Raycast can be perform many date calculations.
+Raycast can perform many date calculations.
 Type a query, but don't press the return key.
 Pressing the return key copies the answer to the clipboard.
 Examples include:
@@ -412,7 +413,7 @@ I mapped the hotkey rightCmd-d to this.
 If dictation isn't already enabled,
 press cmd-, to open the Raycast settings,
 select "Dictation" in the left nav,
-click the toggle in the upper-right to enable,
+click the toggle in the upper-right to enable dictation,
 and add a hotkey to the "Dictate" command (such as cmd-d).
 
 Optionally change "Language" from "Auto" to a specific language (like "English")
@@ -430,7 +431,7 @@ a period at the end of the final sentence or phrase."
 It's ridiculous that this is so complicated!
 
 To paste a past dictation, enter "Dictation History",
-select one and press the return key.
+select an entry, and press the return key.
 
 ### Dictionary
 
@@ -481,7 +482,7 @@ for both the departure and arrival cities.
 It also indicates whether the flight is delayed.
 
 For flight information on a different day,
-added that day after the flight number.
+add that day after the flight number.
 For example, "tomorrow", "December 25", or "on Christmas".
 
 ### GIF search
@@ -512,9 +513,9 @@ I assigned the alias "gemini" to the "AI Chat" command.
 
 A downside of the "AI Chat" command is that
 prompts must be entered on a single line.
-Long prompts scrolls horizontally, hiding the beginning of the prompt.
+Long prompts scroll horizontally, hiding the beginning of the prompt.
 
-Another issue is that it seems there is no way to issue followup prompts,
+Another issue is that it seems there is no way to issue follow-up prompts,
 keeping the previous context.
 
 ### Internet Speed
@@ -525,8 +526,8 @@ and run the "Test Internet Speed" command.
 ### Keyboard Cleaning
 
 To lock your keyboard so it can be cleaned without activating any keys,
-measure your internet connection, install the "Clean Keyboard" extension,
-run the "Lock Keyboard" command, select a duration.
+install the "Clean Keyboard" extension,
+run the "Lock Keyboard" command, and select a duration.
 A countdown will be displayed, during which time you can clean the keyboard.
 It will automatically unlock at the end of the selected duration.
 To unlock the keyboard earlier, press ctrl-u.
@@ -550,7 +551,7 @@ Select a translation and press cmd-t to hear it spoken.
 To create a new language set, select "Manage Language Sets..."
 from the dropdown in the upper-right.
 Then double-click "Add new language set...".
-For example, you can create a language set where the source language in English
+For example, you can create a language set where the source language is English
 and the target languages are French, German, and Spanish.
 With that language set selected, you can enter text in English
 and see its translation in all the target languages.
@@ -566,7 +567,7 @@ By default, this command only translates to English.
 I don't see a way to change this.
 See <https://github.com/raycast/extensions/issues/33547>.
 
-The "Quick Translate Results" command display the results
+The "Quick Translate Results" command displays the results
 from the last run of the "Quick Translate" command.
 
 All the commands whose name begins with "Instant Translate"
@@ -584,11 +585,11 @@ The result is display-only and cannot be manually copied.
 
 I created a quicklink that uses the Google Translate website.
 It uses the URL
-"<https://translate.google.com/?sl={argument> name="from"}&tl={argument name="to"}&text={argument name="input"}&op=translate"
-and the name "My Google Translate", and the alias "translate".
+"<https://translate.google.com/?sl={argument> name="from"}&tl={argument name="to"}&text={argument name="input"}&op=translate",
+the name "My Google Translate", and the alias "translate".
 This prompts for from and to language codes and input text.
-For example, enter "en", "es", and "What time is it?"
-opens a web page the displays "¿Qué hora es?".
+For example, entering "en", "es", and "What time is it?"
+opens a web page that displays "¿Qué hora es?".
 
 ### Light/Dark Mode
 
@@ -655,7 +656,7 @@ There are four Raycast commands related to note-taking:
 
 - "Create Note" creates a new note and opens the window.
 - "Raycast Notes" toggles display of a floating Notes window
-  that says above all other apps.
+  that stays above all other apps.
 - "Create Daily Note" opens today's note,
   titled with today's date in your region's format.
   If it doesn't exist yet, the command creates it
@@ -696,7 +697,7 @@ opens your Downloads folder in a new Finder window.
 
 To create a quicklink to a URL,
 run the "Create Quicklink" command and enter or paste a URL.
-If the URL was currently being browsed, it will be filled in automatically.
+If you're currently viewing the page, it will be filled in automatically.
 There are buttons that can be clicked to
 add a [dynamic placeholder](#dynamic-placeholders) in the URL
 or to create a URL for a file or folder.
@@ -705,7 +706,7 @@ Then enter a name, optionally select a different icon,
 select the web browser in which to open it, optionally enter tags
 and press cmd-return to save it.
 
-A quicklink URL can contain [dynamic placeholder](#dynamic-placeholders).
+A quicklink URL can contain a [dynamic placeholder](#dynamic-placeholders).
 For example, to create a quicklink that searches YouTube, use the URL
 `https://www.youtube.com/results?search_query={argument name="query"}`.
 Raycast prompts for the search term when you open the quicklink.
@@ -741,7 +742,7 @@ I created the following quicklinks, some with an alias and/or hotkey:
 
 - Bank of America website, hotkey rightCmd-b
 - Desktop directory, alias "desktop" (for quickly finding screenshots)
-- my Github web page, alias "mg"
+- my GitHub web page, alias "mg"
 - my Google Translate, alias "translate"
 - Project Gutenberg web page (for free e-books), alias "pg"
 - Remove Background Image website, alias "bg"
@@ -776,7 +777,7 @@ Today, Next Week, Rest of {current month}, and each month that follows.
 I assigned the alias "cal" to this.
 
 To view an item in the Calendar app,
-double-click it (or select it press the return key).
+double-click it, or select it and press the return key.
 
 For other operations on an item, select it and press cmd-k.
 These include "Create Event", "Edit Event", and "Delete Event".
@@ -800,7 +801,7 @@ Other actions on the selected screenshot include:
 
 - Open (in the Preview app)
 - Open with... (a selected app)
-- Quick Look,
+- Quick Look
 - Show in Finder
 - Annotate in CleanShot X (if installed)
 - Copy Text from Image
@@ -816,7 +817,7 @@ Script Commands are used to run scripts written in many languages including
 AppleScript (macOS-only), Bash, C#, Go, JavaScript,
 PowerShell (Windows-only), Python, Ruby, Swift, and TypeScript.
 
-Raycast extension to be published in the official store
+Raycast extensions to be published in the official store
 must be implemented in JavaScript/TypeScript and
 can use React to implement their user interface.
 
@@ -840,11 +841,11 @@ Let's walk through the steps to create a simple script command in TypeScript.
     where all output is displayed.
     It is ideal for scripts that produce multiple lines of output.
   - Inline:
-    This mode is ideal for scripts that need to run repeated
+    This mode is ideal for scripts that need to run repeatedly
     at a specific time interval and display a new value.
     These scripts don't require manual execution.
     They instead run automatically when Raycast is opened
-    and run repeatedly on a set @raycast.refreshTime
+    and run repeatedly at the interval set by @raycast.refreshTime.
     The value must be specified in seconds (like 30s; minimum is 10s),
     minutes (like 1m), hours (like 1h), or days (like 1d).
     The first line of their output is displayed
@@ -859,12 +860,12 @@ Let's walk through the steps to create a simple script command in TypeScript.
 - Enter a title, description, and package name (optional?).
 - Optionally check the "Needs confirmation" checkbox.
 
-  If checked, when the script is triggered, a confirmation dialog will appear,
-  to confirm that you really want to run it.
-  The dialog will contain the script name,
+  If you check this checkbox,
+  Raycast asks for confirmation before running the script.
+  The dialog that appears will contain the script name,
   the text "Are you sure you want to run this script?",
   a "Cancel" button, and a "Run Script" button.
-  This prevents accidental runs which is useful for scripts that
+  This prevents accidental runs, which is useful for scripts that
   perform destructive, irreversible, or high-impact actions
   like quitting all applications or restarting the computer.
 
@@ -921,7 +922,7 @@ and displays the current temperature at your location.
 
 // Optional parameters:
 // @raycast.icon ☀️
-// @raycast.description This uses Open-Metio to get the current temperature at your location.
+// @raycast.description This uses Open-Meteo to get the current temperature at your location.
 // @raycast.refreshTime 1m
 
 // Documentation:
@@ -930,7 +931,7 @@ and displays the current temperature at your location.
 
 // Create a free ipapi.is account at https://ipapi.is/app/signup
 // and get its API key.
-const apiKey = 'insert-isapi-key-here';
+const apiKey = 'insert-ipapi-key-here';
 
 async function getLocalTemperature() {
   let res = await fetch(`https://api.ipapi.is/?key=${apiKey}`);
@@ -992,7 +993,7 @@ that aren't already installed will be installed.
 Shortcuts provide an easier way to access items.
 There are two kinds, aliases and hotkeys.
 Aliases can be typed in the Raycast root search input
-to find the associate item.
+to find the associated item.
 Hotkeys activate the associated item and are global,
 which means they work regardless of the current application.
 
@@ -1084,7 +1085,7 @@ I created the following snippets:
   This prompts for an expression and expands to something like
   `console.log('foo =', foo);`
 
-A snippet can contain [dynamic placeholder](#dynamic-placeholders)
+A snippet can contain a [dynamic placeholder](#dynamic-placeholders).
 For an example, see my @log snippet.
 
 ### Stock Prices
@@ -1095,7 +1096,7 @@ enter "stock {ticker}" or "${ticker}".
 For example, "$aapl" for Apple stock.
 
 Displaying the values of indexes like the Dow Jones Industrial Average,
-the S&P 500, and the NASDAQ Composite are not currently supported.
+the S&P 500, and the NASDAQ Composite is not currently supported.
 
 ### SVG Search
 
@@ -1103,7 +1104,7 @@ The Svgl extension provides the command "Search SVG Logos"
 which finds tech-related SVG logos for things like
 frameworks, cloud providers, developer tools, social platforms, and AI tools.
 Enter text to find matching logos.
-Press the return key to copy it to the clipboard.
+Select a logo and press the return key to copy it to the clipboard.
 
 ### System Commands
 
@@ -1131,11 +1132,10 @@ The supported system commands include:
 - **Toggle Hidden Files**
 - **Toggle System Appearance**
 
-To prevent the computer from sleeping
-which allows a long running process to continue,
+To keep the computer awake while a long-running process finishes,
 install the "Coffee" extension.
 Then run the "Caffeinate" command.
-To allow the compute to sleep again, run the "Decaffeinate" command.
+To allow the computer to sleep again, run the "Decaffeinate" command.
 
 The following commands affect audio and other media:
 
@@ -1159,7 +1159,7 @@ To open a specific section within the System Settings app,
 enter its name, select it, and press the return key.
 Examples include Accessibility, Appearance, Audio, Battery, Desktop & Dock,
 Displays, General, Keyboard, Mouse, Network, Notifications, Passwords,
-Printers & Scanners, Privacy& Security, Sharing, Software Update, Sound,
+Printers & Scanners, Privacy & Security, Sharing, Software Update, Sound,
 Spotlight, Storage, Time Machine, Touch ID & Password, Users & Groups,
 Wallet & Apple Pay, Wallpaper, and Wi-Fi.
 
@@ -1186,7 +1186,7 @@ type "time" followed by a city name and do not press the return key.
 Pressing the return key copies the answer to the clipboard.
 For example, "time Honolulu".
 
-To fid the time difference between the current location and another city,
+To find the time difference between the current location and another city,
 type "time diff {city}". For example, "time diff Honolulu".
 
 To find the time difference between two cities,
@@ -1248,7 +1248,7 @@ Currently the provided widgets include:
   click "Models & Providers", find the "Local AI Subscriptions" section,
   and toggle them on.
 
-  To configure the subscriptions described that are described,
+  To configure the subscriptions described above,
   run the "Manage Widgets" command,
   right-click the widget and select "Configure Widget...".
   Currently only Raycast AI, ChatGPT, and Claude are supported.
@@ -1281,7 +1281,7 @@ Currently the provided widgets include:
 
 - Tetris: game
 
-- Weather: displays weather forecast for today in the current location
+- Weather: displays the weather forecast for today in the current location
 
   Click the widget to open the Apple Weather app.
 
@@ -1307,12 +1307,12 @@ Clicking some widgets activates their default action.
 
 Once a widget is focused:
 
-- Press the return key to activate the widget default action.
+- Press the return key to activate the widget's default action.
 - Press cmd-k to see a menu of other actions.
 - If there are 2 or 3 widgets displayed,
-  press cmd-plus and cmd-minus to change the widget width.
+  press cmd-plus and cmd-minus to change the widget's width.
 - Press cmd-option-leftArrow and cmd-option-rightArrow
-  to change the widget position within the row.
+  to change the widget's position within the row.
 - Press cmd-shift-downArrow and cmd-shift-upArrow
   to move through scrollable items in the widget.
 
@@ -1339,8 +1339,7 @@ When that command is run, it launches any applications
 associated with the saved windows that aren't already running,
 opens each of the windows, sizes them, and positions them
 as they were when the layout was created.
-Like any other command,
-an alias and a hotkey can be assigned to the new command.
+An alias and a hotkey can be assigned to the new command.
 
 I assigned the following aliases and hotkeys to Window Management commands:
 
@@ -1413,7 +1412,7 @@ A `date` placeholder can specify a `format`
 to use a date format other than the default.
 
 A `date`, `time`, `datetime`, or `day` placeholder
-can include an `offset` to use a value other than their current value.
+can include an `offset` to adjust its current value.
 For example, `{date offset=+1d}` for tomorrow.
 
 A `date`, `time`, `datetime`, or `day` placeholder
@@ -1456,11 +1455,11 @@ select "Uninstall extension", and confirm.
 
 The second way uses the Raycast settings screen.
 All the installed extensions are listed in the left nav
-below "Window Management.
+below "Window Management".
 Select an extension, click the ellipsis in the upper-right,
 and select "Uninstall Extension".
 Alternatively, you can disable the extension without uninstalling it
-by click the switch in the upper-right.
+by clicking the switch in the upper-right.
 
 When updates to extensions installed from the Raycast Store are available,
 they are automatically updated in the background.
@@ -1541,7 +1540,7 @@ Popular extensions include:
 
     This displays the track title and artist inline
     in the root search after the command name.
-    "Add to Favorites" to make it visible near top of root search.
+    Select "Add to Favorites" to make it visible near top of root search.
     This only updates once every minute.
     If no track name or the wrong track name is displayed,
     select the command and press return to refresh immediately.
@@ -1601,11 +1600,12 @@ It declares the extension's commands, arguments, and preferences.
 
 For more detail on creating extensions, see
 [Create Your First Extension](https://developers.raycast.com/basics/create-your-first-extension),
-[Extensions Guidelines](https://manual.raycast.com/extensions-guidelines).
+[Extensions Guidelines](https://manual.raycast.com/extensions-guidelines),
 [Manifest reference](https://developers.raycast.com/information/manifest), and
 [Publish an Extension](https://developers.raycast.com/basics/publish-an-extension).
 
-AI tools can be used to create extensions, and even widgets they provide.
+AI tools can be used to create extensions
+and the widgets those extensions provide.
 
 ## Comparing to macOS Spotlight
 
@@ -1684,7 +1684,7 @@ The Raycast features that are not available in Spotlight include:
 Windows provides a Search bar that, like macOS Spotlight,
 acts as a system-wide application launcher and does much more.
 By default, it is placed to the right of the Start button on the taskbar.
-However, it can be configured only show an icon or be hidden.
+However, it can be configured to only show an icon or be hidden entirely.
 When hidden, press Win + S to open it.
 Pressing Win + S also displays past searches.
 
