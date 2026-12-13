@@ -191,6 +191,30 @@ selected it and press the return key or double-click it.
 To recall a previously used command, repeatedly press the up arrow key
 until it appears and then press the return key to run it again.
 
+### Fallback Commands
+
+When a query has no matches, Raycast offers
+fallback commands in the search results.
+
+To add an eligible command as a fallback, find it in the root search,
+select it, press cmd-k, and select "Add to Fallbacks".
+To add, reorder, or remove fallback commands,
+open Raycast Settings, select "Launcher" in the left nav,
+and look for the "Fallback Commands" section.
+Click "Add Fallback Command" to add one.
+Hover over a command in the list to reveal a grabber icon for repositioning it,
+and a minus button to remove it from the list of fallback commands.
+
+A script command can serve as a fallback
+if its first argument is text and all other arguments are optional.
+Whatever you typed in the root search is
+passed to the script as its first argument.
+For example, a script could use that text to search a documentation site.
+
+Personally I don't find most fallback commands to be useful.
+I deleted all of them except "Search Contacts".
+This enables me to enter a last name and quickly find all matching contacts.
+
 ## Basic Features
 
 ### Launch an application
@@ -1301,6 +1325,13 @@ Window Management is a built-in extension that,
 at last check in macOS, provides 70 commands for things like
 resizing and repositioning the active window.
 
+To size and position the active window visually,
+run the "Toggle Grid Overlay" command and
+choose the region of the grid the window should fill.
+Configured gaps are applied between windows and at the screen edges.
+Run the "Restore" command to return the window
+to its previous size and position.
+
 "Save Current Layout" is a Pro command that
 opens a prepopulated layout editor that can save the current
 multi-application arrangement and create a new command.
@@ -1327,6 +1358,8 @@ I assigned the following aliases and hotkeys to Window Management commands:
 - Last Fourth - rq, cmd-shift-right arrow
 
 - Maximize - max, cmd-shift-m
+
+- Toggle Grid Overlay - grid
 
 - Move to Next Display - nd, cmd-shift-n
 - Move to Previous Display - pd

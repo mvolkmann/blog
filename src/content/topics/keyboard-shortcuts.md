@@ -70,6 +70,7 @@ These are the aliases I assigned to Raycast commands.
 | Search Contacts           | con        |
 | Desktop Directory         | desktop    |
 | AI Chat (Google Gemini)   | gemini     |
+| Toggle Grid Overlay       | grid       |
 | Keynote app               | kn         |
 | my GitHub page            | mg         |
 | Project Gutenberg website | pg         |
