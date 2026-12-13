@@ -1,6 +1,6 @@
 ---
 navigation:
-  key: Raycast 2
+  key: Raycast
 layout: topic-layout.njk
 ---
 
