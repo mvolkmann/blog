@@ -30,8 +30,6 @@ It also runs on Windows 10 and 11.
 Most of the functionality provided by Raycast can be used for free,
 but some features (especially those related to AI) require a paid Pro plan.
 
-TODO: Look for more details to add in <https://manual.raycast.com/new-in-v2>.
-
 ## Installing
 
 The steps to install Raycast in macOS are:
@@ -981,8 +979,6 @@ To use those settings on another computer,
 - Click the "Select File" button.
 - Enter the password that was used to export the settings.
   It can be found in the Raycast settings under Advanced ... Export Passphrase.
-
-TODO: Are there any other steps?
 
 When the "Store Extensions" checkbox is checked,
 any store extensions (not local extensions) listed in the `.rayconfig` file
