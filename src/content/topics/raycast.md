@@ -130,9 +130,10 @@ So you have returned to the root search when you see the Raycast icon.
 To return to the root search without needing to
 press the escape key multiple times, press cmd-esc.
 
-The root search window lists items marked as favorites first,
-followed by suggestions (TODO: How are those determined?),
-and then the most recently used commands.
+When the search box is empty, the root search window lists favorites first,
+followed by Suggestions and then the most recently used commands.
+Raycast suggests apps and commands based on
+how recently and how often you've used them.
 
 By default, Raycast will remember the last content it was displaying
 and show that again if Raycast is reopened within 90 seconds.
@@ -144,6 +145,8 @@ Once you start typing, the items are filtered using fuzzy matching
 based on what has been typed so far.
 For example, typing "yt" will find the YouTube application
 because its name contains those letters in that order.
+Raycast also learns which result you tend to choose for a given query
+and ranks it higher when you type that query again.
 
 There are many commonly used commands whose names
 begin with "Search" and "Toggle".
