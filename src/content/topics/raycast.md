@@ -59,13 +59,13 @@ click the menu button in the lower-left (or press cmd-,).
 
 The hotkey for launching Raycast defaults to option-space.
 To change this to cmd-space, replacing the use of Spotlight,
-open the Raycast settings, select "General" in the left nav,
+open the Raycast settings, select "General" in the sidebar,
 and click the "Replace Spotlight" button.
 
 To regain the ability to launch Spotlight using a hotkey,
-open "System Settings", select "Keyboard" in the left nav,
+open "System Settings", select "Keyboard" in the sidebar,
 click the "Keyboard Shortcuts..." button,
-select "Spotlight" in the left nav,
+select "Spotlight" in the sidebar,
 check the "Show Spotlight search" button,
 double-click its hotkey (cmd-space),
 press a new hotkey combination (such as option-space),
@@ -110,7 +110,7 @@ To launch Raycast, press its hotkey.
 A Raycast window displaying the "root search" will open,
 by default on the monitor where the mouse cursor resides.
 To change where it opens, open the Raycast settings,
-select "Launcher" in the left nav, and
+select "Launcher" in the sidebar, and
 change the "Show Raycast on" dropdown to
 "Screen containing mouse", "Screen with active window", or "Primary screen".
 
@@ -197,7 +197,7 @@ fallback commands in the search results.
 To add an eligible command as a fallback, find it in the root search,
 select it, press cmd-k, and select "Add to Fallbacks".
 To add, reorder, or remove fallback commands,
-open Raycast Settings, select "Launcher" in the left nav,
+open Raycast Settings, select "Launcher" in the sidebar,
 and look for the "Fallback Commands" section.
 Click "Add Fallback Command" to add one.
 Hover over a command in the list to reveal a grabber icon for repositioning it,
@@ -277,7 +277,7 @@ when it hasn't been the front-most app
 for a specific amount of time which defaults to three minutes.
 
 To configure the time for all auto quits, open the Raycast settings,
-click "Applications" in the left nav, click "Auto Quit",
+click "Applications" in the sidebar, click "Auto Quit",
 and select a different duration.
 The options are 1, 3, 5, 10, and 15 minutes.
 
@@ -337,7 +337,7 @@ and select from "Last 5 Minutes", "Last 15 Minutes", "Last 30 Minutes",
 To clear the entire history, select "Delete All Entries".
 
 To keep Raycast from recording clipboard entries from an app such as 1Password,
-open the Raycast settings, select "Clipboard History" in the left nav,
+open the Raycast settings, select "Clipboard History" in the sidebar,
 and add the app under "Disabled Applications".
 
 ### Cloud Sync
@@ -410,7 +410,7 @@ I mapped the hotkey rightCmd-d to this.
 
 If dictation isn't already enabled,
 press cmd-, to open the Raycast settings,
-select "Dictation" in the left nav,
+select "Dictation" in the sidebar,
 click the toggle in the upper-right to enable dictation,
 and add a hotkey to the "Dictate" command (such as cmd-d).
 
@@ -422,7 +422,7 @@ press the hotkey, speak the text, and press the hotkey again.
 
 It seems that a period is automatically added to the end of the text.
 To prevent this, open the Raycast settings,
-select "Dictation" in the left nav,
+select "Dictation" in the sidebar,
 click "Personalization", click "Custom Instructions", and enter
 "Transcribe speech naturally, but do not include
 a period at the end of the final sentence or phrase."
@@ -497,14 +497,14 @@ The "Google Gemini" extension provides commands
 for interacting with "Google Gemini", including "AI Chat".
 
 To use this, browse <https://aistudio.google.com/api-keys>,
-sign in with your Google credentials, click "API Keys" in the left nav,
+sign in with your Google credentials, click "API Keys" in the sidebar,
 click the key for the "Default Gemini Project", and click the "Copy key" button.
 Then install the "Google Gemini" extension and run its "AI Chat" command.
 The first time this is run, you'll be prompted for a Gemini API Key.
 Paste the key copied above and press cmd-return.
 Enter a prompt and press return to evaluate it.
 
-A log of past prompts is maintained in the left nav.
+A log of past prompts is maintained in the sidebar.
 Click one to recall its response.
 
 I assigned the alias "gemini" to the "AI Chat" command.
@@ -583,7 +583,7 @@ The result is display-only and cannot be manually copied.
 
 I created a quicklink that uses the Google Translate website.
 It uses the URL
-"<https://translate.google.com/?sl={argument> name="from"}&tl={argument name="to"}&text={argument name="input"}&op=translate",
+`https://translate.google.com/?sl={argument name="from"}&tl={argument name="to"}&text={argument name="input"}&op=translate`,
 the name "My Google Translate", and the alias "translate".
 This prompts for from and to language codes and input text.
 For example, entering "en", "es", and "What time is it?"
@@ -710,7 +710,7 @@ For example, to create a quicklink that searches YouTube, use the URL
 Raycast prompts for the search term when you open the quicklink.
 
 To use a ready-made quicklink, open the Raycast settings,
-select "Quicklinks" in the left nav, and click "Add from Library".
+select "Quicklinks" in the sidebar, and click "Add from Library".
 Examples include Wikipedia and YouTube searches.
 
 To open a quicklink, enter part of its name,
@@ -781,13 +781,13 @@ For other operations on an item, select it and press cmd-k.
 These include "Create Event", "Edit Event", and "Delete Event".
 
 To show your current or next event in the macOS menu bar,
-open the Raycast settings, select "Calendar" in the left nav,
+open the Raycast settings, select "Calendar" in the sidebar,
 and choose when events should appear under "Show Events in Menu Bar".
 This feature is disabled by selecting "Never".
 
 On macOS, Raycast needs permission to access your calendars.
 If events are missing, open "System Settings",
-select "Privacy & Security" in the left nav, select "Calendars",
+select "Privacy & Security" in the sidebar, select "Calendars",
 and verify that "Raycast.app" is present and enabled.
 
 ### Screenshots
@@ -806,8 +806,8 @@ Other actions on the selected screenshot include:
 - Delete Screenshot
 - and more
 
-The Raycast settings include many related to Screenshots,
-which can be selected in the Settings left nav.
+To see the screenshot settings,
+select "Screenshots" in the Raycast settings sidebar.
 
 ### Script Commands
 
@@ -869,8 +869,8 @@ Let's walk through the steps to create a simple script command in TypeScript.
 
 - Optionally check the "With argument" checkbox.
 
-  If checked, when the command is selected in the root search,
-  a single, inline input field will appear after the command name.
+  If you check this checkbox, selecting the command in the root search
+  displays an inline input field after the command name.
   By default, it will have the placeholder text "Placeholder".
   To change this, modify the following configuration comment
   inside the script file:
@@ -892,7 +892,7 @@ Modify it to change its functionality.
 To run the script:
 
 - Run the "Search Script Commands" command.
-- Select the script in the left nav.
+- Select the script in the sidebar.
 - Press the return key to execute it.
 
 After a script has been run for the first time,
@@ -1015,8 +1015,8 @@ If this is attempted, the message "Already used by {name}" appears.
 Press the return key to remove the previous assignment and keep this one.
 Press the escape key to keep the previous assignment.
 
-If you assign a hotkey to a command that is also used in
-applications outside of Raycast (like cmd-c for copy),
+If you assign to a command a hotkey that
+another app already uses (like cmd-c for copy),
 Raycast will intercept it and trigger the Raycast command
 instead of its normal functionality outside of Raycast.
 Raycast only checks for conflicts with
@@ -1240,7 +1240,7 @@ Currently the provided widgets include:
   and the next week for selected AI subscriptions.
 
   To enable tracking usage of Claude and/or ChatGPT,
-  open the Raycast settings, select AI in the left nav,
+  open the Raycast settings, select AI in the sidebar,
   click "Models & Providers", find the "Local AI Subscriptions" section,
   and toggle them on.
 
@@ -1386,7 +1386,7 @@ An example of using an argument placeholder is
 `https://www.google.com/search?q={argument name="topic"}`.
 When the quicklink is activated, prompts for the arguments will appear.
 Also see the "My Google Translate" quicklink
-described at the end of the "Language Translations" section.
+described at the end of the "Language Translation" section.
 
 An argument placeholder can specify a default value.
 For example, `{argument name="planet" default="Earth"}`.
@@ -1433,7 +1433,7 @@ Productivity, Security, System, Web, and Other.
 
 To see the extensions that are already installed,
 open the Raycast settings (cmd-,).
-They are listed in the left nav below "Window Management".
+They are listed in the sidebar below "Window Management".
 Alternatively, run the "Store" command and
 select "Installed" in the upper-right dropdown.
 
@@ -1450,7 +1450,7 @@ select the extension to uninstall, press cmd-k,
 select "Uninstall extension", and confirm.
 
 The second way uses the Raycast settings screen.
-All the installed extensions are listed in the left nav
+All the installed extensions are listed in the sidebar
 below "Window Management".
 Select an extension, click the ellipsis in the upper-right,
 and select "Uninstall Extension".
@@ -1466,7 +1466,7 @@ The commands provided by each extension can be enabled or disabled.
 Some extensions ship with less frequently used commands disabled
 in order to avoid clutter when searching for a command.
 To enable or disable specific commands, open the Raycast settings,
-select the extension in the left nav, and
+select the extension in the sidebar, and
 check or uncheck the checkboxes after each listed command.
 
 Popular extensions include:
@@ -1536,7 +1536,7 @@ Popular extensions include:
 
     This displays the track title and artist inline
     in the root search after the command name.
-    Select "Add to Favorites" to make it visible near top of root search.
+    Select "Add to Favorites" to make it visible near the top of root search.
     This only updates once every minute.
     If no track name or the wrong track name is displayed,
     select the command and press return to refresh immediately.
@@ -1650,8 +1650,8 @@ The Raycast features that are not available in Spotlight include:
 - **custom Quicklinks**:
   Create named links to websites, files, and folders,
   including parameterized searches.
-  For example, a command that searches a particular website
-  for whatever you type.
+  For example, you can create a command that
+  searches a particular website for whatever you type.
 - **more extensive window management**:
   Resize, position, and move windows between displays
   using commands and customizable hotkeys.
