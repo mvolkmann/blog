@@ -462,6 +462,14 @@ Examples of coding agents with harnesses include the following.
 - **OpenCode** supports models from cloud providers and local servers,
   including Ollama and LM Studio.
   [OpenCode model configuration](https://opencode.ai/docs/models/)
+- **Pi** is a minimal terminal-based coding agent that supports multiple
+  model providers and lets you add tools and workflows through extensions.
+  **Warning:** By default, Pi can edit or overwrite files and
+  run shell commands that delete them without asking for approval.
+  Its tools run with the permissions of the account that launched Pi,
+  so they can also affect files outside the project folder.
+  [Pi project site](https://pi.dev/)
+
 
 When a coding agent uses a local model,
 its harness sends requests to a local model server,
