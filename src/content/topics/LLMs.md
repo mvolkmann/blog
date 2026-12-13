@@ -13,80 +13,65 @@ and are trained to predict the next token in a sequence.
 Training adjusts the model's numerical parameters, including its weights.
 A model labeled `8B` has roughly eight billion parameters.
 
-When a prompt is entered, a tokenizer splits it into
-tokens, such as words, parts of words, and punctuation.
-During inference, the model uses the prompt and
-the tokens it has already generated to predict what could come next.
-The inference engine selects a token and
-repeats the process to produce a response.
-The context window limits how many tokens the model can consider at once,
-including the prompt, conversation history supplied by the application,
-and generated response.
+When you enter a prompt, a tokenizer splits it into
+tokens, such as words, parts of words, punctuation, and whitespace.
+During inference, the model scores possible next tokens
+based on its input and the tokens it has already generated.
+The inference engine selects a token and repeats the process
+to produce a response.
 
-The context includes:
+A model's **context window** limits how many tokens it can work with at once.
+The input to a request can include any of the following.
 
-- the chat conversation, including user prompts and previous model responses
-- content from supplied files, including text, images, audio, and video
-- instructions that define the model's role, behavior, and constraints
-  (TODO: Is this typically the contents of agents.md?)
-- tool definitions, including those provided through MCP
-- tool call requests and their results
-- information retrieved from external sources
-- information retained from previous conversations
-- tokens generated during the current response
+- The chat history the application supplies
+- Instructions that govern the assistant's behavior
+- Content from attached files, including media the model supports
+- Tool definitions, including those provided through the Model Context Protocol (MCP)
+- Previous tool requests and their results
+- Retrieved documents or saved information from earlier conversations
 
-Every model has a limit on the amount of context it can process,
-known as its context window size.
-Many inference engines can be configured to use a smaller context window
-in order to reduce memory requirements.
-When the limit is reached and more context needs to be accommodated,
-older context data may be removed or summarized.
-This can result in information from earlier interactions being forgotten.
+Generated tokens also count toward the window as the response grows.
+The application may summarize or drop older messages to make room.
+Some inference engines let you set a lower context limit
+to keep memory use manageable.
 
-For efficient local inference, a computer should have enough
-available physical memory to hold the operating system,
-all running applications, the entire model, and the context.
-
-Typically, macOS consumes around 4 GB of memory, although this varies
-depending on system configuration and running background services.
-Typically, Windows 11 consumes 8 to 10 GB
-for the operating system and background applications.
+For local inference, budget memory for model weights, inference buffers,
+and the key-value (KV) cache, which stores attention data from earlier tokens.
+The cache generally grows with context length.
+On a Mac, the model, macOS (~ 4 GB), and other apps share unified memory.
+On a PC with a discrete GPU, check both available system RAM and GPU memory.
 
 ![local LLM ecosystem](/blog/assets/local-llm-ecosystem.png "local LLM ecosystem")
 
 ## Commercial LLMs
 
-When you use AI services such as Claude or OpenAI Codex
-through an API without a subscription,
-you generally pay for both input and output tokens.
-This is known as pay-as-you-go pricing.
+Commercial model APIs generally bill for usage.
+An app subscription, such as one for ChatGPT or Claude,
+typically has its own billing and usage limits.
 
 Input tokens include prompts, system instructions, conversation history,
-source code, and files supplied to the model.
+and any source code or file content sent to the model.
+Providers may charge a lower rate for eligible input reused from a prompt cache.
+Output tokens include generated text and code.
+Reasoning tokens are generally billed as output,
+even when the API does not show them in the response.
 
-Output tokens include generated text, source code, and other responses.
-Cached input tokens include previously processed input
-that can be reused, typically at a discounted rate.
-Reasoning tokens include internal thinking performed by reasoning models,
-generally billed as output tokens.
-
-Output tokens typically cost considerably more than input tokens.
-
-Prices are typically expressed in dollars per one million tokens,
-although you are billed based on actual usage
-rather than having to purchase a million tokens at a time.
-
-Here are representative standard API rates as of December 2026,
-per million tokens.
+Providers quote rates per million tokens and bill for the tokens you use.
+The table below shows representative standard text rates in US dollars
+as of December 2026.
 
 | Model            | Input tokens | Cached input tokens | Output tokens |
 |------------------|-------------:|--------------------:|--------------:|
-| Claude Opus 5.5  |        $4.00 |               $0.20 |           $20 |
+| Claude Opus 5.5  |        $4.00 |               $0.20 |        $20.00 |
 | Claude Fable 5.2 |        $8.00 |               $0.20 |        $40.00 |
 | GPT-6.2 Sol      |        $2.00 |               $0.10 |        $10.00 |
 | GPT-6.2 Astra    |        $8.00 |               $0.40 |        $40.00 |
 
-Longer contexts, cache creation, and certain tools can incur additional charges.
+Long-context requests, cache writes, and tools such as web search
+can incur additional charges.
+[Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+[OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
+[GPT-6.2 Astra pricing](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 
 ## Local LLMs
 
@@ -107,7 +92,8 @@ and the results aren't as accurate.
 
 ## Common Tasks
 
-The following is a list of common tasks performed using local LLMs:
+Local models can help with the following tasks.
+Some require a model that accepts images or an application that provides tools.
 
 - Software development
 
@@ -122,7 +108,7 @@ The following is a list of common tasks performed using local LLMs:
   It can correct spelling and grammar, rewrite text for clarity,
   adjust tone and reading level, generate outlines, summarize long documents,
   translate between languages, and generate titles and headlines.
-  
+
 - Research and learning
 
   It can answer general knowledge questions, explain complex concepts,
@@ -130,12 +116,13 @@ The following is a list of common tasks performed using local LLMs:
   generate study guides and flashcards, create practice questions,
   analyze arguments, and conduct web research using external search tools.
 
-- Speech to text
+- Speech transcription and synthesis
 
-  It can transcribe speech into text and generate speech audio from text.
-  In macOS, the easiest way to transcribe speech into text
-  is to use the free [Handy app](https://handy.computer).
-
+  Local AI apps can use dedicated models
+  to transcribe audio or synthesize speech.
+  On macOS, [Handy](https://handy.computer) is a free app
+  for local speech-to-text dictation.
+  
 - Document processing
 
   It can answer questions about local documents (including PDFs),
@@ -176,11 +163,12 @@ The following is a list of common tasks performed using local LLMs:
 
 - Automation and tool usage
 
-  It can process local files (read, create, and modify),
+  With the right tools and permissions,
+  an agent can create, read, and edit local files,
   execute shell commands, search the web, interact with websites,
   query databases, call REST APIs, test web applications with Playwright,
   interact with Git repositories,
-  invoke Model Context Protocol (MCP) servers, and
+  use tools from MCP servers, and
   execute multi-step workflows autonomously.
 
 - Specialized machine learning tasks
@@ -219,48 +207,19 @@ the vast majority of which are weights.
 
 ### Quantization
 
-Smaller versions of full models are produced by
-using lower precision values for the weights,
-typically only 8 or 4 bits per weight.
-The number of weights is not changed.
-Such models are referred to as being "quantized".
-Quantized models are useful in computers with
-insufficient memory to hold their corresponding full model,
-but their results are typically less accurate.
+Weight quantization represents learned weights with fewer bits,
+commonly 4, 6, or 8.
+The model still has the same number of parameters.
+Many schemes store weights in groups with scales or other metadata
+so each group can approximate a different range of values.
+Mixed-precision schemes can also use different bit widths
+for different parts of a model.
 
-With 4-bits per weight, there can only be 16 distinct values.
-However, most quantization approaches divide the weights
-into groups of 32, 64, or 128 weights.
-Each group has a scaling factor that is multiplied by
-the weights in the group to get their actual values.
-This allows the weights to have a much larger range of values.
-
-Quantization reduces the number of bits used to represent model weights.
-This allows you to run larger models locally without requiring as much memory.
-
-The primary trade-off between 4-bit, 6-bit, and 8-bit LLMs
-is memory consumption and inference speed versus response quality.
-
-| Characteristic        | 4-bit                 | 6-bit             | 8-bit               |
-|-----------------------|-----------------------|-------------------|---------------------|
-| Memory usage          | Lowest                | Moderate          | Highest             |
-| Generation speed      | Typically fastest     | Intermediate      | Typically slowest   |
-| Response quality      | Good                  | Very good         | Near original       |
-| Reasoning accuracy    | More degradation      | Minor degradation | Minimal degradation |
-| Coding accuracy       | More potential errors | Very good         | Excellent           |
-| Download size         | Smallest              | Moderate          | Largest             |
-| Long-context headroom | Most                  | Moderate          | Least               |
-| Power consumption     | Typically lowest      | Moderate          | Typically highest   |
-
-These comparisons assume the same underlying model
-and comparable quantization techniques.
-Actual results vary by model architecture and inference engine.
-
-Memory requirements
-
-The following table shows approximate memory requirements,
-assuming uniform quantization, for model weights alone,
-excluding quantization overhead, context caching, and runtime memory.
+The table below estimates memory for weights alone,
+using parameter count × bits per weight ÷ 8.
+It assumes the same bit width for all weights.
+Allow additional space for quantization metadata, the KV cache,
+and other runtime allocations.
 
 | Parameters | 4-bit |   6-bit | 8-bit |
 |------------|------:|--------:|------:|
@@ -269,75 +228,25 @@ excluding quantization overhead, context caching, and runtime memory.
 | 32 billion | 16 GB |   24 GB | 32 GB |
 | 70 billion | 35 GB | 52.5 GB | 70 GB |
 
-#### 4-bit models
+For the same model, 4-bit weights take the least memory of these three options.
+They can make generation faster when memory bandwidth is the bottleneck,
+but the speed also depends on the inference engine and its hardware support.
+Six-bit weights offer a middle ground when your runtime supports them.
+Eight-bit weights generally preserve more of the original model's behavior
+and have twice the theoretical weight size of 4-bit weights.
 
-Pros
-
-- Significantly lower memory requirements.
-- Typically faster token generation, especially on memory-bandwidth-limited hardware like Apple Silicon.
-- Enable running models with more parameters.
-- Leave more memory available for long conversations and other applications.
-
-Cons
-
-- Greater potential for hallucinations and incorrect answers.
-- Can struggle more with complex reasoning and mathematics.
-- May introduce subtle errors in generated code.
-- Can be less reliable at following complicated instructions and producing structured output.
-
-#### 6-bit models
-
-Pros
-
-- Excellent balance between performance and accuracy.
-- Often difficult to distinguish from 8-bit models in everyday use.
-- Use approximately 25% less weight memory than 8-bit models.
-- Generally preserve most of the original model’s capabilities.
-
-Cons
-
-- Require approximately 50% more weight memory than 4-bit models.
-- Less commonly available in MLX format.
-- Speed improvements over 8-bit depend on inference engine optimizations.
-
-#### 8-bit models
-
-Pros
-
-- Minimal quality loss compared with a full-precision model.
-- Better preservation of subtle reasoning capabilities.
-- Generally more reliable for complex programming tasks.
-- Less risk of quantization-related errors.
-
-Cons
-
-- Twice the theoretical weight memory requirements of 4-bit models.
-- Typically slower token generation.
-- Less memory available for large context windows.
-- May prevent you from running larger, more capable models.
-- Larger models versus higher precision
-
-A larger 4-bit model will often outperform a smaller 8-bit model.
-
-For example, assuming comparable model families and training quality:
-
-| Model        | Weight memory | Likely capability                      |
-|--------------|--------------:|----------------------------------------|
-| 8B at 8-bit  |          8 GB | Good                                   |
-| 14B at 4-bit |          7 GB | Better                                 |
-| 32B at 4-bit |         16 GB | Significantly better                   |
-| 14B at 8-bit |         14 GB | Better precision, but fewer parameters |
-
-Increasing parameter count often provides more benefit
-than increasing quantization precision,
-although this is not universally true.
+A larger model at lower precision can be a better use of memory.
+For example, 14 billion parameters at 4 bits take about 7 GB,
+while 8 billion parameters at 8 bits take about 8 GB.
+Try both on a few representative tasks if either one fits your setup.
+Training quality and the quantization method both affect the result.
 
 ### Mixture of Experts
 
 A mixture-of-experts (MoE) model has several sub-networks called experts.
 A router decides which experts process each token at certain layers.
-The router usually picks one or two experts, and
-the layer combines their outputs using weights from the router.
+The number of selected experts depends on the model.
+The layer combines their outputs using weights from the router.
 
 For example, a layer might contain eight experts and use two per token.
 Two neighboring tokens can go to different pairs,
@@ -345,10 +254,9 @@ and the same word can be routed differently in different contexts.
 The experts learn during training and can develop different strengths,
 though those strengths rarely map neatly to labels like "coding" or "math".
 
-Some models have names containing something like "35B-A3B".
-"35B" means 35 billion total parameters are stored in the model.
-"A3B" means it is a "mixture-of-experts" (MoE) model where
-only 3 billion parameters are active when processing each token.
+A label such as `35B-A3B` usually indicates about 35 billion parameters
+and about 3 billion active per token.
+Check the model card for how the publisher counts additional components.
 
 The main benefit of an MoE model is that it can have
 many more parameters than it uses for any one token.
@@ -363,8 +271,8 @@ An inference engine runs a trained model.
 It tokenizes input prompts, loads the model weights,
 runs the model's computations on a CPU or accelerator such as a GPU,
 and uses the model's scores to select the next token.
-It typically keeps a key-value (KV) cache so the model can
-reuse earlier attention computations as it generates more tokens.
+In a Transformer, the KV cache stores attention keys and values
+from earlier tokens so the engine can reuse them during generation.
 Engines built for serving can also batch work from multiple requests
 and stream text back as it is generated.
 
@@ -409,7 +317,7 @@ Popular inference engines and libraries include the following.
   and can reuse cached work from the start of a prompt
   when several requests share the same prefix.
 
-- **TensorRT LLM** is NVIDIA's library for running and serving LLMs on its GPUs.
+- **TensorRT-LLM** is NVIDIA's library for running and serving LLMs on its GPUs.
   It supports execution across multiple GPUs for large models.
 
 - **ONNX Runtime GenAI** runs compatible ONNX model exports and
@@ -417,10 +325,9 @@ Popular inference engines and libraries include the following.
 
 ## Local Model Applications and Servers
 
-The inference engine is the component that runs the model and generates tokens.
-A local model application or server uses one or more inference engines and
-provides ways to download and manage models, chat with them,
-or connect other software through an API.
+A local model application or server uses one or more inference engines.
+Depending on the application, you can download and manage models,
+chat with them, or connect other software through an API.
 The roles can overlap within a single project.
 For example, `llama.cpp` includes both an inference engine and an HTTP server.
 
@@ -455,6 +362,9 @@ The harness decides what context to send with each request,
 which tools to make available, and whether a requested action is permitted.
 It can also save session history and summarize older messages
 as the conversation approaches the model's context limit.
+Some coding harnesses also load project guidance from files.
+For example, Codex reads `AGENTS.md` for instructions such as how to run tests.
+[Codex guide to `AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 When the model requests a tool call, the harness runs the tool
 (if the action is allowed) and sends the result back to the model.
@@ -477,12 +387,9 @@ Examples of coding agents with harnesses include the following.
   [OpenCode model configuration](https://opencode.ai/docs/models/)
 - **Pi** is a minimal terminal-based coding agent that supports multiple
   model providers and lets you add tools and workflows through extensions.
-  **Warning:** By default, Pi can edit or overwrite files and
-  run shell commands that delete them without asking for approval.
-  Its tools run with the permissions of the account that launched Pi,
-  so they can also affect files outside the project folder.
-  [Pi project site](https://pi.dev/)
-
+  By default, its file and shell tools run with the permissions of the account
+  that launched Pi and can act outside the project folder without per-call approval.
+  [Pi security documentation](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md)
 
 When a coding agent uses a local model,
 its harness sends requests to a local model server,
@@ -506,7 +413,7 @@ Before downloading one, verify that
 your inference engine supports the model architecture,
 the way it is packaged, and any quantization scheme it uses.
 
-Popular formats include:
+Common formats and packaging conventions include the following.
 
 - **Safetensors (`.safetensors`)** stores arrays of model weights.
   Hugging Face Transformers models commonly include one or more weight files,
@@ -525,14 +432,14 @@ Popular formats include:
   some multimodal models also need a separate vision projector file.
 
 - **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
-  It likely stands for Machine Learning eXplore.
-  They typically use `.safetensors` for weights
-  and include a configuration and tokenizer files.
+
+  MLX likely stands for Machine Learning eXplore.
+  These typically include `.safetensors` weight files,
+  a model configuration, and tokenizer files.
   The configuration describes how to load any MLX-quantized weights.
   To run a model through oMLX's MLX backend, look for a release built for MLX,
   such as one from `mlx-community`.
-  The `.safetensors` extension alone tells you how the tensors are stored,
-  so check the model card for runtime compatibility.
+  Check the model card for runtime compatibility.
 
 - **PyTorch checkpoints (`.bin`, `.pt`, or `.pth`)**
   typically contain a model's saved parameters.
@@ -551,34 +458,33 @@ and need an inference engine that supports the advertised method.
 
 ## Popular Models
 
-AI models can be explored and downloaded from
-[Hugging Face Hub](https://huggingface.co),
-which is a large repository of AI models,
-including LLMs that can be downloaded and run locally.
-Most are open source and free to run locally,
-and are referred to as "open weight models".
+The [Hugging Face Hub](https://huggingface.co) hosts many open-weight models,
+whose trained weights are available to download.
+Check the model card and license for usage and redistribution terms.
+Some releases also provide the code and training data information
+required by the 
+[Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition).
 
-Model IDs are comprised of a publisher name, a slash, and a model name.
-The model name encodes the number of parameters it uses (in billions)
-and other codes that reveal things like its quantization level (ex. 4bit)
-and format (ex. mtp or Splash).
+A Hugging Face model ID has the form `publisher/model-name`.
+Names often include parameter counts, quantization labels, or runtime hints.
+For example, `4bit` indicates a quantization level, and `Splash` indicates
+a build packaged for that engine.
+Check the model card and file sizes before downloading.
 
-Currently, the top open-weight models for coding tasks,
-in order from most to least performance on my computer,
-include the following:
+These are my local coding picks as of December 2026, in order of preference.
 
-- Qwen: mlx-community/Qwen4-35B-A3B-4bit
+- **Qwen 4**, from Alibaba, is my first choice on this machine.
 
-  As of December 2026, this is the best small, open model.
-  35B means the model uses 35 billion parameters.
-  A3B means 3 billion activated parameters per token.
-
-  The Qwen 4, from Alibaba, model supports SSD offload.
-  This allows storing the model's embedding table on an SSD
-  rather than in memory, which enables running on a machine
-  that otherwise would have insufficient memory.
+  Its `35B-A3B` label covers the main language model.
+  It also has an n-gram embedding table with 20 billion parameters
+  and a 2-billion-parameter multi-token prediction (MTP) component.
+  With a compatible build, oMLX can keep the large embedding table on SSD
+  to reduce memory use.
   For example, this enables the Qwen 4 8-bit model
   to run on a computer with 64 GB of memory.
+  [4-bit MLX download](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit)
+  [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+  [oMLX support and SSD offloading](https://huggingface.co/blog/qwen4#mlx)
 
   > Alibaba Group is a Chinese multinational technology company
   > and one of the largest technology companies in the world.
@@ -594,30 +500,31 @@ include the following:
   >
   > Qwen is pronounced "kwen" which rhymes with "when".
   > It is not an acronym.
+- **Inkling 2 Mini for Splash**.
+  [Splash download](https://huggingface.co/Duckets/Inkling-2-Mini-Splash)
 
-- Inkling Splash: Duckets/Inkling-2-Mini-Splash
-- Inkling 4-bit: mlx-community/Inkling-2-Mini-oQ4e-mtp 
+- **Inkling 2 Mini oQ4e** uses oMLX's mixed-precision oQ format.
+  This build includes a draft model that oMLX can use to speed up generation.
+  [oQ4e MLX download](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp)
 
-  oQ4e means the model is quantized using oMLX's oQ format,
-  uses 4-bit quantization, and is a "mixture of experts" model.
+- **Inkling 2 Mini oQ8e** also ran on my Mac, with less memory headroom and
+  slower generation in my use than the oQ4e build.
+  [oQ8e MLX download](https://huggingface.co/pjain001/Inkling-2-Mini-oQ8e)
 
-- Inkling 8-bit: pjain001/Inkling-2-Mini-oQ8e
-- DeepSeek: mlx-community/DeepSeek-R1-Distil1-Qwen-32B-4bit 
+- **DeepSeek R1 Distill Qwen 32B**.
+  [4-bit MLX download](https://huggingface.co/mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit)
 
-These models are popular, but do not fit on my computer:
+These builds exceeded the memory budget of my setup.
 
-- Gemma: mlx-community/gemma-4-31B-it-qat-4bit 
-- GLM: mlx-community/GLM-4.7-Flash-6bit 
-- Kimi: mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit
+- [Gemma 4 31B QAT in 4-bit MLX](https://huggingface.co/mlx-community/gemma-4-31B-it-qat-4bit)
+- [GLM 4.7 Flash in 6-bit MLX](https://huggingface.co/mlx-community/GLM-4.7-Flash-6bit)
+- [Kimi Linear 48B A3B Instruct in 5-bit MLX](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-5bit)
 
-On a Mac with an M5 processor and 48 GB of memory,
-the recommended models to try are Qwen 4 4-bit and Inkling 2 Mini 8-bit.
-
-There are many accounts that contribute models to Hugging Face.
-Trusted original model accounts include deepseek-ai (DeepSeek),
-google (Gemma), openai (GPT-OSS), moonshotai (Kimi), and Qwen.
-Trusted publishers of quantized models include
-bartowski, lmstudio-community, mlx-community, and unsloth.
+Many model publishers contribute to the Hugging Face Hub.
+Trusted publishers of original model builds include
+`deepseek-ai`, `google`, `openai`, `moonshotai`, and `Qwen`.
+Trusted publishers of quantized builds include `bartowski`,
+`lmstudio-community`, `mlx-community`, and `unsloth`.
 
 ## My Recommendation
 
