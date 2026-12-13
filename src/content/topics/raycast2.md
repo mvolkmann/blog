@@ -1162,18 +1162,7 @@ The "Manage Widgets" command opens a dialog where up to four widgets
 can be dragged to a new row to be displayed below the root search input.
 Widgets in the row can be dragged left or right to reorder them.
 
-By default, the widgets are automatically sized to occupy
-equal portions of the entire width of the Raycast window.
-To change the size of a widget relative to the others,
-press the left and right arrow keys to move focus to it
-and then press cmd-plus or cmd-minus.
-
 To remove a widget, drag it out of the widget row.
-
-The widgets only appear in the root search and
-only when nothing has been entered in the search input yet.
-
-Clicking some widgets displays additional information or opens a related app.
 
 Currently the provided widgets include:
 
@@ -1223,6 +1212,37 @@ Currently the provided widgets include:
 - Weather: displays weather forecast for today in the current location
 
   Click the widget to open the Apple Weather app.
+
+If any installed extensions provide widgets,
+those will also appear in the "Manage Widgets" window.
+
+Widgets only appear in the root search and
+only when nothing has been entered in the search input yet.
+
+By default, the widgets are automatically sized to occupy
+equal portions of the entire width of the Raycast window.
+To change the size of a widget relative to the others,
+press the left and right arrow keys to move focus to it
+and then press cmd-plus or cmd-minus.
+
+Use the arrow keys to navigate to a widget.
+In compact mode, press the down arrow key to
+move from the text input down to the first widget.
+In expanded mode, press the up arrow key to
+move from the first displayed item up to the first widget.
+
+Clicking some widgets activates their default action.
+
+Once a widget is focused:
+
+- Press the return key to activate the widget default action.
+- Press cmd-k to see a menu of other actions.
+- If there are 2 or 3 widgets displayed,
+  press cmd-plus and cmd-minus to change the widget width.
+- Press cmd-option-leftArrow and cmd-option-rightArrow
+  to change the widget position within the row.
+- Press cmd-shift-downArrow and cmd-shift-upArrow
+  to move through scrollable items in the widget.
 
 For more detail on using widgets in Raycast,
 see [Widgets](https://manual.raycast.com/widgets).
@@ -1480,6 +1500,7 @@ More extensions to consider:
 
 For detail on writing your own extensions, see
 [Extensions Guidelines](https://manual.raycast.com/extensions-guidelines).
+AI tools can be used to create extensions, and even widgets they provide.
 
 ## Comparing to macOS Spotlight
 
