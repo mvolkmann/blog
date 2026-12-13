@@ -201,6 +201,11 @@ The majority of the data in a model file is weights, but they can also include
 metadata about versioning and training, and configuration that
 describes the architecture, settings, and generation defaults.
 
+Model files can be quite large.
+A good goal is to select models that
+fit within half the total memory in your computer.
+But it's possible to use models that are larger than this.
+
 Each weight is a floating point number that can be positive or negative.
 Most weight values are between -0.2 and 0.2, but they can have any value.
 Large values are referred to as outliers.
