@@ -43,6 +43,100 @@ On a PC with a discrete GPU, check both available system RAM and GPU memory.
 
 ![local LLM ecosystem](/blog/assets/local-llm-ecosystem.png "local LLM ecosystem")
 
+## Steering Generation
+
+### Prompts and Examples
+
+The prompt becomes part of the context the model uses to score each next token.
+State the task, provide the input, and describe the output you want.
+You can include examples of inputs paired with desired outputs
+to show the model how to apply a rule or follow a format.
+This is called "few-shot prompting" and
+requires no changes to the model's weights.
+
+For example, this prompt shows how to label a help desk message.
+
+```text
+Classify the final message as billing, technical, or other.
+Reply with one label.
+
+Message: I was charged twice.
+Label: billing
+
+Message: What are your support hours?
+Label: other
+
+Message: The app crashes when I sign in.
+Label:
+```
+
+The examples show the format and
+makes a one-word reply like `technical` more likely.
+
+### Temperature and Top-p
+
+When the engine samples a next token, generation settings
+control how it uses the model's scores.
+
+- **Temperature** changes the spread of probabilities.
+  Lower values give higher-scoring tokens more of the probability.
+  Higher values flatten the distribution,
+  giving lower-scoring tokens more of a chance.
+
+- **Top-p** (also called nucleus sampling) limits which tokens can be sampled.
+  The engine ranks tokens by probability and keeps just enough of
+  the most likely tokens to reach the cumulative threshold.
+  For example, if the two most likely tokens have probabilities of 55% and 30%,
+  `top_p: 0.8` keeps those two because their combined probability is 85%.
+
+If your app or API exposes these settings,
+start with its defaults and change one at a time.
+Try lowering temperature for more consistent labels
+or raising it for more varied wording when brainstorming.
+
+### Schema-Constrained JSON
+
+If another program will read the response,
+use a structured-output option that accepts a JSON Schema.
+A prompt asking for JSON guides the model,
+and a plain JSON mode can enforce JSON syntax.
+A schema adds rules for the fields, their types, and allowed values.
+With constrained decoding, the engine filters out tokens
+that would make the response impossible to complete under those rules.
+
+For example, send this request body to
+a local server's `POST /api/chat` endpoint.
+Set `model` to a model you have installed and pass the schema in `format`.
+
+```json
+{
+  "model": "gpt-oss",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Classify this help desk message as billing, technical, or other: The app crashes when I sign in. Put the category in label."
+    }
+  ],
+  "stream": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "label": { "type": "string", "enum": ["billing", "technical", "other"] }
+    },
+    "required": ["label"],
+    "additionalProperties": false
+  }
+}
+```
+
+The response's `message.content` contains JSON text
+such as `{"label":"technical"}`.
+Parse and validate it before using it,
+and handle requests that fail or end early.
+The schema checks the shape and allowed values.
+Your application still needs to check that
+the chosen label makes sense for the input.
+
 ## Commercial LLMs
 
 Commercial model APIs generally bill for usage.
