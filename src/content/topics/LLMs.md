@@ -71,7 +71,7 @@ Label:
 ```
 
 The examples show the format and
-makes a one-word reply like `technical` more likely.
+make a one-word reply like `technical` more likely.
 
 ### Temperature and Top-p
 
@@ -363,7 +363,7 @@ Moving less data can speed up long prompts.
 
 As a Transformer processes a prompt and generates a response,
 the inference engine saves each attention layer's keys and values in a KV cache.
-For each new token, the engine computes that token's keys and values,
+For each new token, the engine computes that token's keys and values
 and appends them to the cache.
 Attention can then read the earlier entries directly,
 saving computation at the cost of memory
@@ -721,7 +721,7 @@ These are my local coding picks as of December 2026, in order of preference.
   > Although originally known for e-commerce, it has become
   > a major player in cloud computing and artificial intelligence.
   >
-  > Alibaba's original "Qwen Technical Report"⁠ explains that
+  > Alibaba's original "Qwen Technical Report" explains that
   > Qwen is a shortened form of Qianwen,
   > meaning "thousands of prompts".
   >
@@ -776,7 +776,7 @@ Keep the hardware and runtime the same when comparing quantizations.
 If the builds require different runtimes, treat the results as a comparison
 of the two setups. Repeat each task a few times, since answers and timings
 can vary. Record how often the model completes the task correctly and
-whether you had to step in with followup prompts.
+whether you had to step in with follow-up prompts.
 
 Measure these on the same machine under similar conditions.
 
@@ -799,10 +799,10 @@ check test results and tool logs directly.
 Use the results to choose a build that completes your tasks reliably
 within your hardware's memory budget.
 
-## My Recommendation
+## Recommendation
 
-For a MacBook Pro with an M5 Pro processor and 48 GB of unified memory,
-and using oMLX, the following strategy is recommended:
+The following quantization settings are recommended when using oMLX
+on a MacBook Pro with an M5 Pro processor and 48 GB of unified memory.
 
 | Use case                           | Preferred quantization |
 |------------------------------------|------------------------|
