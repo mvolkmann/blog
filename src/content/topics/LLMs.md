@@ -246,19 +246,73 @@ Training quality and the quantization method both affect the result.
 
 ### Attention
 
-TODO: Describe how attention improves LLM processing performance and how it is implemented.
+Self-attention lets a Transformer use relevant context when processing a token.
+For example, it can connect a pronoun to a name several sentences earlier.
+
+An attention layer derives three vectors from each token's representation.
+It compares the current token's query
+with the keys of that token and earlier tokens,
+then uses the resulting scores to blend their values.
+The blend carries information from those tokens
+into the current token's representation.
+
+With full attention, doubling the prompt length roughly
+quadruples the number of token pairs scored during prompt processing.
+An implementation such as FlashAttention processes those scores
+in blocks in fast on-chip memory, avoiding the need
+to store the full score matrix in GPU main memory.
+Moving less data can speed up long prompts.
 
 ### Caching
 
-TODO: Describe how caching improves LLM processing performance and how it is implemented.
+As a Transformer processes a prompt and generates a response,
+the inference engine saves each attention layer's keys and values in a KV cache.
+For each new token, the engine computes that token's keys and values,
+and appends them to the cache.
+Attention can then read the earlier entries directly,
+saving computation at the cost of memory
+that generally grows with the number of tokens.
 
-### Neuro-Accelerators
+Prefix caching lets an engine reuse those entries across requests.
+For example, if you ask several questions about the same document
+and each prompt starts with the same document tokens,
+the engine can reuse the cached entries for the shared beginning
+and process only the rest of the prompt.
+This can shorten the wait for the first response token.
 
-TODO: Describe how neuro-accelerators improve LLM processing performance and how it is implemented.
+### Neural Accelerators
+
+Neural accelerators are hardware designed to
+speed up operations used by neural networks.
+LLM inference relies heavily on matrix multiplication,
+which consists of many multiply-and-add operations.
+Hardware such as Google's Tensor Processing Units (TPUs)
+uses arrays of arithmetic units to
+perform many of these operations in parallel
+and pass intermediate results directly between units.
+
+The inference engine needs a backend that can send work to the hardware.
+On Apple Silicon, for example, MLX can run model operations on the GPU,
+which shares unified memory with the CPU.
+The speedup depends on both how quickly the hardware can do the calculations
+and how quickly it can read the weights and attention cache.
 
 ### Multi-Token Prediction (MTP)
 
-TODO: Describe how MTP improves LLM processing performance and how it is implemented.
+Multi-token prediction trains a model to
+predict tokens beyond the immediate next token.
+One implementation adds a small module that
+uses the main model's internal representation and
+the next token to predict the token after that.
+A model can use additional modules to predict farther ahead.
+
+During inference, a compatible engine can use the MTP module to
+draft tokens and have the main model check several candidates in a single pass.
+The engine accepts candidates in order until one is rejected,
+then resumes from the main model's prediction at that position.
+This is a form of speculative decoding.
+When enough candidates are accepted, the engine can
+generate more tokens per pass through the main model.
 
 ### Mixture of Experts
 
