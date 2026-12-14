@@ -12,11 +12,27 @@ designed to replace the built-in Apple capture tools
 with a faster, more feature-rich workflow.
 All its features can be accessed from the Mac menu bar.
 
+There are two plans, Basic ($35 one-time purchase) and Pro ($10/month).
+Both plans include all the Mac app features.
+The Basic plan provides one year of updates,
+whereas the Pro plan provides continuous app updates.
+The Basic plan provides 1 GB of cloud storage,
+whereas the Pro plan provides unlimited cloud storage.
+The Pro plan also adds advanced cloud features.
+
 ## Screen Capture
 
 CleanShot X provides many options for capturing part of the screen
 and saving the capture as an image or copying it to the clipboard.
 The image format defaults to PNG but can be configured.
+
+The following menubar options provide different ways to capture the screen.
+
+1. All-In-One
+
+   This opens a toolbar for switching between capture modes.
+   You can set exact dimensions for a screenshot,
+   lock the aspect ratio, and reuse your last selection.
 
 1. Capture Area
 
@@ -27,6 +43,10 @@ The image format defaults to PNG but can be configured.
 
    With this option, the cursor turns into a camera,
    and you click the window to capture.
+   You can capture the window with a background
+   or make it transparent, with or without a shadow.
+   You can also change or remove the background after capture
+   in the Annotate tool.
 
 1. Capture Fullscreen
 
@@ -39,8 +59,10 @@ The image format defaults to PNG but can be configured.
 
 1. Scrolling Capture
 
-   This option captures a scrollable area that can be larger than its window.
-   There are four steps:
+   This option captures content that
+   extends beyond the visible area of a window
+   and supports both vertical and horizontal scrolling.
+   There are four steps for a vertical capture:
 
    1. Drag to specify the area to be captured, making sure to include
       the bottom where more content will scroll into view.
@@ -48,11 +70,14 @@ The image format defaults to PNG but can be configured.
    1. Scroll downward through the content or click the "Auto-Scroll" button.
    1. Click the "Done" button.
 
+   For a horizontal capture, scroll sideways through the content.
+
 1. Capture Text (OCR)
 
    With this option, you drag out a rectangle around the text to be captured.
    CleanShot X copies the text to the clipboard
    so you can paste it anywhere that accepts text.
+   You can also use this tool to read a QR code by selecting the area around it.
 
 1. Capture Previous Area
 
@@ -170,6 +195,12 @@ The lock button prevents the highlight you've drawn from being selected.
 This allows you to apply multiple highlights over the same area
 without accidentally selecting or moving the existing ones.
 
+The Annotate tool can also crop, resize, rotate, and flip images.
+To combine images, drag another image into the Annotate window
+and position it on the canvas.
+Save the result as a `.cleanshot` project file if you want to
+reopen it and revise individual annotations later.
+
 The "Add background" button is a toggle.
 When selected, a left nav opens, as shown in the screenshot above.
 When deselected, the left nav disappears.
@@ -255,8 +286,21 @@ hover over "Open With...", and select "CleanShot X".
 CleanShot Cloud provides cloud storage for your assets,
 which can be images and screen recordings.
 It provides an easy way to share assets with others.
-1 GB of space is provided with a paid Basic license.
-A paid Pro plan includes unlimited storage.
+1 GB of space is provided with a Basic plan,
+and it is unlimited with a Pro plan.
+
+Both Basic and Pro support comments on shared captures and video transcription.
+Shared recordings can display captions and a searchable transcript.
+You can also search your uploads by
+transcript text, screenshot content, or tags.
+
+Pro plans also provide:
+
+- A custom domain and branding for shared captures.
+- File access controls, password protection, and expiration for shared links.
+- Team management with centralized access controls, single sign-on (SSO),
+  and automated user provisioning using
+  System for Cross-domain Identity Management (SCIM).
 
 To see your "CleanShot Cloud" page, browse to https://cleanshot.com,
 click "Log in", and enter your credentials.
