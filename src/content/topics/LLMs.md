@@ -607,6 +607,48 @@ Trusted publishers of original model builds include
 Trusted publishers of quantized builds include `bartowski`,
 `lmstudio-community`, `mlx-community`, and `unsloth`.
 
+## Model Evaluation and Limitations
+
+Use benchmark scores to narrow your choices,
+then compare models on tasks you actually do.
+For example, to compare 4-bit and 8-bit builds of the same model,
+give each build the same three coding tasks.
+
+| Task                                              | How to check the result                                                                                      |
+|---------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| Fix a bug with a failing test                     | Run the test and the rest of the suite yourself. Check that the patch addresses the cause.                   |
+| Explain how a feature works across several files  | Check that the files and symbols exist and that the explanation follows the actual code path.                |
+| Use a tool to find a setting and report its value | Check that the model called the right tool with valid arguments and that the answer matches the tool result. |
+
+Start each run with a fresh conversation and the same project state.
+Use the same prompt, context limit, generation settings, and tools.
+Keep the hardware and runtime the same when comparing quantizations.
+If the builds require different runtimes, treat the results as a comparison
+of the two setups. Repeat each task a few times, since answers and timings
+can vary. Record how often the model completes the task correctly and
+whether you had to step in with followup prompts.
+
+Measure these on the same machine under similar conditions.
+
+- **Time to first token** measures how long you wait from sending the request
+  until the first output token arrives. Note whether the model was already
+  loaded and whether the server reused cached prompt processing.
+- **Generation speed** measures how many tokens the engine generates per
+  second once it starts producing output. For a multi-step agent task,
+  also record the total time, including tool calls.
+- **Peak memory use** shows how much memory the setup needs during the run.
+  Include a prompt as long as one you use in practice to account for the KV
+  cache. On a Mac, also watch system memory pressure and swap use.
+
+Models can confidently invent facts, API names, and file paths.
+This is called hallucination.
+They can also claim a test passed, misread a tool result,
+or overlook a detail in a long prompt that fits within the context window.
+Verify factual claims against the source and
+check test results and tool logs directly.
+Use the results to choose a build that completes your tasks reliably
+within your hardware's memory budget.
+
 ## My Recommendation
 
 For a MacBook Pro with an M5 Pro processor and 48 GB of unified memory,
