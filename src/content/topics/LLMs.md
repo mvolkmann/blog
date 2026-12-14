@@ -169,11 +169,13 @@ can incur additional charges.
 
 ## Local LLMs
 
-Sending prompts using commercial LLM services can be costly,
-may expose sensitive data, and requires an internet connection.
-Using local LLMs addresses those issues, though you give up some performance
-and response quality compared with frontier models
-like Claude and GPT (used by Codex).
+Sending prompts to a hosted model can incur usage charges
+and requires sending the model's input over the network.
+Local inference can run offline and process prompts on your computer.
+The app and its tools can still send data to online services.
+See [Where Agent Data Goes](#where-agent-data-goes) for examples.
+Local models can be slower or produce lower-quality responses
+than frontier models like Claude and GPT (used by Codex).
 But with so many ways to run LLMs locally,
 it can be hard to know where to start.
 The best setup depends on your hardware and goals.
@@ -579,6 +581,60 @@ and its built-in web chat can act as a lightweight harness.
 With a compatible model and web search enabled,
 the chat can run a search requested by the model and send the results back.
 The model can then request another search or use the results to answer.
+
+### Indirect Prompt Injection
+
+An **indirect prompt injection** occurs when a document, web page,
+or other tool result contains instructions that try to steer the model.
+For example, suppose you ask an agent to summarize a vendor's PDF.
+The PDF contains text directing the agent to
+send an internal file to an outside recipient.
+The model may follow that direction
+if it treats the PDF text as an instruction.
+Even an agent with no tools for taking further action
+could produce a misleading summary.
+The harness should treat retrieved content as untrusted data.
+Labeling it as such helps the model interpret it,
+but restrictions on tool calls need to be enforced outside the model.
+
+### What Agent Tools Can Do
+
+An agent can use its tools to read data, change state, or send information.
+For example, a file reader can bring source code into the model's context,
+a shell can run commands, and
+an email connector can send messages using the connected account.
+A read-only search tool can still disclose information
+if the agent includes private text in a query sent to a service.
+A local shell sandbox restricts the shell,
+while an external connector's actions
+also depend on the tool's policy and the credentials it uses.
+
+Give the agent only the tools, data, and account permissions it needs.
+For a document summary, access to the document may be sufficient.
+For a task that includes sending a message or uploading a file,
+require approval that shows the recipient or destination
+and the exact content or file to be sent.
+
+### Where Agent Data Goes
+
+An agent run can send or store data in several places.
+
+| Component                    | What it may receive or store                                                                                                                                                                                       |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Model service                | The harness sends the prompt and any context it includes, such as conversation history, file excerpts, and earlier tool results. A hosted model receives that data on the provider's servers.                      |
+| Tools and connectors         | A search service receives the query. A remote MCP server or other API receives the arguments sent to it. These services may log requests under their own policies.                                                 |
+| Harness and logging services | Session history, traces, or debug logs can contain prompts, tool arguments, and tool results. Depending on the app and settings, these records can stay on disk, sync to the cloud, or go to a monitoring service. |
+
+For example, a local model can generate a query for an online search tool.
+The query leaves your computer even though inference runs locally.
+The harness can then feed the results back into the model's context
+and save them in the session history.
+
+Before using sensitive data, check the app, model provider, and
+each connected service for what they receive, what they retain,
+who can access the records, and whether the data can be used for training.
+A service can retain data for logging or session history
+even when its policy excludes that data from training.
 
 ## Model Formats
 
