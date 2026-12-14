@@ -206,6 +206,8 @@ The name of each model typically indicates the number of parameters it uses.
 For example, 35B means the model has around 36 billion parameters,
 the vast majority of which are weights.
 
+## Improvement Strategies
+
 ### Quantization
 
 Weight quantization represents learned weights with fewer bits,
@@ -241,6 +243,22 @@ For example, 14 billion parameters at 4 bits take about 7 GB,
 while 8 billion parameters at 8 bits take about 8 GB.
 Try both on a few representative tasks if either one fits your setup.
 Training quality and the quantization method both affect the result.
+
+### Attention
+
+TODO: Describe how attention improves LLM processing performance and how it is implemented.
+
+### Caching
+
+TODO: Describe how caching improves LLM processing performance and how it is implemented.
+
+### Neuro-Accelerators
+
+TODO: Describe how neuro-accelerators improve LLM processing performance and how it is implemented.
+
+### Multi-Token Prediction (MTP)
+
+TODO: Describe how MTP improves LLM processing performance and how it is implemented.
 
 ### Mixture of Experts
 
