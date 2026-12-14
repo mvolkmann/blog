@@ -12,7 +12,7 @@ designed to replace the built-in Apple capture tools
 with a faster, more feature-rich workflow.
 All its features can be accessed from the Mac menu bar.
 
-There are two plans, Basic ($35 one-time purchase) and Pro ($10/month).
+There are two plans: Basic (a $35 one-time purchase) and Pro ($10/month).
 Both plans include all the Mac app features.
 The Basic plan provides one year of updates,
 whereas the Pro plan provides continuous app updates.
@@ -26,7 +26,7 @@ CleanShot X provides many options for capturing part of the screen
 and saving the capture as an image or copying it to the clipboard.
 The image format defaults to PNG but can be configured.
 
-The following menubar options provide different ways to capture the screen.
+The following menu bar options provide different ways to capture the screen.
 
 1. All-In-One
 
@@ -52,8 +52,8 @@ The following menubar options provide different ways to capture the screen.
 
    With this option, the entire screen containing the mouse pointer is captured
    without any additional action on your part.
-   When this option is selected from the menu bar,
-   it always captures the screen containing the menu bar.
+   When you select this option, CleanShot X always
+   captures the screen containing the menu bar.
    To capture another screen, move the mouse pointer to it
    and press the shortcut for this option, which is cmd-shift-3.
 
@@ -286,8 +286,8 @@ hover over "Open With...", and select "CleanShot X".
 CleanShot Cloud provides cloud storage for your assets,
 which can be images and screen recordings.
 It provides an easy way to share assets with others.
-1 GB of space is provided with a Basic plan,
-and it is unlimited with a Pro plan.
+The Basic plan includes 1 GB of space,
+and the Pro plan includes unlimited space.
 
 Both Basic and Pro support comments on shared captures and video transcription.
 Shared recordings can display captions and a searchable transcript.
@@ -299,7 +299,7 @@ Pro plans also provide:
 - A custom domain and branding for shared captures.
 - File access controls, password protection, and expiration for shared links.
 - Team management with centralized access controls, single sign-on (SSO),
-  and automated user provisioning using
+  and automated user provisioning using the
   System for Cross-domain Identity Management (SCIM).
 
 To see your "CleanShot Cloud" page, browse to https://cleanshot.com,
@@ -386,13 +386,13 @@ Editing options include:
 
 - hide/show cursor
 - change cursor size, style, and motion (Natural or Smooth)
-- mouse click press effects
+- add a press effect to mouse clicks
 
-  This makes the mouse cursor briefly shrink when you click
+  The effect makes the mouse cursor briefly shrink when you click
   and then return to its normal size, creating a visual impression
   of the cursor physically pressing into the screen.
 
-- mouse click ripple animations
+- add a ripple animation to mouse clicks
 
   A colored circle radiates outward from the click location,
   providing a more noticeable visual indication.
