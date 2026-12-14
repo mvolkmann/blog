@@ -259,6 +259,13 @@ A label such as `35B-A3B` usually indicates about 35 billion parameters
 and about 3 billion active per token.
 Check the model card for how the publisher counts additional components.
 
+> The Hugging Face website (https://huggingface.co/) hosts models
+> and provides documentation on them.
+> Each model page has a "Model card" tab that describes it in detail.
+> There is also a "Files and version" tab that
+> enables downloading files associated with the model and
+> a "Community" tab where users of the model leave comments about it.
+
 The main benefit of an MoE model is that it can have
 many more parameters than it uses for any one token.
 This gives it more capacity while keeping per-token computation
