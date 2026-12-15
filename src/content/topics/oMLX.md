@@ -11,6 +11,7 @@ is an open-source inference server that runs AI models locally.
 There's no official explanation of the name as an acronym,
 but the "o" likely stands for "optimized" or "open",
 and "MLX" likely stands for "Machine Learning eXplore".
+The bird in the oMLX logo is a stylized penguin.
 
 oMLX uses Apple's open source MLX array framework
 that is designed for machine learning on Apple Silicon.
@@ -364,6 +365,11 @@ running them together gives you both.
 To configure this, see my Splash blog page.
 
 ## VS Code
+
+### Without Using an Extension
+
+You should probably skip this section and
+see the next section titled "oMLX Copilot Chat extension".
 
 Use VS Code's "Custom Endpoint" provider to send chat requests to the local
 oMLX server. You can start the Homebrew-managed server with `omlx start` from
