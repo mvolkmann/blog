@@ -86,9 +86,6 @@ Options passed to the `omlx serve` command take precedence.
 | Temperature                  | Start with the model's defaults.                                                                                                                        |
 | Top P                        | Start with the model's defaults.                                                                                                                        |
 
-Since 8000 is a commonly used port by other servers,
-I changed the port to 1234.
-
 oMLX uses this default model when an API request omits the model field.
 You can also assign a model alias for clients that need a stable name.
 Check `GET /v1/models` for the ID the server advertises.
@@ -446,13 +443,14 @@ After installing this extension, follow these steps to configure it:
 - Open the command palette and run "Chat: Manage Language Models".
 - For each model listed under oMLX, click its eyeball icon
   to toggle whether it should be available as a chat option.
+  Disable any DFlash models because those aren't usable on their own.
 - Open the Chat tab.
 - Click the current model name below the chat input.
 - In the dialog that appears, click the oMLX icon (two stars).
 - Select an oMLX model to use.
 - Click the "New Session" button in the upper-right.
 - In the input with the misleading placeholder "Chat with Copilot",
-  enter a chat prompt and press the return key.
+  enter a chat prompt (like "What is 2 + 2?") and press the return key.
 
 The default endpoint is http://127.0.0.1:8000/v1.
 If you configured oMLX to use a port other than 8000 (such as 1234),
