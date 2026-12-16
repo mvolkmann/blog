@@ -51,6 +51,9 @@ Start a standalone Splash server in a terminal.
 splash serve --model mlx-community/Qwen4-35B-A3B-4bit
 ```
 
+This listens on port 8000 by default, which is the same port used by oMLX.
+To use a different port, add `--port {number}` to the `splash` command.
+
 Another option is `Duckets/Inkling-2-Mini-Splash`. In my testing,
 the Qwen4 checkpoint above generated tokens faster.
 

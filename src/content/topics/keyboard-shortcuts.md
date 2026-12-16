@@ -26,6 +26,15 @@ on the current screen.
 | top window on top and next window on bottom | fn-ctrl-space-upArrow    |
 | top window on bottom and next window on top | fn-ctrl-space-downArrow  |
 
+## Safari
+
+| Action                    | Shortcut              |
+|---------------------------|-----------------------|
+| Next tab group            | cmd-option-downArrow  |
+| Previous tab group        | cmd-option-upArrow    |
+| Next tab within group     | cmd-option-rightArrow |
+| Previous tab within group | cmd-option-leftArrow  |
+
 ## Raycast
 
 All the hotkeys I selected for the window management commands
@@ -127,3 +136,9 @@ I set the shortcut key for handy to be F5, which is the microphone key.
 | Capture Area       | cmd-shift-4 |
 | All-In-One         | cmd-shift-5 |
 | Capture Text (OCR) | rightCmd-o  |
+
+## VS Code
+
+| Action                       | Shortcut     |
+|------------------------------|--------------|
+| Toggle Codex sidebar display | cmd-option-b |

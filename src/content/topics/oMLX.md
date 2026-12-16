@@ -449,6 +449,7 @@ After installing this extension, follow these steps to configure it:
 - In the dialog that appears, click the oMLX icon (two stars).
 - Select an oMLX model to use.
 - Click the "New Session" button in the upper-right.
+  TODO: I DON'T SEE THIS!
 - In the input with the misleading placeholder "Chat with Copilot",
   enter a chat prompt (like "What is 2 + 2?") and press the return key.
 

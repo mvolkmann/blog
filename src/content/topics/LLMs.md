@@ -659,7 +659,7 @@ Common formats and packaging conventions include the following.
   and supports both floating-point weights
   and quantized variants such as `Q4_K_M`.
   Large releases can be split across files, and
-  some multimodal models also need a separate vision projector file.
+  some multi-modal models also need a separate vision projector file.
 
 - **MLX model packages** are built for Apple's MLX framework on Apple Silicon.
 
