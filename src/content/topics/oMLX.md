@@ -326,8 +326,41 @@ consider configuring tools to:
 - inspect database schemas and execute SQL queries
   (see database-specific MCP servers)
 
-My `~/.omlx/mcp.json` file configures the following MCP tools:
-chrome-devtools, context7, playwright, serena, server-filesystem, and web-search.
+My `~/.omlx/mcp.json` file, shown below, configures the following MCP tools:
+chrome-devtools, context7, server-filesystem, and web-search.
+
+```json
+{
+  "servers": {
+    "chrome-devtools": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "context7": {
+      "transport": "streamable-http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "filesystem": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/mark/tmp"
+      ],
+      "timeout": 60
+    },
+    "web-search": {
+      "transport": "streamable-http",
+      "url": "https://mcp.exa.ai/mcp?tools=web_search_exa"
+    }
+  }
+}
+```
 
 Changes to this file only take effect after the oMLX server is restarted.
 
