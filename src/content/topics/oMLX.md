@@ -239,7 +239,8 @@ It will remain enabled until that button is clicked.
 ## File System Access
 
 The server-filesystem MCP tool enables local LLMs to
-interact with files and directories on your computer.
+interact with files and directories on your computer
+without asking for permission.
 It is implemented using Node.js, so that must be installed.
 To enable it in oMLX, create the file `$HOME/.omlx/mcp.json`
 containing the following:
