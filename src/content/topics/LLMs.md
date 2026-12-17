@@ -26,7 +26,8 @@ The input to a request can include any of the following.
 - The chat history the application supplies
 - Instructions that govern the assistant's behavior
 - Content from attached files, including media the model supports
-- Tool definitions, including those provided through the Model Context Protocol (MCP)
+- Tool definitions, including those provided through
+  the Model Context Protocol (MCP)
 - Previous tool requests and their results
 - Retrieved documents or saved information from earlier conversations
 
