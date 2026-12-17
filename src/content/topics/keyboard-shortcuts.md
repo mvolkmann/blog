@@ -12,7 +12,7 @@ This is summary of the keyboard shortcuts I use most often.
 |----------------------|----------|
 | Show Control Center  | fn-c     |
 | Show Notifications   | fn-n     |
-| Pick Emoji or Symbol | fn       |
+| Pick Emoji or Symbol | fn-e     |
 
 The fn key is also referred to as the globe key.
 
