@@ -282,4 +282,8 @@ table th {
     --table-cell-bg-color: #0047ab;
     --table-header-bg-color: var(--accent-color);
   }
+
+  body > header > h1 {
+    color: yellow;
+  }
 }
