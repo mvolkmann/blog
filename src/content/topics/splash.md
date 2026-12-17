@@ -8,7 +8,7 @@ layout: topic-layout.njk
 
 [Splash](https://inco.ai/blog/splash/) is an
 open-source inference engine for Apple silicon.
-It uses DFlash2 speculative decoding (requires additional models)
+It uses DFlash2 speculative decoding (which requires additional models)
 and model-specific Metal kernels to speed up token generation.
 Splash requires an M3 or newer and macOS 26.4 or later.
 
@@ -61,8 +61,9 @@ On the first run, Splash downloads the model and its draft.
 Depending on the model size, this could take around a half hour to complete.
 
 Later runs reuse the downloaded files.
-Wait for `Ready` after warmup (takes ~ 10 seconds),
-and leave the terminal open while using Splash.
+Wait for the server to print `Ready`.
+Warmup takes around 10 seconds.
+Leave the terminal open while using Splash.
 Press Ctrl+C in that terminal to stop the server.
 
 ## Configuring
@@ -116,7 +117,7 @@ You can also omit `model` to use the currently served model.
 ## Using Splash with oMLX
 
 oMLX can use Splash as an external engine for a model in its model list.
-This can provide better performance than using either on their own.
+This setup can be faster than running either engine on its own.
 NOTE: oMLX 0.8.6 and above may be faster than Splash.
 oMLX starts its own `splash serve` process on a free local port
 when it loads the model.
@@ -146,7 +147,7 @@ You can then send chat and API requests to oMLX, which forwards them to Splash.
 ## Web Search
 
 Splash returns tool calls for the client to execute.
-In oMLX dashboard chat, select the model configured above,
+In the oMLX dashboard chat, select the model configured above,
 open the **+** menu below the chat input, and enable **Web search**.
 Send a prompt that needs current information.
 
@@ -158,7 +159,7 @@ Send a prompt that needs current information.
 After configuring Splash as an external engine,
 set up the `server-filesystem` MCP server in oMLX
 and use the oMLX dashboard chat.
-See the "Writing Files" section in the oMLX blog page.
+See the "Writing Files" section on the oMLX blog page.
 [oMLX file-writing setup](/blog/oMLX/#writing-files)
 
 ## VS Code
