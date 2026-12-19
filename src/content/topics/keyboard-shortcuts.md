@@ -45,8 +45,9 @@ begin with cmd-shift.
 | First Half           | cmd-shift-l          |
 | Last Half            | cmd-shift-r          |
 | First Fourth         | cmd-shift-leftArrow  |
-| Center Fourth        | cmd-shift-c          |
+| Center Half          | cmd-shift-c          |
 | Last Fourth          | cmd-shift-rightArrow |
+| Center Third         | cmd-shift-t          |
 | Maximize             | cmd-shift-m          |
 | Move to Next Display | cmd-shift-n          |
 
