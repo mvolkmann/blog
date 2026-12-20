@@ -37,21 +37,23 @@ on the current screen.
 
 ## Raycast
 
-All the hotkeys I selected for the window management commands
+All the hotkeys and aliases I selected for the window management commands
 begin with cmd-shift.
 
-| Command              | Hotkey               |
-|----------------------|----------------------|
-| First Half           | cmd-shift-l          |
-| Last Half            | cmd-shift-r          |
-| First Fourth         | cmd-shift-leftArrow  |
-| Center Half          | cmd-shift-c          |
-| Last Fourth          | cmd-shift-rightArrow |
-| Center Third         | cmd-shift-t          |
-| Maximize             | cmd-shift-m          |
-| Move to Next Display | cmd-shift-n          |
+| Command              | Hotkey               | Alias |
+|----------------------|----------------------|-------|
+| Left Half            | cmd-shift-l          | lh    |
+| Right Half           | cmd-shift-r          | rh    |
+| First Fourth         | cmd-shift-leftArrow  | ff    |
+| Center Half          | cmd-shift-c          | ch    |
+| Last Fourth          | cmd-shift-rightArrow | lf    |
+| First Third          | cmd-shift-, (< key)  | ft    |
+| Center Third         | cmd-shift-/          | ct    |
+| Last Third           | cmd-shift-. (> key)  | lt    |
+| Maximize             | cmd-shift-m          | max   |
+| Move to Next Display | cmd-shift-n          | nd    |
 
-These are the hotkeys I assigned to other Raycast commands.
+These are the hotkeys and aliases I assigned to other Raycast commands.
 I have the right command key mapped to be the hyper key,
 which simulates pressing cmd-ctrl-option-shift all together.
 
