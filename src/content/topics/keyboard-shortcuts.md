@@ -38,7 +38,8 @@ on the current screen.
 ## Raycast
 
 All the hotkeys and aliases I selected for the window management commands
-begin with cmd-shift.
+begin with cmd-shift. You can also open the Raycast root search and
+enter "half", "third", or "fourth" to quickly find most of these commands.
 
 | Command              | Hotkey               | Alias |
 |----------------------|----------------------|-------|

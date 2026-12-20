@@ -1,0 +1,336 @@
+---
+navigation:
+  key: OpenCode
+layout: topic-layout.njk
+---
+
+## Overview
+
+[OpenCode](https://opencode.ai/) is an open-source AI coding agent
+with terminal, desktop, and web interfaces.
+It's a harness that connects a large language model (LLM) to tools
+for searching a codebase, reading and editing files, running shell commands,
+and more.
+
+For example, given a request to fix a bug, OpenCode can search for the
+relevant code, modify it, run tests, and use the test results to make
+further changes.
+
+OpenCode supports models from many providers
+including Anthropic, Google, and OpenAI.
+It can also use models running on your own computer.
+You can change models within a conversation, allowing you to use different
+models for planning, implementation, and code review.
+
+The instructions in this post are for OpenCode 2.
+
+## Installing
+
+To install the OpenCode CLI in macOS using Homebrew, enter the following.
+
+```bash
+brew install anomalyco/tap/opencode-v2
+```
+
+Alternatively, if you have npm installed, enter the following.
+
+```bash
+npm install -g @opencode/cli
+```
+
+Enter `opencode --version` to verify the installation.
+Enter `opencode upgrade` to update to a newer version.
+
+For other installation options,
+including the desktop app for macOS, Windows, and Linux,
+see the [installation documentation](https://opencode.ai/docs/).
+
+Change to the directory of a project you want to work on
+and enter `opencode` to start the terminal user interface (TUI).
+
+## Configuring
+
+### Configuration Files
+
+OpenCode supports configuration files in JSON and JSONC formats.
+JSONC allows the addition of comments and trailing commas.
+
+Use `~/.config/opencode/opencode.json` for personal settings
+that apply to all projects.
+Use `opencode.json` or `opencode.jsonc` in the root directory of a project
+for settings specific to that project.
+Project settings override corresponding personal settings.
+Project configuration can also be stored in the `.opencode` directory.
+
+For example, the following `opencode.json` specifies a default model.
+The `$schema` property enables validation and completion of configuration
+properties in editors such as VS Code.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-5-5"
+}
+```
+
+See [Configuration](https://opencode.ai/docs/config/) for other options.
+
+### Model Providers
+
+In the OpenCode TUI, enter `/connect` and select a model provider.
+Depending on the provider, you can enter an API key
+or sign in to an account using a web browser.
+After connecting, enter `/models` to select a model.
+Enter `opencode models` from the shell to list model IDs
+that can be used in the configuration file.
+[Provider authentication](https://opencode.ai/docs/cli/providers/)
+
+To use a local model, start a server such as Ollama or LM Studio.
+OpenCode can automatically discover models from these servers
+when they are running on their default ports.
+Other OpenAI-compatible servers such as oMLX can be configured manually.
+Choose a model that supports tool calling so OpenCode
+can use it to work with files and run commands.
+[Local model configuration](https://opencode.ai/docs/models/#local)
+
+For example, I configured OpenCode to use the model OpenAI "GPT-6.2 Sol".
+Then I sent it the following prompt to add oMLX as a model:
+
+"Configure yourself to be able to use oMLX as a model
+which is listening on 127.0.0.1:8000."
+
+Then I entered "/models" which listed "oMLX" and all the
+actual models added in it, using their aliases if present.
+I could then choose any of them.
+
+### Permissions
+
+By default, the built-in Build agent has broad access to the tools
+provided by OpenCode, including file edits and shell commands.
+Use the `permissions` property in `opencode.json` to control access.
+Each rule identifies an action, a resource such as a file path or command,
+and an effect (`allow`, `ask`, or `deny`).
+
+For example, the following rules require approval for file edits
+and shell commands. A specific rule allows running `npm test`
+without approval.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "npm test", "effect": "allow" }
+  ]
+}
+```
+
+The last rule that matches an action and resource takes precedence
+within the list.
+Permissions can also be specified for individual agents.
+[Permissions documentation](https://opencode.ai/docs/permissions/)
+
+I entered the following chat message using "GPT-6.2 Sol".
+
+"Configure yourself so the only directory where you can
+read and write files is /Users/mark/Documents/dev/llms/opencode."
+
+This modified `~/Documents/dev/llms/opencode/opencode.json`.
+
+Then I entered "Configure yourself to enable web access."
+This modified `~/.config/opencode/opencode.json`.
+
+Then I entered "Configure this project to prompt for permission to
+run shell commands and then run them if permission is granted."
+
+### Project Instructions
+
+Create an `AGENTS.md` file in the root directory of a project
+to describe conventions that OpenCode should follow.
+For example, in a TypeScript project this file might contain the following.
+
+```markdown
+# Project instructions
+
+- Use pnpm to manage dependencies.
+- Store reusable UI components in `src/components/`.
+- Run `pnpm test` after modifying application code.
+- Run `pnpm lint` before reporting that a task is complete.
+```
+
+You can ask OpenCode to inspect a project and create an initial
+`AGENTS.md` file with its findings.
+Review the generated instructions and commit the file to the repository.
+Instructions that apply to all your projects can be placed in
+`~/.config/opencode/AGENTS.md`.
+[Instructions documentation](https://opencode.ai/docs/instructions/)
+
+### Agents
+
+Agents are configurations that specify the instructions, model,
+and permissions to use for particular kinds of tasks.
+OpenCode provides the following built-in agents.
+
+| Agent   | Type     | Purpose                                |
+|---------|----------|----------------------------------------|
+| Build   | Primary  | Implements changes and runs commands   |
+| Plan    | Primary  | Investigates code and proposes changes |
+| General | Subagent | Performs delegated tasks               |
+| Explore | Subagent | Investigates a codebase                |
+
+The primary agent responds directly to your requests.
+It can delegate tasks to subagents, which work in their own sessions
+and return their findings to the primary agent.
+You can also define custom agents, such as one dedicated to documentation
+that uses a specific model and follows your preferred writing style.
+Place their Markdown definitions in `.opencode/agents/` for a project
+or `~/.config/opencode/agents/` for personal use.
+[Agents documentation](https://opencode.ai/docs/agents/)
+
+### Commands
+
+Custom slash commands provide a convenient way to reuse prompts.
+For example, create a file named `.opencode/commands/explain.md`
+that contains the following.
+
+```markdown
+---
+description: Explain an area of the codebase
+agent: plan
+---
+
+Explain how $ARGUMENTS works.
+Identify the entry points and the important functions they call.
+```
+
+To use this command, enter `/explain user authentication` in the TUI.
+OpenCode substitutes the text following the command for `$ARGUMENTS`.
+Place commands that are useful in many projects in
+`~/.config/opencode/commands/`.
+[Commands documentation](https://opencode.ai/docs/commands/)
+
+### Skills
+
+A skill contains instructions for performing a specific task.
+For example, a skill might describe the steps for writing a migration
+for a database schema change.
+OpenCode can load these instructions when they are relevant to a task.
+
+Store personal skills in `~/.config/opencode/skills/`
+and project skills in `.opencode/skills/`.
+Each skill can have its own subdirectory containing a `SKILL.md` file
+and supporting resources such as templates and scripts.
+
+For example, create `.opencode/skills/write-tests/SKILL.md`
+with the following content.
+
+```markdown
+---
+name: write-tests
+description: Add automated tests for new or modified functionality.
+---
+
+- Read nearby tests to learn the project's test conventions.
+- Cover expected behavior and important edge cases.
+- Run the affected tests and report their results.
+```
+
+To explicitly load this skill, include `@write-tests` in a prompt.
+[Skills documentation](https://opencode.ai/docs/skills/)
+
+### MCP Servers
+
+Model Context Protocol (MCP) servers provide access to additional tools
+and data sources.
+For example, the Context7 MCP server can retrieve library documentation
+to help the agent work with an API.
+
+To configure this server for the current project, enter the following.
+
+```bash
+opencode mcp add context7 --url https://mcp.context7.com/mcp
+opencode mcp list
+```
+
+Enter `/mcps` within the TUI to manage the server connection
+and authenticate when required.
+You can also configure local MCP servers that OpenCode starts as processes.
+[MCP documentation](https://opencode.ai/docs/mcp-servers/)
+
+## Agentic Coding Flow
+
+OpenCode provides two primary agents named Plan and Build.
+Use Plan to investigate a problem and discuss how to address it.
+Plan restricts file edits to its own plan files.
+Use Build to implement the agreed-upon changes.
+Enter `/agents` to select an agent or press `Shift+Tab`
+to cycle through the available primary agents.
+
+For example, suppose you want to add a filter to an existing application.
+
+1. From the project directory, run `git status` to check the working tree
+   and enter `opencode` to start a session.
+2. Select the Plan agent and enter a prompt such as the following.
+
+   ```text
+   Add a case-insensitive filter to the product list
+   that matches any part of a product name.
+   An empty filter should display all products.
+   Identify the files to change and propose tests.
+   ```
+
+3. Review the proposed approach and discuss any desired changes.
+4. Switch to the Build agent and enter "Implement the plan and run the tests."
+   The conversation provides the context from the planning process.
+5. Review approval prompts for tool calls and the changes made to your files.
+6. Enter `!git diff` to inspect the changes from within the TUI.
+   Ask OpenCode to address any issues you find.
+7. After verifying the results, commit the changes you want to keep.
+
+For small tasks, you can start with the Build agent and describe the
+desired change directly.
+
+### TUI Commands
+
+The following are some of the most useful commands and shortcuts.
+
+| Command or Shortcut | Action                                     |
+|---------------------|--------------------------------------------|
+| `@`                 | Search for a file to include in the prompt |
+| `!`                 | Enter shell command mode                   |
+| `/`                 | List available slash commands              |
+| `/agents`           | Select an agent                            |
+| `/models`           | Select a model                             |
+| `/new`              | Begin another conversation                 |
+| `/sessions`         | Reopen a previous session                  |
+| `/undo`             | Revert the most recent prompt and its work |
+| `/redo`             | Restore the reverted work                  |
+| `Ctrl+P`            | Open the command palette                   |
+| `Shift+Enter`       | Add a line to the current prompt           |
+
+See [TUI documentation](https://opencode.ai/docs/cli/tui/)
+and [Keybinds](https://opencode.ai/docs/cli/keybinds/) for more details.
+
+### Running Without the TUI
+
+Use `opencode run` to give OpenCode a task directly from the shell.
+This is useful when scripting common tasks.
+For example, enter the following from a Git repository.
+
+```bash
+opencode run --agent plan "Summarize the changes since the last commit."
+```
+
+Add `--continue` to submit a follow-up prompt to the previous session.
+For scripts that need to process individual response events,
+add `--format json` to get newline-delimited JSON output.
+[CLI command reference](https://opencode.ai/docs/cli/commands/)
+
+## Resources
+
+- [OpenCode home page](https://opencode.ai/)
+- [OpenCode documentation](https://opencode.ai/docs/)
+- [OpenCode GitHub repository](https://github.com/anomalyco/opencode)
+- [OpenCode 1 documentation](https://opencode.ai/v1/docs/)
+- [models.dev](https://models.dev/) - a catalog of models and their capabilities
