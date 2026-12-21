@@ -360,6 +360,27 @@ The lock is deliberately released while blocked on user input
 (permission prompts, questions, forms), so the Mac can sleep
 while waiting for you. It re-acquires the lock when you respond.
 
+## Pairing from another device
+
+There are two options to enable controlling
+an OpenCode session started on a computer
+from another device such as a cell phone.
+
+Option #1:
+
+1. Install the OpenCode mobile app on a mobile device.
+1. In the desktop app, enter the `/pair` command
+   and click the "Pair device" button.
+   This displays a QR code.
+1. In the mobile app, scan the QR code.
+
+Option #2:
+
+1. Enter `opencode pair` in a terminal.
+1. Note the generated URL that is output which will be
+   similar to http://127.0.0.1:49374/auth/connect/.
+1. Open the URL in the browser of a device.
+
 ## Resources
 
 - [OpenCode home page](https://opencode.ai/)
