@@ -380,6 +380,12 @@ Those messages and the responses will appear on all the devices.
 1. In the OpenCode mobile app, scan the QR code.
 1. Select a session in the sidebar.
 
+The way my laptop is configured,
+OpenCode on other devices can send chat messages and
+they will be processed on the laptop even if the display has gone to sleep.
+On my laptop, automatic system sleep is disabled while plugged in,
+and "Wake for network access" is enabled.
+
 ## Resources
 
 - [OpenCode home page](https://opencode.ai/)
