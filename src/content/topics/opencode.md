@@ -327,6 +327,39 @@ For scripts that need to process individual response events,
 add `--format json` to get newline-delimited JSON output.
 [CLI command reference](https://opencode.ai/docs/cli/commands/)
 
+## Multiple Prompt Options
+
+In the terminal UI, you have three options.
+
+- **Steer** — Press `Enter` during an active response to give the running agent additional instructions.
+- **Queue** — In OpenCode v2, press `Ctrl+X`, then `Enter` to process another prompt once the current task finishes.
+- **Run in parallel** — Use `/new` to start another session, or launch OpenCode in a second terminal pane. Both sessions can work simultaneously.
+
+If both sessions are modifying the same repository, consider using separate Git worktrees to avoid conflicting edits.
+
+[OpenCode terminal documentation](https://opencode.ai/docs/cli/tui) · [Prompt queue behavior](https://github.com/anomalyco/opencode/issues/5408)
+
+## Preventing Sleep
+
+To prevent your computer from going to sleep while OpenCode is "thinking",
+add the following in ~/.config/opencode/opencode.json:
+
+```json
+  "plugins": [
+    "opencode-wakelock"
+  ],
+```
+
+Then restart the OpenCode GUI and/or terminal apps.
+
+While a session is busy (thinking/working), a lock entry exists,
+`caffeinate -i` runs, and the Mac won't sleep.
+When the session goes idle, the entry is removed,
+the inhibitor exits, and normal sleep rules apply.
+The lock is deliberately released while blocked on user input
+(permission prompts, questions, forms), so the Mac can sleep
+while waiting for you. It re-acquires the lock when you respond.
+
 ## Resources
 
 - [OpenCode home page](https://opencode.ai/)
