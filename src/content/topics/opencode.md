@@ -386,6 +386,48 @@ they will be processed on the laptop even if the display has gone to sleep.
 On my laptop, automatic system sleep is disabled while plugged in,
 and "Wake for network access" is enabled.
 
+## Sandbox
+
+OpenCode can be run in a sandbox to limit its file system and network access.
+One way is to use the Docker command `sbx`.
+
+To install the `sbx` command:
+
+1. `brew trust docker/tap`
+1. `brew install docker/tap/sbx`
+1. Verify the install by running `sbx version`
+
+To use the `sbx` command:
+
+1. `sbx login` (requires Docker signin)
+1. `cd` to the project directory.
+
+1. For terminal usage:
+
+   1. `sbx run opencode`
+   1. Choose one of the following network policies for sandboxes.
+
+      1. Open - all network traffic allowed, no restrictions
+      2. Balanced - default deny, with common dev sites allowed
+      3. Locked Down - all network traffic blocked unless you allow it
+
+1. For desktop app usage:
+
+   1. Enter the following command:
+
+      ```bash
+      sbx run --name blog-sandbox \
+        -publish 4096:4096 \
+        opencode . -- serve --hostname 0.0.0.0 --port 4096
+
+      open -a OpenCode --args --no-local-server
+      ```
+
+   1. In OpenCode, open the server selector and choose "Add server".
+   1. For Address, enter `http://127.0.0.1:4096`
+   1. For Username, enter `opencode`
+   1. For Password, enter the generated server password.
+
 ## Resources
 
 - [OpenCode home page](https://opencode.ai/)
