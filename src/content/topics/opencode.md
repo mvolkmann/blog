@@ -360,13 +360,26 @@ The lock is deliberately released while blocked on user input
 (permission prompts, questions, forms), so the Mac can sleep
 while waiting for you. It re-acquires the lock when you respond.
 
-## Pairing from another device
+Even though the system won't sleep while OpenCode is thinking,
+you will still want to screen to be able to turn off.
+Open the OpenCode Settings, select "Pairing" in the sidebar,
+and turn off "Keep screen active".
+
+## Pairing from other devices
 
 Pairing an OpenCode session running on a computer
 with a mobile device or other computer
 allows all the paired devices to see the active chats.
-Any device can enter new chat messages.
-Those messages and the responses will appear on all the devices.
+Any device can:
+
+- see a list of existing sessions (tap hamburger menu in upper-left to open a sidebar)
+- select an existing session (tap a session in the sidebar)
+- enter new chat messages in a session (in input at bottom)
+- create new sessions (tap "New Session" button at bottom of list)
+- delete a session (long press in list and tap delete in the popup)
+
+Those messages, their responses, and new sessions
+will appear on all the devices.
 
 1. Install the OpenCode mobile app on a mobile device.
 1. Get a QR code that another device can scan to pair.
@@ -385,6 +398,17 @@ OpenCode on other devices can send chat messages and
 they will be processed on the laptop even if the display has gone to sleep.
 On my laptop, automatic system sleep is disabled while plugged in,
 and "Wake for network access" is enabled.
+
+The OpenCode mobile app isn't the only way to perform pairing.
+There are other mobile apps that provide this ability
+in a way that works with multiple agentic coding agents.
+Examples include [Paseo](https://paseo.sh/) and [HAPI](https://hapi.run/).
+
+To configure the OpenCode mobile app to send notifications
+when a response is needed, open its settings, tap "Notifications",
+tap "Turn On Notifications", and tap the "Allow" button.
+Then tap "Set Up with OpenCode" and
+send the message it adds in the chat input.
 
 ## Sandbox
 
