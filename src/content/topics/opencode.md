@@ -61,7 +61,7 @@ To toggle between Build and Plan mode, press shift-tab.
 To change the model used and its thinking level,
 enter `/models`, select a model, and then select its thinking level.
 
-To start a new session, enter `/new`.
+To start a new session, enter `/new` or `/clear` (an alias).
 
 By default, the name of a session is the first chat message sent in it.
 To rename the current session to something more recognizable,
@@ -86,6 +86,9 @@ Below this is breaks the context used into the categories
 This information can be used to determine if
 more or less context space should be allocated.
 TODO: How do you change that?
+
+To reduce the current context usage by summarizing it, enter `/compact`.
+It's generally a good idea to do this periodically in long-running sessions.
 
 Each session can have any number of terminal tabs.
 To open a terminal for the current session, enter `/terminal`.
