@@ -63,6 +63,16 @@ enter `/models`, select a model, and then select its thinking level.
 
 To start a new session, enter `/new`.
 
+To view the session context, click the circle in the upper-right.
+This opens a "Context" tab that displays the
+percentage of allowed context that is currently in use.
+Below this is breaks the context used into the categories
+"Tool catalog", "System", "Skills", "AGENTS.md",
+"MCP instructions", and "Unattributed".
+This information can be used to determine if
+more or less context space should be allocated.
+TODO: How do you change that?
+
 By default, the name of a session is the first chat message sent in it.
 To rename the current session to something more recognizable,
 enter `/rename {some new name}`.
