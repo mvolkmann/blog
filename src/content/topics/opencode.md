@@ -63,6 +63,20 @@ enter `/models`, select a model, and then select its thinking level.
 
 To start a new session, enter `/new`.
 
+By default, the name of a session is the first chat message sent in it.
+To rename the current session to something more recognizable,
+enter `/rename {some new name}`.
+
+To switch to a different session, enter `/sessions`.
+Use the up and down arrow keys to select a session.
+To rename the selected session, press ctrl-r and enter the new name.
+To delete the selected session, press ctrl-d twice.
+To open the selected session, press the return key.
+
+All open sessions are represented by a separate tab
+which can be clicked to work in that session.
+Closing a session tab by clicking its "x" doesn't delete the session.
+
 To view the session context, click the circle in the upper-right.
 This opens a "Context" tab that displays the
 percentage of allowed context that is currently in use.
@@ -72,10 +86,6 @@ Below this is breaks the context used into the categories
 This information can be used to determine if
 more or less context space should be allocated.
 TODO: How do you change that?
-
-By default, the name of a session is the first chat message sent in it.
-To rename the current session to something more recognizable,
-enter `/rename {some new name}`.
 
 Each session can have any number of terminal tabs.
 To open a terminal for the current session, enter `/terminal`.
