@@ -354,21 +354,11 @@ You can also configure local MCP servers that OpenCode starts as processes.
 [MCP documentation](https://opencode.ai/docs/mcp-servers/)
 
 To allow OpenCode to use Chrome DevTools,
-add the following in the `opencode.json` at the project root:
+run the following command in the project root directory.
+This will modify the project `opencode.json` file.
 
-```json
-  "mcp": {
-    "servers": {
-      "chrome-devtools": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "chrome-devtools-mcp@latest"
-        ]
-      }
-    }
-  }
+```bash
+opencode mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest
 ```
 
 ## Agentic Coding Flow
