@@ -48,6 +48,30 @@ see the [installation documentation](https://opencode.ai/docs/).
 Change to the directory of a project you want to work on
 and enter `opencode` to start the terminal user interface (TUI).
 
+## Free Models
+
+OpenCode provides access to ten free cloud-based models.
+All of these have rate limits, but the details aren't disclosed.
+
+| Model Name             | Description                                               |
+|------------------------|-----------------------------------------------------------|
+| Big Pickle             | Documentation, planning and simpler coding                |
+| DeepSeek V4.1 Flash    | General-purpose agentic coding, debugging and refactoring |
+| Flint 1.1              | Routine coding                                            |
+| Hy4 flash              | General coding and large codebases                        |
+| Iceman                 | Experimental coding                                       |
+| MiMo-V2.6-Flash        | Implementation and tool calling                           |
+| Muse Ember 1.1         | General coding and planning                               |
+| Nemotron 3.5 Lightning | Routine coding tasks                                      |
+| Nemotron 3.5 Super VL  | Multimodal coding and screenshot analysis                 |
+| SubQ Savant 1.4        | Very large codebases                                      |
+
+The best of these models is reported to be
+DeepSeek V4.1, H4 Flash, and MiMo-V2.6-Flash.
+
+Big Pickle and Iceman are stealth models, meaning their
+underlying model identities are not publicly disclosed.
+
 ## Configuring
 
 ### Configuration Files
@@ -409,6 +433,15 @@ when a response is needed, open its settings, tap "Notifications",
 tap "Turn On Notifications", and tap the "Allow" button.
 Then tap "Set Up with OpenCode" and
 send the message it adds in the chat input.
+
+To pair another computer:
+
+1. Install the OpenCode desktop app on the other computer.
+1. On the host computer, enter `/pair`.
+1. Note the URL that is displayed.
+1. Launch OpenCode on the other computer.
+1. Select Settings ... Servers ... Add server.
+1. Enter the URL displayed on the host computer.
 
 ## Sandbox
 

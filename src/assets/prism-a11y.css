@@ -6,7 +6,7 @@
 
 code[class*='language-'],
 pre[class*='language-'] {
-  color: #545454;
+  color: var(--prism-text-color, #545454);
   background: none;
   font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
   text-align: left;
@@ -36,7 +36,7 @@ pre[class*='language-'] {
 
 :not(pre) > code[class*='language-'],
 pre[class*='language-'] {
-  background: #fefefe;
+  background: var(--code-bg-color, #fefefe);
 }
 
 /* Inline code */
@@ -50,11 +50,11 @@ pre[class*='language-'] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #696969;
+  color: var(--prism-comment-color, #696969);
 }
 
 .token.punctuation {
-  color: #545454;
+  color: var(--prism-text-color, #545454);
 }
 
 .token.property,
@@ -62,12 +62,12 @@ pre[class*='language-'] {
 .token.constant,
 .token.symbol,
 .token.deleted {
-  color: #007faa;
+  color: var(--prism-property-color, #007faa);
 }
 
 .token.boolean,
 .token.number {
-  color: #008000;
+  color: var(--prism-value-color, #008000);
 }
 
 .token.selector,
@@ -76,7 +76,7 @@ pre[class*='language-'] {
 .token.char,
 .token.built-in,
 .token.inserted {
-  color: #aa5d00;
+  color: var(--prism-string-color, #aa5d00);
 }
 
 .token.operator,
@@ -85,22 +85,22 @@ pre[class*='language-'] {
 .language-css .token.string,
 .style .token.string,
 .token.variable {
-  color: #008000;
+  color: var(--prism-value-color, #008000);
 }
 
 .token.atrule,
 .token.attr-value,
 .token.function {
-  color: #aa5d00;
+  color: var(--prism-string-color, #aa5d00);
 }
 
 .token.keyword {
-  color: #d91e18;
+  color: var(--prism-keyword-color, #d91e18);
 }
 
 .token.regex,
 .token.important {
-  color: #d91e18;
+  color: var(--prism-keyword-color, #d91e18);
 }
 
 .token.important,
@@ -113,6 +113,17 @@ pre[class*='language-'] {
 
 .token.entity {
   cursor: help;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --prism-comment-color: #bbb;
+    --prism-keyword-color: #ffa8a8;
+    --prism-property-color: #9ec5ff;
+    --prism-string-color: #ffca9a;
+    --prism-text-color: #f2f2f2;
+    --prism-value-color: #a8dc9c;
+  }
 }
 
 @media screen and (-ms-high-contrast: active) {

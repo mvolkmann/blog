@@ -68,7 +68,10 @@ body > header > .hamburger {
   border: none;
   color: var(--header-fg-color);
   font-size: 1.7rem;
-  outline: none;
+}
+
+body > header > .hamburger:focus-visible {
+  outline: 2px solid currentColor;
 }
 
 body > header > #print-btn {
@@ -203,13 +206,13 @@ h1 {
 }
 
 h2 {
-  color: var(--active-link-color);
+  color: var(--section-heading-color, var(--active-link-color));
   font-size: 1.2rem;
   margin-block-start: 0;
 }
 
 h3 {
-  color: var(--accent-color);
+  color: var(--section-heading-color, var(--accent-color));
 }
 
 p {
@@ -275,9 +278,12 @@ table th {
     --accent-color: #002d62;
     --anchor-color: #9ec5ff;
     --bg-color: black;
+    --code-bg-color: #333;
     --fg-color: white;
+    --header-fg-color: var(--fg-color);
     --nav-bg-color: #0047ab;
     --nav-fg-color: linen;
+    --section-heading-color: var(--anchor-color);
     --sidebar-bg-color: #013a86;
     --table-cell-bg-color: #0047ab;
     --table-header-bg-color: var(--accent-color);
