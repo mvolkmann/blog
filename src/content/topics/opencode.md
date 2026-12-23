@@ -26,6 +26,17 @@ The instructions in this post are for OpenCode 2.
 
 ## Installing
 
+There are three ways to install and use OpenCode.
+
+### Desktop app
+
+To install the OpenCode desktop app for macOS, Windows, or Linux,
+see the Desktop section of the [OpenCode docs](https://opencode.ai/docs/).
+
+### Terminal User Interface (TUI)
+
+This is also referred to as the Command-line Interface CLI.
+
 To install the OpenCode CLI in macOS using Homebrew, enter the following.
 
 ```bash
@@ -39,14 +50,29 @@ npm install -g @opencode/cli
 ```
 
 Enter `opencode --version` to verify the installation.
+
 Enter `opencode upgrade` to update to a newer version.
 
-For other installation options,
-including the desktop app for macOS, Windows, and Linux,
-see the [installation documentation](https://opencode.ai/docs/).
-
 Change to the directory of a project you want to work on
-and enter `opencode` to start the terminal user interface (TUI).
+and enter `opencode` to start the CLI.
+
+To toggle between Build and Plan mode, press shift-tab.
+
+To change the model used and its thinking level,
+enter `/models`, select a model, and then select its thinking level.
+
+To start a new session, enter `/new`.
+
+### VS Code
+
+To use OpenCode from inside VS Code, first install the OpenCode CLI.
+This extension just runs the OpenCode CLI inside VS Code.
+
+Next, install the VS Code extension "opencode" from SST.
+Finally, press cmd-shift-esc,
+or open the command palette and select "Open opencode".
+
+Use the same keyboard shortcuts and commands as in the CLI.
 
 ## Free Models
 
