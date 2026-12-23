@@ -135,7 +135,13 @@ Enter `opencode models` from the shell to list model IDs
 that can be used in the configuration file.
 [Provider authentication](https://opencode.ai/docs/cli/providers/)
 
-To use a local model, start a server such as Ollama or LM Studio.
+OpenCode is an agentic coding harness, not an inference engine.
+It cannot directly load and use a local LLM.
+OpenCode handles prompts, conversation history, tool calling, file editing,
+shell command execution, and agentic workflows.
+It delegates model inference to a separate service, like oMLX.
+
+To use a local model, start a server such as Ollama, LM Studio, or oMLX.
 OpenCode can automatically discover models from these servers
 when they are running on their default ports.
 Other OpenAI-compatible servers such as oMLX can be configured manually.
