@@ -71,6 +71,7 @@ const basePath = '/blog/';
         />
       ) : null
     }
+    {hasCodeBlocks ? <script>import '../scripts/copy-buttons';</script> : null}
     {hasCodeBlocks ? <script>import '../scripts/prism';</script> : null}
   </head>
   <body>
