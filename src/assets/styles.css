@@ -276,6 +276,7 @@ table th {
 @media (prefers-color-scheme: dark) {
   :root {
     --accent-color: #002d62;
+    --active-link-color: var(--section-heading-color);
     --anchor-color: #9ec5ff;
     --bg-color: black;
     --code-bg-color: #333;
