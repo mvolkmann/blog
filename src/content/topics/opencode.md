@@ -67,6 +67,10 @@ By default, the name of a session is the first chat message sent in it.
 To rename the current session to something more recognizable,
 enter `/rename {some new name}`.
 
+Each session can have any number of terminal tabs.
+To open a terminal for the current session, enter `/terminal`.
+To open additional terminals, click the + to the right of the last terminal tab.
+
 ### VS Code
 
 To use OpenCode from inside VS Code, first install the OpenCode CLI.
