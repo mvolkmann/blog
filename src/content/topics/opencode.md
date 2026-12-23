@@ -57,6 +57,7 @@ Change to the directory of a project you want to work on
 and enter `opencode` to start the CLI.
 
 To toggle between Build and Plan mode, press shift-tab.
+Alternatively, enter the `/agents` command and then select "build" or "plan".
 
 To change the model used and its thinking level,
 enter `/models`, select a model, and then select its thinking level.
