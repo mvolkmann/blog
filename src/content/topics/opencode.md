@@ -98,6 +98,7 @@ In can be dangerous to have multiple sessions each processing chat messages
 that result in modify files in the same project directory.
 Each session has its own conversation context and
 isn't necessarily aware of what other sessions are doing.
+Using Git worktrees provides a solution to this.
 
 ### VS Code
 
