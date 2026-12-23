@@ -249,7 +249,7 @@ pre.has-copy-button {
 
 pre > .copy-code-btn {
   align-items: center;
-  background-color: var(--code-bg-color, var(--table-cell-bg-color));
+  background-color: transparent;
   border: none;
   border-radius: 0.25rem;
   color: var(--fg-color);
