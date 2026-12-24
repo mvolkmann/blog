@@ -144,14 +144,14 @@ underlying model identities are not publicly disclosed.
 OpenCode supports configuration files in JSON and JSONC formats.
 JSONC allows the addition of comments and trailing commas.
 
-Use `~/.config/opencode/opencode.json` for personal settings
+Use `~/.config/opencode/opencode.jsonc` for personal settings
 that apply to all projects.
-Use `opencode.json` or `opencode.jsonc` in the root directory of a project
+Use `opencode.jsonc` in the root directory of a project
 for settings specific to that project.
 Project settings override corresponding personal settings.
 Project configuration can also be stored in the `.opencode` directory.
 
-For example, the following `opencode.json` specifies a default model.
+For example, the following `opencode.jsonc` specifies a default model.
 The `$schema` property enables validation and completion of configuration
 properties in editors such as VS Code.
 
@@ -202,7 +202,7 @@ I could then choose any of them.
 
 By default, the built-in Build agent has broad access to the tools
 provided by OpenCode, including file edits and shell commands.
-Use the `permissions` property in `opencode.json` to control access.
+Use the `permissions` property in `opencode.jsonc` to control access.
 Each rule identifies an action, a resource such as a file path or command,
 and an effect (`allow`, `ask`, or `deny`).
 
@@ -231,10 +231,10 @@ I entered the following chat message using "GPT-6.2 Sol".
 "Configure yourself so the only directory where you can
 read and write files is /Users/mark/Documents/dev/llms/opencode."
 
-This modified `~/Documents/dev/llms/opencode/opencode.json`.
+This modified `~/Documents/dev/llms/opencode/opencode.jsonc`.
 
 Then I entered "Configure yourself to enable web access."
-This modified `~/.config/opencode/opencode.json`.
+This modified `~/.config/opencode/opencode.jsonc`.
 
 Then I entered "Configure this project to prompt for permission to
 run shell commands and then run them if permission is granted."
@@ -355,7 +355,7 @@ additional tools and data sources.
 
 To configure a project to use MCP tools,
 enter the `opencode mcp add` command in the project root directory.
-This will modify the project `opencode.json` file.
+This will modify the project `opencode.jsonc` file.
 
 The following are some commonly used examples:
 
@@ -490,7 +490,7 @@ If both sessions are modifying the same repository, consider using separate Git 
 ## Preventing Sleep
 
 To prevent your computer from going to sleep while OpenCode is "thinking",
-add the following in ~/.config/opencode/opencode.json:
+add the following in `~/.config/opencode/opencode.jsonc`:
 
 ```json
   "plugins": [
