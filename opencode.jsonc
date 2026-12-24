@@ -34,6 +34,14 @@
   ],
   "mcp": {
     "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest"
+        ]
+      },
       "chrome-devtools": {
         "type": "local",
         "command": [
@@ -41,6 +49,14 @@
           "-y",
           "chrome-devtools-mcp@latest"
         ]
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.config/opencode/github-mcp-token}"
+        }
       }
     }
   }

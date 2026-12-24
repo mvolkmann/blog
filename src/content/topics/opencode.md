@@ -336,30 +336,61 @@ To explicitly load this skill, include `@write-tests` in a prompt.
 
 ### MCP Servers
 
-Model Context Protocol (MCP) servers provide access to additional tools
-and data sources.
-For example, the Context7 MCP server can retrieve library documentation
-to help the agent work with an API.
+Model Context Protocol (MCP) servers provide access to
+additional tools and data sources.
 
-To configure this server for the current project, enter the following.
-
-```bash
-opencode mcp add context7 --url https://mcp.context7.com/mcp
-opencode mcp list
-```
-
-Enter `/mcps` within the TUI to manage the server connection
-and authenticate when required.
-You can also configure local MCP servers that OpenCode starts as processes.
-[MCP documentation](https://opencode.ai/docs/mcp-servers/)
-
-To allow OpenCode to use Chrome DevTools,
-run the following command in the project root directory.
+To configure a project to use MCP tools,
+enter the `opencode mcp add` command in the project root directory.
 This will modify the project `opencode.json` file.
 
-```bash
-opencode mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest
-```
+The following are some commonly used examples:
+
+- Chrome DevTools
+
+  ```bash
+  opencode mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest
+  ```
+
+- Context7 — up-to-date library/framework docs and code examples
+
+  ```bash
+  opencode mcp add context7 -- npx -y @upstash/context7-mcp
+  ```
+
+- Exa — semantic web search
+
+  ```bash
+  opencode mcp add exa --env API_KEY={env:EXA_API_KEY} -- npx -y exa-mcp-server
+  ```
+
+- GitHub — repos, issues, PRs, code search (OAuth)
+
+  ```bash
+  opencode mcp add github --url https://api.githubcopilot.com/mcp/
+  ```
+
+- Playwright — browser automation, great for E2E-style tasks
+
+  ```bash
+  opencode mcp add playwright -- npx -y @playwright/mcp@latest
+  ```
+
+- Postgres — pass your connection string as the argument
+
+  ```bash
+  opencode mcp add postgres -- npx -y @modelcontextprotocol/server-postgres postgresql://user:pass@localhost:5432/mydb
+  ```
+
+- SQLite
+
+  ```bash
+  opencode mcp add sqlite -- npx -y mcp-server-sqlite --db-path ./mydb.sqlite
+  ```
+
+To list the MCP tools that have been configured, enter `opencode mcp list`.
+
+Enter `/mcps` within the CLI to manage the server connection
+and authenticate when required.
 
 ## Agentic Coding Flow
 
