@@ -245,6 +245,15 @@ Create an `AGENTS.md` file in the root directory of a project
 to describe conventions that OpenCode should follow.
 For example, in a TypeScript project this file might contain the following.
 
+### Themes
+
+Enter the `/themes` command to select a new theme.
+As of ? there were 35 predefined themes.
+Use the up and down arrows to change the selection.
+The UI updates to provide a preview.
+Press the return key to select the highlighted theme,
+or press the escape key to keep the current theme.
+
 ```markdown
 # Project instructions
 
@@ -403,6 +412,8 @@ The following are some commonly used examples:
 
 To list the MCP tools that have been configured, enter `opencode mcp list`.
 
+Enter the `/status` command to see the status of all the configured MCP servers.
+
 Enter `/mcps` within the CLI to manage the server connection
 and authenticate when required.
 
@@ -454,8 +465,11 @@ The following are some of the most useful commands and shortcuts.
 | `/sessions`         | Reopen a previous session                  |
 | `/undo`             | Revert the most recent prompt and its work |
 | `/redo`             | Restore the reverted work                  |
-| `Ctrl+P`            | Open the command palette                   |
-| `Shift+Enter`       | Add a line to the current prompt           |
+| ctrl-p              | Open the command palette                   |
+| shift-enter         | Add a line to the current prompt           |
+
+For example, to see the version of OpenCode being run,
+enter `!opencode --version`.
 
 See [TUI documentation](https://opencode.ai/docs/cli/tui/)
 and [Keybinds](https://opencode.ai/docs/cli/keybinds/) for more details.
