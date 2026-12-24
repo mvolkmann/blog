@@ -21,6 +21,7 @@ The inference engine selects a token and repeats the process
 to produce a response.
 
 A model's **context window** limits how many tokens it can work with at once.
+Think of this as working memory.
 The input to a request can include any of the following.
 
 - The chat history the application supplies
