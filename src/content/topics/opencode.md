@@ -312,13 +312,14 @@ For example, a skill might describe the steps for writing a migration
 for a database schema change.
 OpenCode can load these instructions when they are relevant to a task.
 
-Store personal skills in `~/.config/opencode/skills/`
-and project skills in `.opencode/skills/`.
-Each skill can have its own subdirectory containing a `SKILL.md` file
-and supporting resources such as templates and scripts.
+Store global skills in the `~/.config/opencode/skills` directory and
+project-specific skills in the project subdirectory `.opencode/skills`.
+Each skill is defined by a subdirectory whose name is the skill name.
+This contains a `SKILL.md` file and
+supporting resources such as templates and scripts.
 
-For example, create `.opencode/skills/write-tests/SKILL.md`
-with the following content.
+For example, you can create `.opencode/skills/write-tests/SKILL.md`
+with the following content:
 
 ```markdown
 ---
@@ -333,6 +334,17 @@ description: Add automated tests for new or modified functionality.
 
 To explicitly load this skill, include `@write-tests` in a prompt.
 [Skills documentation](https://opencode.ai/docs/skills/)
+
+Many skills can be downloaded from [Skills](https://www.skills.sh/),
+the open agent skills ecosystem.
+To install the skill "modern-web-guidance" defined there,
+enter the following command:
+
+```bash
+npx skills add googlechrome/modern-web-guidance --skill modern-web-guidance -a opencode
+```
+
+This installs over 200 files which seems excessive!
 
 ### MCP Servers
 
