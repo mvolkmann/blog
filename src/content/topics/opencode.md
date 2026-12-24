@@ -345,6 +345,8 @@ npx skills add googlechrome/modern-web-guidance --skill modern-web-guidance -a o
 ```
 
 This installs over 200 files which seems excessive!
+However, all those files aren't added to the context of every prompt.
+Agent skills use "progressive disclosure" to minimize context consumption.
 
 ### MCP Servers
 
