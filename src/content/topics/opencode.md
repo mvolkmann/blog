@@ -357,6 +357,14 @@ This installs over 200 files which seems excessive!
 However, all those files aren't added to the context of every prompt.
 Agent skills use "progressive disclosure" to minimize context consumption.
 
+Try the skill "https://github.com/mattpocock/skills --skill grill-me".
+This is an interviewing skill that
+stress-tests plans and designs through systematic questioning.
+It automatically explores a codebase to answer questions
+where code context is available, reducing redundant back-and-forth.
+It helps with design reviews, architecture validation, and
+pre-implementation planning to prevent downstream issues.
+
 ### MCP Servers
 
 Model Context Protocol (MCP) servers provide access to
