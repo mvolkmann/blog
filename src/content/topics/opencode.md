@@ -425,6 +425,22 @@ Enter the `/status` command to see the status of all the configured MCP servers.
 Enter `/mcps` within the CLI to manage the server connection
 and authenticate when required.
 
+### Plugins
+
+Plugins let you extend OpenCode with custom tools,
+commands, and agents, integrate it with other services,
+and automate actions when specific events occur.
+For example, a plugin could give the agent a tool to
+look up issues in your team's bug tracker or
+send you a notification when a coding session finishes.
+
+Common uses for plugins include notifications, background work, memory,
+saving tokens, planning, model providers, and web access.
+
+See [8 Plugins That Give OpenCode Superpowers (+ Write Your Own)](https://www.youtube.com/watch?v=KnrRkVqFXN0).
+
+TODO: Describe how to use and create these.
+
 ## Agentic Coding Flow
 
 OpenCode provides two primary agents named Plan and Build.
