@@ -32,6 +32,7 @@ There are three ways to install and use OpenCode.
 
 To install the OpenCode desktop app for macOS, Windows, or Linux,
 see the Desktop section of the [OpenCode docs](https://opencode.ai/docs/).
+Press cmd-p to open the command palette.
 
 ### Terminal User Interface (TUI)
 
@@ -353,9 +354,12 @@ enter the following command:
 npx skills add googlechrome/modern-web-guidance --skill modern-web-guidance -a opencode
 ```
 
+You'll be prompted to choose whether to
+install the skill in the current directory project or globally.
 This installs over 200 files which seems excessive!
 However, all those files aren't added to the context of every prompt.
 Agent skills use "progressive disclosure" to minimize context consumption.
+Enter `/skills` in an OpenCode session to verify that it was installed.
 
 Try the skill "https://github.com/mattpocock/skills --skill grill-me".
 This is an interviewing skill that
