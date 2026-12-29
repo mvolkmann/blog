@@ -26,6 +26,12 @@ on the current screen.
 | top window on top and next window on bottom | fn-ctrl-space-upArrow    |
 | top window on bottom and next window on top | fn-ctrl-space-downArrow  |
 
+## Finder
+
+| Action                  | Shortcut     |
+|-------------------------|--------------|
+| Copy selected file path | cmd-option-c |
+
 ## Safari
 
 | Action                    | Shortcut              |
