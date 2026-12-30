@@ -64,11 +64,13 @@ To change the model used and its thinking level,
 enter `/models`, select a model, and then select its thinking level.
 
 To start a new session, enter `/new` or `/clear` (an alias).
-
+A name for the session cannot be specified.
 By default, the name of a session is the first chat message sent in it.
 To rename the current session to something more recognizable,
 enter `/rename {some new name}`.
 This can only be done after the first chat message is sent to the session.
+There is a [feature request](https://github.com/anomalyco/opencode/issues/64110)
+to fix this.
 
 To interrupt message processing, press the escape key twice.
 To continue message processing, enter the `/continue` command.
