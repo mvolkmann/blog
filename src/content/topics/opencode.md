@@ -68,6 +68,10 @@ To start a new session, enter `/new` or `/clear` (an alias).
 By default, the name of a session is the first chat message sent in it.
 To rename the current session to something more recognizable,
 enter `/rename {some new name}`.
+This can only be done after the first chat message is sent to the session.
+
+To interrupt message processing, press the escape key twice.
+To continue message processing, enter the `/continue` command.
 
 To switch to a different session, enter `/sessions`.
 Use the up and down arrow keys to select a session.
