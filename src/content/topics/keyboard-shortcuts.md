@@ -68,6 +68,7 @@ which simulates pressing cmd-ctrl-option-shift all together.
 |--------------------------|------------|
 | Bank of America website  | rightCmd-b |
 | Confetti                 | rightCmd-c |
+| Finder → Rex             | rightCmd-t |
 | Reminders app            | rightCmd-r |
 | Search Emoji & Symbols   | rightCmd-e |
 | Search Files             | rightCmd-f |

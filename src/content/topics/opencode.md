@@ -375,6 +375,9 @@ where code context is available, reducing redundant back-and-forth.
 It helps with design reviews, architecture validation, and
 pre-implementation planning to prevent downstream issues.
 
+Try [frontend-design](https://www.skills.sh/anthropics/skills/frontend-design)
+skill.
+
 Try some of the [obra/superpowers](https://www.skills.sh/obra/superpowers)
 skills, especially brainstorming, systematic debugging, and writing-plans.
 
